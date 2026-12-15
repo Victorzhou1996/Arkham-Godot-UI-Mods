@@ -1,0 +1,96 @@
+{
+ "about": "《睡谷传说》slh 0.2（非官方翻译）。以战役收益为目标，争取结局2。N 为调查员人数。note 仅供人读，括号内为原版 library/Arkham/Homebrew/TheLegendOfSleepyHollow/ 下的模块和行号，均以 4cb2da52 为准。出牌估值只用于从手牌打出。",
+ "cards": {
+  ":slh:002": {
+   "note": "乘风而至：密谋阈值为5。推进保留地点毁灭，在离威利沼泽最近且无毁灭的地点放1个，排除老荷兰教堂。并列时优先选已搜完且不再停留处。骑士若在场，攻击同地每人，否则在沼泽生成。随后检查有毁灭的地点数，达到5处进结局1，否则翻回。已有4处时抢先完成决战，别为额外经验绕路。（Agendas/OnTheWingsOfTheWind.hs:28-32,45-69，Helpers.hs:87-104）"
+  },
+  ":slh:003": {
+   "note": "伊卡博德·克兰的故事：让持线索者去废弃的校舍，仅在那里的人可合付3N条线索推进。校舍本身有3N条，沿途所得能减少在此调查失败弃牌的风险。推进后克兰和书籍留在校舍，离体的头骨与诡秘的老巫婆洗入遭遇牌库。（Acts/TheTaleOfIchabodCrane.hs:20-36，Locations/DerelictSchoolhouse.hs:18-34）"
+  },
+  ":slh:004": {
+   "note": "黑森骑士：全队九项记录中满足至少2N项，轮次结束时可推进。按未完成项选最省行动的路线，单人可在校舍合付1条额外线索查历史并用书占卜，四人需八项。提前让主攻者留线索并靠近沼泽。推进时选一名未出局者控制克兰，骑士回到沼泽，遭遇牌库和弃牌堆中所有滋长的邪恶都会附上。（Acts/TheHessianHorseman.hs:31-69，Helpers.hs:58-70，Locations/DerelictSchoolhouse.hs:25-37，Assets/IchabodsBooks.hs:25-49）"
+  },
+  ":slh:005": {
+   "note": "驱除幽灵：立刻集中攻击骑士。此时忽略其强制效果，只能靠击败离场，生命值从2N增至6N。主攻者可花自己1至3条线索用智力攻击骑士，每条使智力和伤害各+1。优先保证命中，能收尾时节省线索。击败即推进至结局2，争取战役奖励。（Acts/BanishingTheSpectre.hs:32-83，CardDefs/Enemies.hs:15-23，Scenarios/TheLegendOfSleepyHollow.hs:128-139）"
+  },
+  ":slh:006": {
+   "note": "范塔塞尔农场：开局顺路收取线索。手牌和资源均不超过2时，每回合可用一次行动抽1张并得1资源。意志高且有余钱再谈判询问雇员，难度7，每花2资源减1，最低0，按偶数支付，留够关键支援的费用。（Locations/VanTasselFarmstead.hs:21-63，Scenarios/TheLegendOfSleepyHollow.hs:89-94）"
+  },
+  ":slh:007": {
+   "note": "安德烈少校的树：从农场去沼泽的必经点。隐藏值2，能稳过再取线索，闹鬼会使下回合开始前全技能减1。只有来不及驱除骑士且继续留下可能出局时才考虑撤退，全员撤退导致无结局时按结局1结算。（Locations/MajorAndresTree.hs:14-27，CardDefs/Locations.hs:16-30，Scenarios/TheLegendOfSleepyHollow.hs:121-139）"
+  },
+  ":slh:008": {
+   "note": "威利沼泽：通往校舍的枢纽和决战点。中后期顺路研究路线，智力或意志取强项，难度为6减所有地点毁灭总数，最低0。别专程等毁灭。闹鬼失去1资源，失败差值至少2再受1恐惧。密谋快推进时注意骑士是否在场。（Locations/WileysSwamp.hs:17-49，CardDefs/Locations.hs:24-30，Agendas/OnTheWingsOfTheWind.hs:54-65）"
+  },
+  ":slh:009": {
+   "note": "废弃的校舍：首要目的地，隐藏值3，闹鬼弃1张手牌。先保证场景一推进用的3N条线索。缺记录时，在此用行动让全队从任意地点合付N条线索查阅历史，无需检定。再视手牌用书占卜，别重复购买同一记录。（Locations/DerelictSchoolhouse.hs:18-37，Acts/TheTaleOfIchabodCrane.hs:20-36，Assets/IchabodsBooks.hs:25-49）"
+  },
+  ":slh:010": {
+   "note": "老荷兰教堂：优先补线索和取得名字记录。骑士不能进入，密谋放地点毁灭时也跳过这里。先拿走此处2N条线索，查名字的智力难度随剩余线索减少，清空后只需过2，还可争取胜利1。随后返回沼泽。（Locations/OldDutchChurch.hs:15-37，Helpers.hs:91-104，CardDefs/Locations.hs:32-37）"
+  },
+  ":slh:011": {
+   "note": "白平原：缺头骨记录或时间充足可争取胜利1时再去。揭示会找来1个灵怪，三至四人找2个。先清走灵怪，再选战力或敏捷找头骨，难度4加同地每个灵怪2。隐藏值4，闹鬼受1伤害，低生命者避免勉强调查。（Locations/WhitePlains.hs:18-56，CardDefs/Locations.hs:39-41）"
+  },
+  ":slh:012": {
+   "note": "无头骑士：高威胁，追猎敏捷最低者。前两幕优先躲避，成功后若缺记录且理智允许，受1恐惧凝视灵魂。此时击败会被取消，骑士治愈全部伤害、弃附属诡计并回场外，只在急需解围时打退。第三幕改为首要击杀目标。对他攻击或躲避时揭示远古之物标记会自动失败。（Enemies/TheHeadlessHorseman.hs:19-55，Acts/BanishingTheSpectre.hs:32-56，Scenarios/TheLegendOfSleepyHollow.hs:115-119）"
+  },
+  ":slh:013": {
+   "note": "伊卡博德·克兰：本关随场景一入场，场景二推进时优先交给有线索的智力主攻者。意志、智力各+1。同地卡牌放毁灭后可横置，有急用的充能支援就补1充能，否则抽1张。结局2可由一人收入牌组，后续关卡有盟友空位时宜早打。（Assets/IchabodCrane.hs:16-39，CardDefs/Assets.hs:12-25，Acts/TheTaleOfIchabodCrane.hs:30-33，Acts/TheHessianHorseman.hs:41-47，Scenarios/TheLegendOfSleepyHollow.hs:151-164）",
+   "category": "clue",
+   "cost": 4,
+   "slots": ["ally"],
+   "sanity": 3,
+   "skills": ["willpower", "intellect", "wild"],
+   "play": 8
+  },
+  ":slh:014": {
+   "note": "伊卡博德的书籍：场景一推进后放在校舍，无需从手牌打出。缺占卜记录时趁还在校舍让意志高的人用行动检定意志6。检定前每弃1张手牌加2意志，优先弃多余牌，交战黑森幽灵时尽量保留至少3张。成功后不再重复。（Assets/IchabodsBooks.hs:21-49，Acts/TheTaleOfIchabodCrane.hs:30-36，Enemies/HessianSpectre.hs:20-22）",
+   "unplayable": true
+  },
+  ":slh:015": {
+   "note": "受诅咒的山谷：在附属地点尽量避免调查失败，闹鬼会给这张诡计放1毁灭，催快密谋但不直接增加有毁灭的地点数。自己在此击败灵怪后立即用反应弃掉它。当地已有同名附属时再抽会涌动。（Treacheries/AccursedHollow.hs:23-45，Agendas/OnTheWingsOfTheWind.hs:67-69）"
+  },
+  ":slh:016": {
+   "note": "中了邪：每次自己检定少算首个匹配的投入图标，连续检定前优先解除。用行动检定意志3，成功弃掉。若同地有横置的女巫则自动成功，可在躲避后、击败她之前解除。重复抽到会涌动。（Treacheries/Bewitched.hs:18-43）"
+  },
+  ":slh:017": {
+   "note": "滋长的邪恶：骑士在场外也能附属。按张数累加，首张使伤害和攻击值各+1，第二张使恐惧和躲避值各+1，第三张再获反击与警戒。决战前会从遭遇牌库和弃牌堆找回，别只为清附属反复打退骑士，留加值给决战。（Treacheries/BurgeoningEvil.hs:24-42，Acts/TheHessianHorseman.hs:56-66）"
+  },
+  ":slh:018": {
+   "note": "被斩首的受害者：冷漠，路过时威胁低，反复调查时威胁升高。同地多一项闹鬼，受1恐惧。地点有毁灭或有离体的头骨时无法交战。能交战且需要清除受诅咒的山谷时，可优先击败这个仅1生命的灵怪。（Enemies/DecapitatedVictim.hs:19-38，Helpers.hs:75-85，CardDefs/Enemies.hs:26-35，Treacheries/AccursedHollow.hs:27-31）"
+  },
+  ":slh:019": {
+   "note": "离体的头骨：中威胁。缺受害者讲述记录时先交战再谈判，智力3，失败会受其攻击。它让同地敌人和诡计效果视为有毁灭，不计入密谋的地点数。地点真有毁灭时它失去冷漠、攻击值+2并获警戒，拿到记录后尽快处理。（Enemies/DisembodiedSkull.hs:23-55，Helpers.hs:75-85）"
+  },
+  ":slh:020": {
+   "note": "黑森幽灵：有警戒，躲避值2、攻击值4。手牌充足时可稳妥躲避赶路。任一交战者手牌不超过2张便使它伤害+1并获反击，威胁升高。尽量保持3张以上，投入前检查剩余手牌。（Enemies/HessianSpectre.hs:16-22，CardDefs/Enemies.hs:48-58）"
+  },
+  ":slh:021": {
+   "note": "飞来的南瓜：敏捷3，同地有毁灭或离体的头骨则为4且有险境。失败受1伤害，非弱点手牌全部洗回再等量抽取。低生命或手握决战用牌时优先保成功，不要指望借此洗走弱点。（Treacheries/HurledPumpkin.hs:21-45，Helpers.hs:75-85）"
+  },
+  ":slh:022": {
+   "note": "迫近的幽魂：没有闹鬼则涌动。否则逐项选择结算闹鬼或弃1张手牌，优先用闲牌避免致命伤害或新增毁灭。沼泽此时失败差值按0算，可选失去资源。全部处理后手牌不超过2张还会受1恐惧，尽量保留3张。（Treacheries/LoomingSpirit.hs:21-41，Helpers.hs:106-113，Locations/WileysSwamp.hs:32-35）"
+  },
+  ":slh:023": {
+   "note": "被骑士盯上：封锁地点和敌人的行动与反应能力。妨碍拿记录时优先用行动检定敏捷3，成败都弃掉，失败时骑士即使在场外也会攻击。承受不起时可改用书籍占卜或由队友取记录，场景三的智力攻击仍可用。（Treacheries/MarkedByTheHorseman.hs:19-30,41-57，Assets/IchabodsBooks.hs:25-29，Acts/BanishingTheSpectre.hs:40-50）"
+  },
+  ":slh:024": {
+   "note": "加速仪式：抽到的遭遇卡获得涌动时选受1伤害或1恐惧，优先用余量较多的一项承受。重复抽到也会涌动。血量或理智紧张时尽早用行动检定意志3解除，同地有横置女巫时自动成功。（Treacheries/QuickeningRitual.hs:22-52）"
+  },
+  ":slh:025": {
+   "note": "诡秘的老巫婆：冷漠，追猎意志最低者。同地揭示骷髅、异教徒、石板、远古之物或自动失败标记会随机弃1张手牌。缺女巫长老记录或同地要连续检定时优先交战并击败，记得发动击败后的反应。已有记录且只路过时可绕开。（Enemies/SecretiveHag.hs:15-42，CardDefs/Enemies.hs:60-70）"
+  },
+  ":slh:026": {
+   "note": "风中的低语：意志3，失败每差1点随机弃1张。地点有毁灭或离体的头骨时，无论成败再随机弃1张。尽量缩小失败差值，别为了保住必弃的那张牌而过度投入。与黑森幽灵交战时尤其要防手牌跌至2张。（Treacheries/WhispersOnTheWind.hs:18-36，Helpers.hs:75-85，Enemies/HessianSpectre.hs:20-22）"
+  },
+  ":slh:027": {
+   "note": "谷中女巫：高威胁，争取轮末前击败。每轮末在自身放1毁灭，催快密谋，横置也不阻止。她有反击，攻击后若你威胁区域没有诅咒诡计，还会找来一张。可先利用躲避值2横置她，解除中了邪或加速仪式，再集火。（Enemies/WitchOfTheHollow.hs:20-44，CardDefs/Enemies.hs:72-82，Treacheries/Bewitched.hs:36-43，Treacheries/QuickeningRitual.hs:45-52）"
+  },
+  ":slh:028": {
+   "note": "范布伦特的奖赏：结局2每人可各选一张，后续常用高费牌者优先接受。永久支援，无需从手牌打出。自己将打出费用至少4的卡牌时可横置减费1，优先用于本轮关键牌，例如伊卡博德·克兰。（Assets/VanBruntsReward.hs:17-25，CardDefs/Assets.hs:34-47，Scenarios/TheLegendOfSleepyHollow.hs:128-139）",
+   "category": "resource",
+   "cost": 0,
+   "permanent": true
+  }
+ }
+}

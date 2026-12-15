@@ -1,0 +1,12 @@
+# 已做好的 mod 源码
+
+按类型分文件夹放。这里只放**源码和数据**，不放打好的 zip、编好的 `.wasm`，也不放卡图（卡图来自原作者或游戏卡图库，不在这里分发）。
+
+| 类型 | 文件夹 | 说明 |
+|---|---|---|
+| 卡牌 | [`cards/yc5-dragon-pole-lv5/`](cards/yc5-dragon-pole-lv5/) | 咏春棍（5 级），自制卡，C 写、编成 wasm |
+| 剧本 | [`scenarios/slh-the-legend-of-sleepy-hollow/`](scenarios/slh-the-legend-of-sleepy-hollow/) | 睡谷传说，用规则核心的 JSON 自定义卡语言改写的剧本 mod（试做） |
+
+公用的 C 头文件、标准库和编译脚本在 [`../sdk/`](../sdk/)。
+
+> English: source of finished mods, grouped by kind (`cards/`, `scenarios/`). Source and data only — no built zips, no `.wasm`, no card art.

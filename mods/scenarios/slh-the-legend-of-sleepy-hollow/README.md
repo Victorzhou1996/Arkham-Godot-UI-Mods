@@ -1,0 +1,15 @@
+# 睡谷传说 · mod 包 `slh`（试做，0.4）
+
+把规则核心里的《睡谷传说》（自制剧本，非官方翻译）用核心的 **JSON 自定义卡语言**重写成剧本 mod，用来测 mod 接口能不能写完整剧本：开局局面和逐张卡的结果都和核心里的原版对照过。
+
+| 文件 | 内容 |
+|---|---|
+| `gen.py` | 生成器：读 `logic.py` 和文字，写出 `manifest.json`、`text.json`，并从游戏卡图库拷卡图（卡图路径指向主仓库，单独跑需要改 `ROOT`） |
+| `logic.py` | 每张卡的规则（地点、敌人、诡计、场景/密谋、混沌标记、结局） |
+| `manifest.json` | 生成好的包清单（卡面 + 规则 JSON） |
+| `text.json`、`i18n/` | 中英文文字（中文为非官方翻译；术语对照 0712 卡表） |
+| `ai.json` | 给游戏内 AI 的提示 |
+
+**状态**：开发版才能装（需要开发版规则核心的 JSON 卡语言），`manifest.json` 里 `"dev": true`。卡图、结局图不在这里。
+
+> English: The Legend of Sleepy Hollow rewritten as a JSON scenario mod (trial). Needs the dev rules core. Card art not included.

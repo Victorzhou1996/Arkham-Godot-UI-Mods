@@ -1,0 +1,38 @@
+{
+  "theLegendOfSleepyHollow.scenario.tooltips.quickeningRitual.surge": {
+    "zh": "<i>强制</i> - 当你抽到的一张遭遇卡获得涌动时：受到1点伤害或1点恐惧。",
+    "en": "_Forced_ - When an encounter card that you have drawn gains surge: Take 1 damage or 1 horror."
+  },
+  ":slh:015.text": {
+    "zh": "<b>显现</b> - 如果你所在地点已附属一张[受诅咒的山谷]，[受诅咒的山谷]获得涌动。否则，将[受诅咒的山谷]附属到你所在地点。\n所附属的地点获得“<b>闹鬼</b> - 在[受诅咒的山谷]上放置1个毁灭标记。”\n[reaction]你在所附属的地点击败一个[[灵怪]]敌人后：弃掉[受诅咒的山谷]。",
+    "en": "<b>Revelation</b> - If there is a copy of Accursed Hollow attached to your location, Accursed Hollow gains surge. Otherwise, attach Accursed Hollow to your location.\nThe attached location gains \"<b>Haunted</b> - Place 1 doom on Accursed Hollow.\"\n[reaction] After you defeat a [[Geist]] enemy at the attached location: Discard Accursed Hollow."
+  },
+  ":slh:016.text": {
+    "zh": "<b>显现</b> - 如果你的威胁区域已有一张[中了邪]，[中了邪]获得涌动。否则，将[中了邪]放置入场，位于你的威胁区域。\n你每次进行技能检定时，忽略投入该检定的第一个技能图标。\n[action]：检定[willpower](3)。如果你检定成功，弃掉[中了邪]。如果你所在地点有横置的[[女巫]]敌人，你自动成功通过本次检定。",
+    "en": "<b>Revelation</b> - If there is a copy of Bewitched in your threat area, Bewitched gains surge. Otherwise, put Bewitched into play in your threat area.\nIgnore the first skill icon committed to all skill tests you perform.\n[action]: Test [willpower] (3). If you succeed, discard Bewitched. If there is an exhausted [[Witch]] enemy at your location, you automatically succeed this test."
+  },
+  ":slh:018.text": {
+    "zh": "猎手。冷漠。\n[被斩首的受害者]所在地点获得“<b>闹鬼</b> - 受到1点恐惧。”\n如果[被斩首的受害者]所在地点有毁灭标记，则不能与其交战。",
+    "en": "Hunter. Aloof.\nDecapitated Victim's location gains \"<b>Haunted</b> - Take 1 horror.\"\nIf there is doom on Decapitated Victim's location, it cannot be engaged."
+  },
+  ":slh:019.text": {
+    "zh": "猎手。冷漠。\n[离体的头骨]位于一个地点时，结算敌人和诡计效果期间，将该地点视为带有毁灭标记。如果[离体的头骨]所在地点原本就有毁灭标记，它失去冷漠，得到+2攻击值并获得警戒。\n[action]如果你与[离体的头骨]交战：<b>谈判</b>。检定[intellect](3)。如果你检定成功，记住你“听过一名受害者的讲述”。如果你检定失败，[离体的头骨]攻击你。",
+    "en": "Hunter. Aloof.\nWhile Disembodied Skull is at a location, that location is treated as if it had doom on it while resolving enemy and treachery effects. If there is already doom on Disembodied Skull's location, it looses aloof and gets +2 fight and alert.\n[action] If you are engaged with Disembodied Skull: <b>Parley</b>. Test [intellect] (3). If you succeed, remember that you \"listened to a victim's story.\" If you fail, Disembodied Skull attacks you."
+  },
+  ":slh:022.text": {
+    "zh": "<b>显现</b> - 如果你所在地点没有闹鬼能力，[迫近的幽魂]获得涌动。否则，你所在地点每有一个闹鬼能力，你都必须选择一项：\n- 以技能值0结算该闹鬼能力。\n- 选择并弃掉你的一张手牌。\n结算本效果后，如果你的手牌不超过2张，受到1点恐惧。",
+    "en": "<b>Revelation</b> - If there are no haunted abilities on your location, Looming Spirit gains surge. Otherwise, for each haunted ability on your location, you must (choose one):\n- Resolve that haunted ability at 0 skill value.\n- Choose and discard a card from your hand.\nAfter you have resolved this effect, if you have 2 or fewer cards in your hand, take 1 horror."
+  },
+  ":slh:023.text": {
+    "zh": "<b>显现</b> - 如果你的威胁区域已有一张[被骑士盯上]，[被骑士盯上]获得涌动。否则，将[被骑士盯上]放置入场，位于你的威胁区域。\n你不能发动地点或敌人上的[action]或[reaction]能力。\n[action]：检定[agility](3)。如果你检定失败，[无头骑士]攻击你，即使他位于其他地点或在场外。无论检定成功或失败，弃掉[被骑士盯上]。",
+    "en": "<b>Revelation</b> - If there is a copy of Marked by the Horseman in your threat area, Marked by the Horseman gains surge. Otherwise, put Marked by the Horseman into play in your threat area.\nYou cannot activate [action] or [reaction] abilities on locations or enemies.\n[action]: Test [agility] (3). If you fail, The Headless Horseman attacks you, even if he is at another location or out of play. Whether you succeed or fail, discard Marked by the Horseman."
+  },
+  ":slh:024.text": {
+    "zh": "<b>显现</b> - 如果你的威胁区域已有一张[加速仪式]，[加速仪式]获得涌动。否则，将[加速仪式]放置入场，位于你的威胁区域。\n<b>强制</b> - 当你抽到的一张遭遇卡获得涌动时：受到1点伤害或1点恐惧。\n[action]：检定[willpower](3)。如果你检定成功，弃掉[加速仪式]。如果你所在地点有横置的[[女巫]]敌人，你自动成功通过本次检定。",
+    "en": "<b>Revelation</b> - If there is a copy of Quickening Ritual in your threat area, Quickening Ritual gains surge. Otherwise, put Quickening Ritual into play in your threat area.\n<b>Forced</b> - When an encounter card that you have drawn gains surge: Take 1 damage or 1 horror.\n[action]: Test [willpower] (3). If you succeed, discard Quickening Ritual. If there is an exhausted [[Witch]] enemy at your location, you automatically succeed this test."
+  },
+  ":slh:025.text": {
+    "zh": "猎手。冷漠。<b>猎物</b> - [willpower]最低。\n<b>强制</b> - 当[诡秘的老巫婆]位于你所在地点时，如果你揭示一个[skull]、[cultist]、[tablet]、[elder_thing]或[auto_fail]标记：随机弃掉你的一张手牌。\n[reaction][诡秘的老巫婆]被击败后：记住你“审问过一位女巫长老”。",
+    "en": "Hunter. Aloof. <b>Prey</b> - Lowest [willpower].\n<b>Forced</b> - While Secretive Hag is at your location, if you reveal a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token: Discard a card from your hand at random.\n[reaction] After Secretive Hag is defeated: Remember that you \"interrogated an elder witch.\""
+  }
+}

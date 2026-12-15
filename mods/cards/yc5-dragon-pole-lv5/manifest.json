@@ -1,0 +1,130 @@
+{
+ "id": "yc5",
+ "version": "6",
+ "api": 2,
+ "wasm": "yc5.wasm",
+ "about": "咏春棍（5 级）：自制卡，非官方，卡文和数值为自制设计。卡面用 3 级原卡面拼改，不是新画。用来测 mod 侧载。",
+ "cards": [
+  {
+   "code": ":yc5:001",
+   "kind": "asset",
+   "name": "Dragon Pole",
+   "cost": 3,
+   "level": 5,
+   "classes": [
+    "guardian",
+    "mystic"
+   ],
+   "skills": [
+    "willpower",
+    "willpower",
+    "combat",
+    "combat"
+   ],
+   "traits": [
+    "Item",
+    "Weapon",
+    "Melee"
+   ],
+   "slots": [
+    "hand",
+    "hand",
+    "arcane"
+   ],
+   "catalog": {
+    "code": ":yc5:001",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "faction2_code": "mystic",
+    "xp": 5,
+    "deck_limit": 2,
+    "exceptional": false,
+    "quantity": 2,
+    "pack_code": "yc5",
+    "official": false,
+    "name": "Dragon Pole",
+    "text": "You have 3 additional arcane slots.\n[action]: <b>Fight.</b> You get +1 [combat] for this attack for each of your arcane slots that is filled. If at least 2 are filled, this attack deals +1 damage; if at least 4 are filled, it deals +2 damage instead. If you succeed, you may place the top card of your deck facedown in your play area, as an Aura.\n(It takes up an arcane slot. If it leaves play, add it to your hand.)\n[reaction] After you reveal chaos tokens during an attack with Dragon Pole, exhaust Dragon Pole and discard an Aura you control: You get +2 [combat] for this attack.",
+    "traits": "Item. Weapon. Melee.",
+    "tags": null,
+    "cost": 3,
+    "health": null,
+    "sanity": null,
+    "real_slot": "Hand x2. Arcane",
+    "parallel": false,
+    "alt_art_investigator": null,
+    "alternate_of_code": null,
+    "duplicate_of_code": null,
+    "hidden": null,
+    "myriad": null,
+    "real_subname": null,
+    "encounter_code": null,
+    "side_deck_options": null,
+    "side_deck_requirements": null,
+    "attachments": null,
+    "skill_willpower": 2,
+    "skill_combat": 2
+   },
+   "front": {
+    "code": ":yc5:001",
+    "name": "咏春棍",
+    "real_name": "Dragon Pole",
+    "text": "你拥有3个额外的法术槽位。\n[action]：<b>攻击</b>。你每有一个法术槽位被占用，本次攻击得到+1[combat]。如果至少有2个法术槽位被占用，本次攻击+1伤害；如果至少有4个，改为+2伤害。如果你检定成功，你可以将你牌库顶的1张卡牌正面朝下放到你的游戏区域，作为一个“气”。\n（它占用1个法术槽位。如果它离场，将其加入你的手牌。）\n[reaction] 在你用咏春棍攻击、揭示混沌标记后，横置咏春棍并弃置你控制的1个“气”：本次攻击得到+2[combat]。",
+    "real_text": "You have 3 additional arcane slots.\n[action]: <b>Fight.</b> You get +1 [combat] for this attack for each of your arcane slots that is filled. If at least 2 are filled, this attack deals +1 damage; if at least 4 are filled, it deals +2 damage instead. If you succeed, you may place the top card of your deck facedown in your play area, as an Aura.\n(It takes up an arcane slot. If it leaves play, add it to your hand.)\n[reaction] After you reveal chaos tokens during an attack with Dragon Pole, exhaust Dragon Pole and discard an Aura you control: You get +2 [combat] for this attack.",
+    "traits": "道具. 武器. 近战",
+    "real_traits": "Item. Weapon. Melee.",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "faction2_code": "mystic",
+    "pack_code": "yc5",
+    "xp": 5,
+    "cost": 3,
+    "deck_limit": 2,
+    "slot": "手部 x2. 法术",
+    "real_slot": "Hand x2. Arcane",
+    "skill_willpower": 2,
+    "skill_combat": 2,
+    "exceptional": false,
+    "faction_name": "守护者",
+    "type_name": "支援",
+    "pack_name": "咏春棍（5 级，自制·非官方）",
+    "illustrator": "Duallbrush",
+    "aliases": [
+     "c:yc5:001"
+    ]
+   },
+   "art": "art/001.webp"
+  },
+  {
+   "code": ":yc5:002",
+   "kind": "proxy",
+   "name": "Aura",
+   "slots": [
+    "arcane"
+   ],
+   "front": {
+    "code": ":yc5:002",
+    "name": "气",
+    "real_name": "Aura",
+    "text": "它占用1个法术槽位。如果它离场，将其加入你的手牌。",
+    "real_text": "It takes up an arcane slot. If it leaves play, add it to your hand.",
+    "traits": "",
+    "real_traits": "",
+    "type_code": "asset",
+    "faction_code": "neutral",
+    "pack_code": "yc5",
+    "encounter_code": "yc5-proxy",
+    "slot": "法术",
+    "real_slot": "Arcane",
+    "cost": null,
+    "xp": null,
+    "faction_name": "中立",
+    "type_name": "支援",
+    "pack_name": "咏春棍（5 级，自制·非官方）",
+    "aliases": [
+     "c:yc5:002"
+    ]
+   },
+   "art": "art/002.webp"
+  }
+ ]
+}

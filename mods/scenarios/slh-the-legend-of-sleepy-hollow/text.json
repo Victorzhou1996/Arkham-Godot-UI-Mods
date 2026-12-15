@@ -1,0 +1,290 @@
+{
+ "about.notes.0": {
+  "zh": "本剧本为玩家自制作品，未经幻想飞行游戏公司认可。插画版权归各自的权利人所有。",
+  "en": "This scenario is an unofficial fan creation and in no way endorsed by Fantasy Flight Games. All rights to artwork belong to the relevant artists."
+ },
+ "about.sections.0.rows.0.names": {
+  "zh": "The Beard",
+  "en": "The Beard"
+ },
+ "about.sections.0.rows.0.role": {
+  "zh": "设计",
+  "en": "Design"
+ },
+ "about.sections.0.text.0": {
+  "zh": "《睡谷传说》改编自华盛顿·欧文的经典恐怖故事。你可以把它作为《诡镇奇谈：卡牌版》的独立剧本来玩，也可以在任意战役中将它作为支线故事来体验。",
+  "en": "The Legend of Sleepy Hollow is a scenario for Arkham Horror: The Card Game based on the classic horror story by Washington Irving. This scenario can be played as a standalone scenario, or as a side-story during any campaign."
+ },
+ "about.sections.0.text.1": {
+  "zh": "感谢幻想飞行游戏公司的马特·纽曼、内特·弗伦奇，以及所有参与《诡镇奇谈：卡牌版》设计的同仁。没有他们搭建的出色框架，就不会有这个剧本。",
+  "en": "This scenario would not have been possible without the amazing design framework created by Matt Newman, Nate French and everyone involved in Arkham Horror: The Card Game at FFG."
+ },
+ "key.theHeadlessHorsemanContinuesToHauntSleepyHollow": {
+  "zh": "无头骑士继续在睡谷出没。",
+  "en": "The Headless Horseman continues to haunt Sleepy Hollow."
+ },
+ "key.theInvestigatorsBanishedTheHeadlessHorseman": {
+  "zh": "调查员将无头骑士逐出了睡谷。",
+  "en": "The investigators banished the Headless Horseman from Sleepy Hollow."
+ },
+ "name": {
+  "zh": "睡谷传说",
+  "en": "The Legend of Sleepy Hollow"
+ },
+ "remembered.gazedIntoTheHorsemansSoul": {
+  "zh": "一名调查员“凝视过骑士的灵魂”。",
+  "en": "An investigator “gazed into the Horseman’s soul.”"
+ },
+ "remembered.interrogatedAnElderWitch": {
+  "zh": "一名调查员“审问过一位女巫长老”。",
+  "en": "An investigator “interrogated an elder witch.”"
+ },
+ "remembered.interviewedVanBruntsStaff": {
+  "zh": "一名调查员“询问过范布伦特的雇员”。",
+  "en": "An investigator “interviewed Van Brunt’s staff.”"
+ },
+ "remembered.learnedTheHorsemansName": {
+  "zh": "一名调查员“得知了骑士的名字”。",
+  "en": "An investigator “learned the Horseman’s name.”"
+ },
+ "remembered.listenedToAVictimsStory": {
+  "zh": "一名调查员“听过一名受害者的讲述”。",
+  "en": "An investigator “listened to a victim’s story.”"
+ },
+ "remembered.performedADivinationSpell": {
+  "zh": "一名调查员“施展过占卜法术”。",
+  "en": "An investigator “performed a divination spell.”"
+ },
+ "remembered.readTheHollowsHistory": {
+  "zh": "一名调查员“查阅过睡谷的历史”。",
+  "en": "An investigator “read the hollow’s history.”"
+ },
+ "remembered.recoveredTheHorsemansSkull": {
+  "zh": "一名调查员“找回了骑士的头骨”。",
+  "en": "An investigator “recovered the Horseman’s skull.”"
+ },
+ "remembered.studiedTheHorsemansPath": {
+  "zh": "一名调查员“研究过骑士的路线”。",
+  "en": "An investigator “studied the Horseman’s path.”"
+ },
+ "scenario.banishingTheSpectre.label.cluesToSpend": {
+  "zh": "花费1–3个线索",
+  "en": "Spend 1-3 clues"
+ },
+ "scenario.cultist.label.worsenToken": {
+  "zh": "将此标记的修正值改为-{count}",
+  "en": "Make this token -{count} instead"
+ },
+ "scenario.fullLabel": {
+  "zh": "睡谷传说",
+  "en": "The Legend of Sleepy Hollow"
+ },
+ "scenario.ichabodCrane.label.drawCard": {
+  "zh": "抽1张牌",
+  "en": "Draw 1 card"
+ },
+ "scenario.ichabodCrane.label.placeCharge": {
+  "zh": "在你控制的一张支援上放置1个充能",
+  "en": "Place 1 charge on an asset you control"
+ },
+ "scenario.ichabodsBooks.label.cardsToDiscard": {
+  "zh": "弃掉至多{count}张手牌",
+  "en": "Discard up to {count} cards from your hand"
+ },
+ "scenario.intro.body": {
+  "zh": "<p>恩格尔警长一手挥着拆开的信，示意你过来。“纽约警方说证据不足，压根儿就没管这事。现在这位范布伦特先生倒想让咱们相信，是当地传说里的什么鬼怪干的？要我说，纯属胡扯。不过他指名要找你。愿不愿意白费工夫去那穷乡僻壤转悠，你自己拿主意。”</p><p>警长总算把信递给你，让你自己看个究竟。写信的是弗雷德里克·范布伦特，一位家境殷实的荷兰裔地主。他想请你帮忙对付一个幽灵，他管那幽灵叫无头骑士。短短四周，睡谷和附近的镇上就有四人失踪，他认定是这幽灵干的。警方对此嗤之以鼻，范布伦特却始终坚持自己的说法。后来他四处寻访能对付幽灵的行家，从几张剪报上读到了你的事迹，愿出重金请你相助。</p><p>收不收这笔酬劳，全在你。光是要对付这么个夺人性命的幽灵，就够你使出看家本领了。</p>",
+  "en": "<p>Sheriff Engle waves the opened letter in one hand as he gestures to you. “The New York police ignored the affair for lack of evidence, and now this Van Brunt character expects us to believe it's the work of some local boogeyman? If you want my opinion, the whole thing's hogwash. He did ask for you by name, though, so it's your call if you want to waste your time wandering the backwoods.”</p><p>The sheriff finally hands over the letter, letting you read the details for yourself. Frederic Van Brunt, a wealthy landowner of Dutch stock, has asked for your assistance in dealing with a spectre that he calls the Headless Horseman. He blames this ghost for the disappearances of four people in as many weeks from the local town and valley of Sleepy Hollow. The police have been skeptical and dismissive to say the least, but Van Brunt has stuck to his story. He has since sought out paranormal experts to deal with the phantom, and having heard of you through various newspaper clippings, has offered to pay handsomely for your assistance.</p><p>Whether or not you accept the reward is up to you, but the threat of a murderous phantom is challenge enough for your considerable skills.</p>"
+ },
+ "scenario.intro.title": {
+  "zh": "恐怖降临纽约乡间！",
+  "en": "Terror Strikes Rural New York!"
+ },
+ "scenario.label": {
+  "zh": "睡谷传说",
+  "en": "The Legend of Sleepy Hollow"
+ },
+ "scenario.loomingSpirit.label.discard": {
+  "zh": "选择并弃掉你的一张手牌",
+  "en": "Choose and discard a card from your hand"
+ },
+ "scenario.resolutions.label.addToDeck": {
+  "zh": "任意一名调查员可以将这张卡牌加入自己的牌组",
+  "en": "Any one investigator may add this card to their deck"
+ },
+ "scenario.resolutions.label.declineReward": {
+  "zh": "不加入任何牌组",
+  "en": "Do not add it to any deck"
+ },
+ "scenario.resolutions.resolution1.body": {
+  "zh": "<p><i>结局1</i>：你终究敌不过无头骑士。夜幕笼罩睡谷，你一路奔逃，好不容易才从那可怕的骑士手里捡回一条命。几天后，你听说弗雷德里克·范布伦特和他的雇员全都离奇失踪了。报纸上猜测，范布伦特这么有钱，想必一直在偷税漏税，事情一败露就逃到了国外。真相当然远比报纸肯登出来的离奇。你只盼潜伏在睡谷里的那股邪恶力量永远别越出这片受诅咒的山谷。</p><ul><li>在战役日志中记录：<i>无头骑士继续在睡谷出没</i>。</li><li>每位调查员获得的经验值等于胜利区中所有卡牌的“胜利X”数值之和。<ul><li><i>经验值</i>：{xp}</li></ul></li></ul>",
+  "en": "<p>_Resolution 1_: The Headless Horseman proves too much of an adversary for you to overcome. You flee for your life, only barely escaping the gruesome rider as darkness blankets the hollow. In the days following your narrow escape, you learn that Frederic Van Brunt and his staff have all disappeared under mysterious circumstances. The newspapers speculate that with his wealth, Van Brunt was committing tax fraud and fled the country once he was discovered. The truth of course is far more arcane than the papers are willing to print, and you hope that the evil power dwelling in the hollow never spreads beyond the cursed glen.</p><ul><li>In your Campaign Log, record that *the Headless Horseman continues to haunt Sleepy Hollow*.</li><li>Each investigator earns experience equal to the Victory X value of each card in the victory display.<ul><li>_Experience_: {xp}</li></ul></li></ul>"
+ },
+ "scenario.resolutions.resolution1.title": {
+  "zh": "结局1",
+  "en": "Resolution 1"
+ },
+ "scenario.resolutions.resolution2.body": {
+  "zh": "<p><i>结局2</i>：骑士一死，林子里的声响又渐渐回来了。你这才惊觉，方才与他交手时，整座睡谷竟是一片死寂。伊卡博德的鬼魂如释重负，精疲力竭地瘫坐下来。</p><p>“整整一百年的苦啊，总算熬到头了……我欠你的恩情，自己都算不清。可我伊卡博德·克兰，无论生死，都不能落个欠债不还的名声。”那瘦弱的幽灵渐渐淡去。你却觉得，往后多半还会再见到他。</p><p>弗雷德里克·范布伦特在庄园里热情地迎接你，摆下盛宴款待你，席间对你赞不绝口，许下种种诺言。你实在没心思放松享受，不过范布伦特答应给的那笔酬金，倒的确很合你意。</p><ul><li>在战役日志中记录：<i>调查员将无头骑士逐出了睡谷</i>。</li><li>每位调查员可以选择将一张“范布伦特的奖赏”加入自己的牌组。此外，任意一名调查员可以选择将“伊卡博德·克兰”加入自己的牌组。这些卡牌不计入各自的牌组张数。</li><li>每位调查员获得的经验值等于胜利区中所有卡牌的“胜利X”数值之和。<ul><li><i>经验值</i>：{xp}</li></ul></li></ul>",
+  "en": "<p>_Resolution 2_: In the aftermath of the horseman's demise, the ambient sounds of the woods fade back in. It almost jars you as you realize how deathly silent the hollow was during your encounter. Ichabod's ghost slumps down in relief and exhaustion.</p><p>“A century of misery, ended at last... I owe you more than I can rightly guess, and let it not be said that Ichabod Crane is a debtor in life or death.” The frail spirit begins to fade, but you doubt that this is the last you've seen of him.</p><p>Frederic Van Brunt greets you heartily at his estate, heaping praise and promises upon you as he treats you to a lavish meal. You hardly feel in a state of mind to relax, but you can't deny that the monetary reward Van Brunt assured you will be quite welcome.</p><ul><li>In your Campaign Log, record that *the investigators banished the Headless Horseman from Sleepy Hollow*.</li><li>Each investigator may choose to add a copy of Van Brunt's Reward to their deck. Any one investigator may choose to add Ichabod Crane to their deck. These cards do not count toward each investigator's deck size.</li><li>Each investigator earns experience equal to the Victory X value of each card in the victory display.<ul><li>_Experience_: {xp}</li></ul></li></ul>"
+ },
+ "scenario.resolutions.resolution2.title": {
+  "zh": "结局2",
+  "en": "Resolution 2"
+ },
+ "scenario.setup.gatherSets": {
+  "zh": "收集《睡谷传说》遭遇组中的所有卡牌。该遭遇组以如下图标表示：<section class='encounter-sets'><img src='{imgPath}/homebrew/the-legend-of-sleepy-hollow/sets/the-legend-of-sleepy-hollow.png' /></section>",
+  "en": "Gather all cards from the *The Legend of Sleepy Hollow* encounter set. This set is indicated by the following icon:<section class='encounter-sets'><img src='{imgPath}/homebrew/the-legend-of-sleepy-hollow/sets/the-legend-of-sleepy-hollow.png' /></section>"
+ },
+ "scenario.setup.headlessHorseman": {
+  "zh": "将敌人“无头骑士”放在密谋牌库旁，置于场外。",
+  "en": "Put The Headless Horseman enemy next to the agenda deck, out of play."
+ },
+ "scenario.setup.placeLocations": {
+  "zh": "按照建议的地点布局将所有地点放置入场。调查员从范塔塞尔农场开始游戏。",
+  "en": "Put all locations into play according to the suggested location placement. Investigators begin play at Van Tassel Farmstead."
+ },
+ "scenario.setup.setAside": {
+  "zh": "将以下卡牌放在一边，置于场外：“伊卡博德·克兰”和“伊卡博德的书籍”，以及下列三种卡牌的所有副本：“离体的头骨”、“诡秘的老巫婆”和“范布伦特的奖赏”。",
+  "en": "Set the following cards aside, out of play: Ichabod Crane, Ichabod's Books, all copies of Disembodied Skull, Secretive Hag, and Van Brunt's Reward."
+ },
+ "scenario.tablet.label.worsenToken": {
+  "zh": "将此标记的修正值改为-{count}",
+  "en": "Make this token -{count} instead"
+ },
+ "scenario.theHessianHorseman.label.ichabod": {
+  "zh": "选择一名调查员来控制伊卡博德·克兰",
+  "en": "Choose an investigator to take control of Ichabod Crane"
+ },
+ "scenario.tooltips.accursedHollow.banish": {
+  "zh": "{'{'}reaction{'}'} 你在所附属的地点击败一个<i>灵怪</i>敌人后：弃掉“受诅咒的山谷”。",
+  "en": "{'{'}reaction{'}'} After you defeat a _Geist_ enemy at the attached location: Discard Accursed Hollow."
+ },
+ "scenario.tooltips.accursedHollow.haunted": {
+  "zh": "<i>闹鬼</i> - 在“受诅咒的山谷”上放置1个毁灭标记。",
+  "en": "_Haunted_ - Place 1 doom on Accursed Hollow."
+ },
+ "scenario.tooltips.banishingTheSpectre.banish": {
+  "zh": "{'{'}action{'}'} 花费1–3个线索：<i>攻击</i>。本次攻击只能以无头骑士为目标，并使用{'{'}intellect{'}'}代替{'{'}combat{'}'}。本次攻击中，你得到+X{'{'}intellect{'}'}并造成+X点伤害，X为花费的线索数量。",
+  "en": "{'{'}action{'}'} Spend 1-3 clues: _Fight._ This attack can only target The Headless Horseman and uses {'{'}intellect{'}'} instead of {'{'}combat{'}'}. You get +X {'{'}intellect{'}'} for this attack and deal +X damage, where X is the number of clues spent."
+ },
+ "scenario.tooltips.bewitched.break": {
+  "zh": "{'{'}action{'}'}：检定{'{'}willpower{'}'}(3)。如果你检定成功，弃掉“中了邪”。如果你所在地点有横置的<i>女巫</i>敌人，你自动通过本次检定。",
+  "en": "{'{'}action{'}'}: Test {'{'}willpower{'}'} (3). If you succeed, discard Bewitched. If there is an exhausted _Witch_ enemy at your location, you automatically succeed this test."
+ },
+ "scenario.tooltips.decapitatedVictim.haunted": {
+  "zh": "<i>闹鬼</i> - 受到1点恐惧。",
+  "en": "_Haunted_ - Take 1 horror."
+ },
+ "scenario.tooltips.derelictSchoolhouse.haunted": {
+  "zh": "<i>闹鬼</i> - 选择并弃掉你的一张手牌。",
+  "en": "_Haunted_ - Choose and discard a card from your hand."
+ },
+ "scenario.tooltips.derelictSchoolhouse.history": {
+  "zh": "{'{'}action{'}'} 共同花费1{'{'}perPlayer{'}'}个线索：你翻检着散落在旧校舍里的残破书籍。记住你“查阅过睡谷的历史”。",
+  "en": "{'{'}action{'}'} Spend 1{'{'}perPlayer{'}'} clues as a group: You search through the damaged books scattered about the old schoolhouse. Remember that you “read the hollow's history.”"
+ },
+ "scenario.tooltips.disembodiedSkull.story": {
+  "zh": "{'{'}action{'}'} 如果你与离体的头骨交战：<i>谈判</i>。检定{'{'}intellect{'}'}(3)。如果你检定成功，记住你“听过一名受害者的讲述”。如果你检定失败，离体的头骨攻击你。",
+  "en": "{'{'}action{'}'} If you are engaged with Disembodied Skull: _Parley._ Test {'{'}intellect{'}'} (3). If you succeed, remember that you “listened to a victim's story.” If you fail, Disembodied Skull attacks you."
+ },
+ "scenario.tooltips.ichabodCrane.vigil": {
+  "zh": "{'{'}reaction{'}'} 在你所在地点的一张卡牌上放置毁灭标记后，横置伊卡博德·克兰：抽1张牌，或在你控制的一张支援上放置1个充能（选择一项）。",
+  "en": "{'{'}reaction{'}'} After doom is added to a card at your location, exhaust Ichabod Crane: Draw 1 card or place 1 charge on an asset you control (choose one)."
+ },
+ "scenario.tooltips.ichabodsBooks.divination": {
+  "zh": "{'{'}action{'}'} 检定{'{'}willpower{'}'}(6)：你试图施法，探知更多有关骑士的事。你可以选择并弃掉任意数量的手牌，每以此法弃掉一张牌，本次检定就得到+2{'{'}willpower{'}'}。如果你检定成功，记住你“施展过占卜法术”。位于“废弃的校舍”的任何调查员都可以发动此能力。",
+  "en": "{'{'}action{'}'} Test {'{'}willpower{'}'} (6): You attempt to perform a spell to gain more information about the Horseman. You may choose and discard any amount of cards from your hand to get +2 {'{'}willpower{'}'} on this test for each card discarded. If you succeed, remember that you “performed a divination spell.” Any investigator at Derelict Schoolhouse may activate this ability."
+ },
+ "scenario.tooltips.majorAndresTree.haunted": {
+  "zh": "<i>闹鬼</i> - 直到你的下个回合开始，你的所有技能值-1。",
+  "en": "_Haunted_ - You get -1 to all skills until the start of your next turn."
+ },
+ "scenario.tooltips.majorAndresTree.resign": {
+  "zh": "{'{'}action{'}'}：<i>撤退</i>。你逃出闹鬼的睡谷，回到安全的塔雷镇。",
+  "en": "{'{'}action{'}'}: _Resign._ You flee the haunted hollow back to the safety of Tarry Town."
+ },
+ "scenario.tooltips.markedByTheHorseman.shake": {
+  "zh": "{'{'}action{'}'}：检定{'{'}agility{'}'}(3)。如果你检定失败，无头骑士攻击你，即使他位于其他地点或在场外。无论检定成功或失败，弃掉“被骑士盯上”。",
+  "en": "{'{'}action{'}'}: Test {'{'}agility{'}'} (3). If you fail, The Headless Horseman attacks you, even if he is at another location or out of play. Whether you succeed or fail, discard Marked by the Horseman."
+ },
+ "scenario.tooltips.oldDutchChurch.name": {
+  "zh": "{'{'}action{'}'} 检定{'{'}intellect{'}'}(2)。老荷兰教堂上每有一个线索，本次检定难度+1。如果你检定成功，记住你“得知了骑士的名字”。",
+  "en": "{'{'}action{'}'} Test {'{'}intellect{'}'} (2). This test gets +1 difficulty for each clue on Old Dutch Church. If you succeed, remember that you “learned the Horseman's name.”"
+ },
+ "scenario.tooltips.onTheWingsOfTheWind.doom": {
+  "zh": "<i>强制</i> - 当本密谋推进时：保留场上所有地点上的毁灭标记。",
+  "en": "_Forced_ - When this agenda advances: Do not remove doom from each location in play."
+ },
+ "scenario.tooltips.quickeningRitual.break": {
+  "zh": "{'{'}action{'}'}：检定{'{'}willpower{'}'}(3)。如果你检定成功，弃掉“加速仪式”。如果你所在地点有横置的<i>女巫</i>敌人，你自动通过本次检定。",
+  "en": "{'{'}action{'}'}: Test {'{'}willpower{'}'} (3). If you succeed, discard Quickening Ritual. If there is an exhausted _Witch_ enemy at your location, you automatically succeed this test."
+ },
+ "scenario.tooltips.quickeningRitual.surge": {
+  "zh": "<i>强制</i> - 当你抽到的一张遭遇卡获得涌动时：受到1点伤害或1点恐惧。",
+  "en": "_Forced_ - When an encounter card that you have drawn gains surge: Take 1 damage or 1 horror."
+ },
+ "scenario.tooltips.secretiveHag.discard": {
+  "zh": "<i>强制</i> - 当诡秘的老巫婆位于你所在地点时，如果你揭示一个{'{'}skull{'}'}、{'{'}cultist{'}'}、{'{'}tablet{'}'}、{'{'}elderThing{'}'}或{'{'}autoFail{'}'}标记：随机弃掉你的一张手牌。",
+  "en": "_Forced_ - While Secretive Hag is at your location, if you reveal a {'{'}skull{'}'}, {'{'}cultist{'}'}, {'{'}tablet{'}'}, {'{'}elderThing{'}'}, or {'{'}autoFail{'}'} token: Discard a card from your hand at random."
+ },
+ "scenario.tooltips.secretiveHag.witch": {
+  "zh": "{'{'}reaction{'}'} 诡秘的老巫婆被击败后：记住你“审问过一位女巫长老”。",
+  "en": "{'{'}reaction{'}'} After Secretive Hag is defeated: Remember that you “interrogated an elder witch.”"
+ },
+ "scenario.tooltips.theHeadlessHorseman.flee": {
+  "zh": "<i>强制</i> - 当无头骑士将要被击败时，治愈他身上的所有伤害，弃掉附属在他身上的所有卡牌，并将他置于密谋牌库旁，处于场外。",
+  "en": "_Forced_ - When The Headless Horseman would be defeated, heal all damage from him, discard all cards attached to him, and move him next to the agenda deck, out of play."
+ },
+ "scenario.tooltips.theHeadlessHorseman.soul": {
+  "zh": "{'{'}reaction{'}'} 你成功躲避无头骑士后，受到1点恐惧：记住你“凝视过骑士的灵魂”。",
+  "en": "{'{'}reaction{'}'} After you successfully evade The Headless Horseman, take 1 horror: Remember that you “gazed into the Horseman's soul.”"
+ },
+ "scenario.tooltips.vanTasselFarmstead.hospitality": {
+  "zh": "{'{'}action{'}'} 如果你的手牌不超过2张且资源不超过2个：抽1张牌并获得1个资源（每回合限一次）。",
+  "en": "{'{'}action{'}'} If you have 2 or fewer cards and 2 or fewer resources: Draw a card and gain a resource. (Limit once per turn.)"
+ },
+ "scenario.tooltips.vanTasselFarmstead.parley": {
+  "zh": "{'{'}action{'}'}：<i>谈判</i>。检定{'{'}willpower{'}'}(7)。你可以花费任意数量的资源，每花费2个资源，本次检定难度降低1。如果你检定成功，记住你“询问过范布伦特的雇员”。",
+  "en": "{'{'}action{'}'}: _Parley._ Test {'{'}willpower{'}'} (7). You may spend any amount of resources to reduce this test's difficulty by 1 for every 2 resources spent. If you succeed, remember that you “interviewed Van Brunt's staff.”"
+ },
+ "scenario.tooltips.whitePlains.haunted": {
+  "zh": "<i>闹鬼</i> - 受到1点伤害。",
+  "en": "_Haunted_ - Take 1 damage."
+ },
+ "scenario.tooltips.whitePlains.skull": {
+  "zh": "{'{'}action{'}'}：检定{'{'}combat{'}'}或{'{'}agility{'}'}(4)。白平原每有一个<i>灵怪</i>敌人，本次检定难度+2。如果你检定成功，记住你“找回了骑士的头骨”。",
+  "en": "{'{'}action{'}'}: Test {'{'}combat{'}'} or {'{'}agility{'}'} (4). This test gets +2 difficulty for each _Geist_ enemy at White Plains. If you succeed, remember that you “recovered the Horseman's skull.”"
+ },
+ "scenario.tooltips.whitePlains.spawn": {
+  "zh": "<i>强制</i> - 当你揭示白平原时：从遭遇牌库和遭遇弃牌堆查找一个<i>灵怪</i>敌人，并将其生成在白平原（如果有3或4名玩家，改为查找并生成2个敌人）。",
+  "en": "_Forced_ - When you reveal White Plains: Search the encounter deck and discard pile for a _Geist_ enemy and spawn it at White Plains (2 enemies instead if there are 3 or 4 players)."
+ },
+ "scenario.tooltips.wileysSwamp.haunted": {
+  "zh": "<i>闹鬼</i> - 失去1个资源。如果你检定失败且低于难度至少2点，再受到1点恐惧。",
+  "en": "_Haunted_ - Lose 1 resource. If you failed by 2 or more, also take 1 horror."
+ },
+ "scenario.tooltips.wileysSwamp.path": {
+  "zh": "{'{'}action{'}'}：检定{'{'}intellect{'}'}或{'{'}willpower{'}'}(6)。场上所有地点合计每有一个毁灭标记，本次检定难度降低1。如果你检定成功，记住你“研究过骑士的路线”。",
+  "en": "{'{'}action{'}'}: Test {'{'}intellect{'}'} or {'{'}willpower{'}'} (6). Reduce this test's difficulty by 1 for each doom on a location in play. If you succeed, remember that you “studied the Horseman's path.”"
+ },
+ "scenario.tooltips.witchOfTheHollow.curse": {
+  "zh": "<i>强制</i> - 谷中女巫攻击你后，如果你的威胁区域没有<i>诅咒</i>诡计卡牌：从遭遇牌库和遭遇弃牌堆查找一张<i>诅咒</i>诡计，将其放置入场，位于你的威胁区域。",
+  "en": "_Forced_ - After Witch of the Hollow attacks you, if there are no _Curse_ treachery cards in your threat area: Search the encounter deck and discard pile for a _Curse_ treachery and put it into play in your threat area."
+ },
+ "scenario.tooltips.witchOfTheHollow.doom": {
+  "zh": "<i>强制</i> - 轮次结束时，在谷中女巫身上放置1个毁灭标记。",
+  "en": "_Forced_ - At the end of the round, place 1 doom on Witch of the Hollow."
+ },
+ "scenario.vanTasselFarmstead.label.resourcesToSpend": {
+  "zh": "花费至多{count}个资源，每花费2个资源，本次检定难度降低1",
+  "en": "Spend up to {count} resources to reduce this test's difficulty by 1 for every 2 spent"
+ },
+ "traits.SleepyHollow": {
+  "zh": "睡谷",
+  "en": "Sleepy Hollow"
+ },
+ "translationNotice": {
+  "zh": "非官方翻译",
+  "en": "Unofficial translation"
+ }
+}

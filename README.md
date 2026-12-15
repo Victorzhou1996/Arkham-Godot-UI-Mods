@@ -57,6 +57,12 @@
 
 ---
 
+## 已做好的 mod
+
+源码在 [`mods/`](mods/)，按类型分：[`mods/cards/`](mods/cards/)（卡牌）、[`mods/scenarios/`](mods/scenarios/)（剧本）。C 写卡用的头文件和编译脚本在 [`sdk/`](sdk/)。
+
+---
+
 ## 3. 文档
 
 | 文件 | 内容 |
