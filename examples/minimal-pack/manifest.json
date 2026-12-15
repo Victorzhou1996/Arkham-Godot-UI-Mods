@@ -1,0 +1,65 @@
+{
+  "id": "my-first-mod",
+  "version": "1",
+  "api": 1,
+  "lib": true,
+  "about": {
+    "zh": "示例 mod：一张自制支援卡「符文短棍」。",
+    "en": "Example mod: one homebrew asset, Runed Baton."
+  },
+  "cards": [
+    {
+      "code": ":myfirst:001",
+      "kind": "asset",
+      "script": "myfirst-001.js",
+      "name": "Runed Baton",
+      "cost": 2,
+      "level": 0,
+      "classes": ["mystic"],
+      "skills": ["combat"],
+      "traits": ["Item", "Weapon", "Melee"],
+      "slots": ["hand"],
+      "catalog": {
+        "code": ":myfirst:001",
+        "name": "Runed Baton",
+        "type_code": "asset",
+        "faction_code": "mystic",
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "pack_code": "myfirst",
+        "official": false,
+        "cost": 2,
+        "traits": "Item. Weapon. Melee.",
+        "real_slot": "Hand",
+        "text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack. If at least 1 of your arcane slots is filled, this attack deals +1 damage."
+      },
+      "front": {
+        "code": ":myfirst:001",
+        "name": "符文短棍",
+        "real_name": "Runed Baton",
+        "text": "[action]：<b>攻击</b>。本次攻击得到+1[combat]。如果你至少有1个法术槽位被占用，本次攻击+1伤害。",
+        "real_text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack. If at least 1 of your arcane slots is filled, this attack deals +1 damage.",
+        "traits": "道具. 武器. 近战",
+        "real_traits": "Item. Weapon. Melee.",
+        "type_code": "asset",
+        "faction_code": "mystic",
+        "pack_code": "myfirst",
+        "xp": 0,
+        "cost": 2,
+        "deck_limit": 2,
+        "slot": "手部",
+        "real_slot": "Hand",
+        "skill_combat": 1,
+        "faction_name": "神秘者",
+        "type_name": "支援",
+        "pack_name": "My First Mod（自制）",
+        "aliases": ["c:myfirst:001"]
+      },
+      "fx": {
+        "enter": { "effect": "motes", "color": "violet" },
+        "ability": { "effect": "caption", "color": "violet", "text": { "zh": "符文共鸣", "en": "Rune hum" } }
+      }
+    }
+  ]
+}

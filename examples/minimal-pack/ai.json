@@ -1,0 +1,11 @@
+{
+  "cards": {
+    ":myfirst:001": {
+      "note": "当武器看：攻击 +1 战斗；法术槽位被占用时另 +1 伤害，这里按不加伤害估。",
+      "category": "weapon",
+      "wSkill": "combat",
+      "wCombat": 1,
+      "wDamage": 0
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manifest.schema.json",
+  "title": "诡镇奇谈 card mod manifest.json (api 1)",
+  "description": "See docs/manifest.md. The game ignores unknown fields; this schema rejects them so that typos are caught.",
+  "type": "object",
+  "required": ["id", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "Pack name: lowercase letters, digits, - and _, starting with a letter or digit, at most 40 characters.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$"
+    },
+    "version": { "description": "Must be a string, e.g. \"1\". Default \"0\".", "type": "string" },
+    "api": { "description": "Mod interface version. JavaScript cards: 1.", "type": "integer", "minimum": 1, "default": 1 },
+    "lib": { "description": "true = load the game's built-in card-lib.js before each card script.", "type": "boolean" },
+    "about": { "$ref": "#/definitions/text" },
+    "dev": { "description": "true = only loaded by development builds. Leave out for packs given to players.", "type": "boolean" },
+    "wasm": { "description": "api 2 only (preview): a .wasm file inside the pack. Not recommended in this release.", "type": "string" },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/card" }
+    }
+  },
+  "definitions": {
+    "text": {
+      "description": "A string, or {\"zh\": ..., \"en\": ...}.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "zh": { "type": "string" }, "en": { "type": "string" } },
+          "minProperties": 1
+        }
+      ]
+    },
+    "code": {
+      "description": "Card code \":prefix:number\", e.g. \":myfirst:001\". Use a three-digit number (001-999): proxy cards are found by it.",
+      "type": "string",
+      "pattern": "^:[^:]+:.+$"
+    },
+    "card": {
+      "type": "object",
+      "required": ["code", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "$ref": "#/definitions/code" },
+        "kind": { "description": "asset (default) or proxy.", "type": "string", "enum": ["asset", "proxy"] },
+        "name": { "description": "English card name used by the rules core. A plain string, never {zh,en}.", "type": "string", "minLength": 1 },
+        "script": { "description": "Rule script file inside the pack, e.g. \"myfirst-001.js\". Leave out for a card without rules.", "type": "string" },
+        "cost": { "type": ["integer", "null"] },
+        "level": { "type": ["integer", "null"] },
+        "classes": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["guardian", "seeker", "rogue", "mystic", "survivor", "neutral"] }
+        },
+        "skills": {
+          "description": "Skill icons; repeat a value for two icons.",
+          "type": "array",
+          "items": { "type": "string", "enum": ["willpower", "intellect", "combat", "agility", "wild"] }
+        },
+        "traits": {
+          "description": "English trait names as printed, e.g. Item, Weapon, Melee, Spell.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "slots": {
+          "description": "Slots taken; repeat a value for two (two hands = [\"hand\", \"hand\"]).",
+          "type": "array",
+          "items": { "type": "string", "enum": ["hand", "arcane", "accessory", "body", "ally", "tarot", "head"] }
+        },
+        "unique": { "type": "boolean" },
+        "catalog": { "$ref": "#/definitions/catalog" },
+        "front": { "$ref": "#/definitions/front" },
+        "art": { "description": "Whole card face image inside the pack (png, jpg or webp).", "type": "string" },
+        "artBack": { "description": "Back face image inside the pack (double-sided cards only).", "type": "string" },
+        "fx": { "$ref": "#/definitions/fx" },
+        "build": { "description": "Advanced: fields that override the deck-builder entry derived from front.", "type": "object" }
+      }
+    },
+    "catalog": {
+      "description": "Deck-building entry (ArkhamDB format). Rule-facing text (name, traits) in English. Leave out for proxy cards.",
+      "type": "object",
+      "required": ["code", "name", "type_code"],
+      "properties": {
+        "code": { "$ref": "#/definitions/code" },
+        "name": { "type": "string" },
+        "type_code": { "type": "string", "enum": ["asset"] },
+        "faction_code": { "type": "string", "enum": ["guardian", "seeker", "rogue", "mystic", "survivor", "neutral"] },
+        "faction2_code": { "type": "string", "enum": ["guardian", "seeker", "rogue", "mystic", "survivor", "neutral"] },
+        "xp": { "type": ["integer", "null"] },
+        "traits": { "description": "e.g. \"Item. Weapon. Melee.\"", "type": "string" },
+        "deck_limit": { "type": "integer", "minimum": 0 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "pack_code": { "type": "string" },
+        "official": { "type": "boolean", "enum": [false] }
+      }
+    },
+    "front": {
+      "description": "Display data (the game's card-table format). front.code must equal the card code.",
+      "type": "object",
+      "required": ["code", "name", "real_name", "type_code"],
+      "properties": {
+        "code": { "$ref": "#/definitions/code" },
+        "name": { "description": "Chinese name.", "type": "string" },
+        "real_name": { "description": "English name.", "type": "string" },
+        "text": { "type": "string" },
+        "real_text": { "type": "string" },
+        "traits": { "type": "string" },
+        "real_traits": { "type": "string" },
+        "type_code": { "type": "string", "enum": ["asset"] },
+        "faction_code": { "type": "string" },
+        "faction2_code": { "type": "string" },
+        "pack_code": { "type": "string" },
+        "encounter_code": { "description": "Proxy cards only.", "type": "string" },
+        "xp": { "type": ["integer", "null"] },
+        "cost": { "type": ["integer", "null"] },
+        "deck_limit": { "type": "integer" },
+        "slot": { "type": "string" },
+        "real_slot": { "type": "string" },
+        "skill_willpower": { "type": "integer" },
+        "skill_intellect": { "type": "integer" },
+        "skill_combat": { "type": "integer" },
+        "skill_agility": { "type": "integer" },
+        "skill_wild": { "type": "integer" },
+        "faction_name": { "type": "string" },
+        "type_name": { "type": "string" },
+        "pack_name": { "type": "string" },
+        "illustrator": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "fx": {
+      "type": "object",
+      "propertyNames": { "enum": ["enter", "leave", "exhaust", "ready", "ability"] },
+      "additionalProperties": { "$ref": "#/definitions/fxStep" }
+    },
+    "fxStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "type": "string", "enum": ["pulse", "ripple", "motes", "caption", "none"], "default": "pulse" },
+        "color": {
+          "default": "gold",
+          "anyOf": [
+            { "type": "string", "enum": ["gold", "ruby", "pearl", "jade", "violet"] },
+            { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+          ]
+        },
+        "text": {
+          "description": "Caption text, at most 12 characters (longer text is cut).",
+          "oneOf": [
+            { "type": "string", "maxLength": 12 },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": { "zh": { "type": "string", "maxLength": 12 }, "en": { "type": "string", "maxLength": 12 } }
+            }
+          ]
+        },
+        "sound": {
+          "description": "A built-in sound name, or a .ogg/.wav file inside the pack (up to 1 MB).",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["click", "draw", "play-card", "shuffle", "encounter", "chaos", "chaos-place", "chaos-draw", "test-success", "test-fail", "damage", "horror", "doom", "act", "agenda", "phase", "turn"]
+            },
+            { "type": "string", "pattern": "^[^:]+\\.(ogg|wav|OGG|WAV)$" }
+          ]
+        }
+      }
+    }
+  }
+}
