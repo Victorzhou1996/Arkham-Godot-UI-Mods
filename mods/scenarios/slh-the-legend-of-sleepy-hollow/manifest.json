@@ -1,6 +1,6 @@
 {
  "id": "slh",
- "version": "0.4",
+ "version": "0.4.1",
  "api": 2,
  "dev": true,
  "name": {
@@ -6727,7 +6727,11 @@
    "key": "mod.slh",
    "sideStoryCost": 2,
    "nameZh": "睡谷传说（mod 版）",
-   "cover": "fan-the-legend-of-sleepy-hollow-001"
+   "cover": "fan-the-legend-of-sleepy-hollow-001",
+   "endings": {
+    "resolution1": "art/ending-1.webp",
+    "resolution2": "art/ending-2.webp"
+   }
   }
  ]
 }

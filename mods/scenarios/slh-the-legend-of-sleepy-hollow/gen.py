@@ -254,10 +254,14 @@ scenario["key"] = "mod.slh"
 scenario["sideStoryCost"] = 2
 scenario["nameZh"] = "睡谷传说（mod 版）"
 scenario["cover"] = "fan-the-legend-of-sleepy-hollow-001"
+# 专用结局图（作者 12-15「睡谷需要有专用的结局图」，GPT 画、作者 12-16「可以用」；inbox/art/endings-slh-1215）
+for _r in (1, 2):
+    shutil.copyfile(ROOT + f"inbox/art/endings-slh-1215/resolution{_r}/full.webp", os.path.join(here0, "art", f"ending-{_r}.webp"))
+scenario["endings"] = {"resolution1": "art/ending-1.webp", "resolution2": "art/ending-2.webp"}
 cards = flatten(cards)
 scenario = flatten(scenario)
 manifest = {
-    "id": "slh", "version": "0.4", "api": 2, "dev": True,
+    "id": "slh", "version": "0.4.1", "api": 2, "dev": True,
     "name": {"zh": "睡谷传说（JSON mod 试做）", "en": "The Legend of Sleepy Hollow (JSON mod trial)"},
     "about": {"zh": "把核心里的《睡谷传说》改写成 JSON mod 的试做包；非官方翻译。", "en": "Trial: The Legend of Sleepy Hollow rewritten as a JSON mod."},
     "cards": cards, "scenarios": [scenario],
