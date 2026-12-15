@@ -1,6 +1,6 @@
 # 已做好的 mod 源码
 
-按类型分文件夹放。这里只放**源码和数据**，不放打好的 zip、编好的 `.wasm`，也不放卡图（卡图来自原作者或游戏卡图库，不在这里分发）。
+按类型分文件夹放。这里只放**源码和数据**，不放打好的 zip、编好的 `.wasm`；卡图在各包的 `art/` 里。
 
 | 类型 | 文件夹 | 说明 |
 |---|---|---|
@@ -9,4 +9,4 @@
 
 公用的 C 头文件、标准库和编译脚本在 [`../sdk/`](../sdk/)。
 
-> English: source of finished mods, grouped by kind (`cards/`, `scenarios/`). Source and data only — no built zips, no `.wasm`, no card art.
+> English: source of finished mods, grouped by kind (`cards/`, `scenarios/`). Source and data only — no built zips or `.wasm`; card art is in each pack's `art/`.

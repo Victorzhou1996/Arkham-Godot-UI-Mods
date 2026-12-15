@@ -1,7 +1,7 @@
 # 诡镇奇谈 Mod 制作说明
 
 给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）做卡牌 mod 的说明、接口和示例。
-本仓库只有说明文档、接口描述、一个公用函数库和一个示例包；不含游戏本体，也不含任何官方卡图或卡文。
+本仓库有说明文档、接口描述、公用函数库、示例包，以及已做好的 mod 源码（`mods/`，含卡图）；不含游戏本体。
 
 > English: this repository documents how to write card mods for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.

@@ -10,6 +10,6 @@
 | `text.json`、`i18n/` | 中英文文字（中文为非官方翻译；术语对照 0712 卡表） |
 | `ai.json` | 给游戏内 AI 的提示 |
 
-**状态**：开发版才能装（需要开发版规则核心的 JSON 卡语言），`manifest.json` 里 `"dev": true`。卡图、结局图不在这里。
+**状态**：开发版才能装（需要开发版规则核心的 JSON 卡语言），`manifest.json` 里 `"dev": true`。卡图在 `art/`（原作者已开源；中文卡面用开源制卡器重排）；专用结局图下一版加。
 
-> English: The Legend of Sleepy Hollow rewritten as a JSON scenario mod (trial). Needs the dev rules core. Card art not included.
+> English: The Legend of Sleepy Hollow rewritten as a JSON scenario mod (trial). Needs the dev rules core. Card art is in `art/` (released as open source by the original author).

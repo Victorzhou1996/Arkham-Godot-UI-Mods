@@ -8,6 +8,6 @@
 | `manifest.json` | 包信息和卡面数据（卡号 `:yc5:001`，光环代理卡 `:yc5:002`） |
 
 **编译**：用 `../../../sdk/build.sh`（clang，目标 wasm32），会用到 `sdk/arkham_mod.h`。
-**卡图**：不在这里。游戏里用 3 级咏春棍的卡面拼改，没有新画。
+**卡图**：`art/`（001 本卡、002 光环），用 3 级咏春棍的卡面拼改，没有新画。
 
-> English: Dragon Pole (level 5), a homebrew card written in C and compiled to WebAssembly. Card art is not included.
+> English: Dragon Pole (level 5), a homebrew card written in C and compiled to WebAssembly. Card art is in `art/`.
