@@ -1,0 +1,65 @@
+{
+ "_about": "幻梦之力各卡的梦境值（logic_fg.py 用）。",
+ "cards": [
+  {
+   "code": "14002",
+   "dreaming": 4
+  },
+  {
+   "code": "14003",
+   "dreaming": 3
+  },
+  {
+   "code": "14013",
+   "dreaming": 2
+  },
+  {
+   "code": "14016",
+   "dreaming": 2
+  },
+  {
+   "code": "14017",
+   "dreaming": 3
+  },
+  {
+   "code": "14026",
+   "dreaming": 2
+  },
+  {
+   "code": "14030",
+   "dreaming": 3
+  },
+  {
+   "code": "14033",
+   "dreaming": 3
+  },
+  {
+   "code": "14040",
+   "dreaming": 2
+  },
+  {
+   "code": "14045",
+   "dreaming": 3
+  },
+  {
+   "code": "14054",
+   "dreaming": 3
+  },
+  {
+   "code": "14055",
+   "dreaming": 3
+  },
+  {
+   "code": "14057",
+   "dreaming": 2
+  },
+  {
+   "code": "14061",
+   "dreaming": 2
+  },
+  {
+   "code": "14067",
+   "dreaming": 2
+  }
+ ]
+}

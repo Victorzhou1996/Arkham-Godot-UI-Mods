@@ -1,0 +1,7619 @@
+{
+ "_about": "游戏自带的幻梦之力 0.3.2 交给规则核心的部分：每张卡的 code / kind / type / name / def / meta。卡面文字（front）、组牌目录（catalog）、卡图、text.json 不在这里。",
+ "id": "pod",
+ "version": "0.3.2",
+ "api": 2,
+ "cards": [
+  {
+   "code": ":pod:14002",
+   "kind": "json",
+   "type": "asset",
+   "name": "Knight of Celephaïs",
+   "def": {
+    "cardTraits": [
+     "Ally",
+     "Soldier",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     }
+    ],
+    "classSymbols": [
+     "Guardian"
+    ],
+    "level": 0,
+    "slots": [
+     "AllySlot"
+    ]
+   },
+   "meta": {
+    "dreaming": 4,
+    "health": 3,
+    "sanity": 2,
+    "_modifiers": [
+     {
+      "kind": "investigator",
+      "matcher": {
+       "tag": "InvestigatorMatches",
+       "contents": [
+        {
+         "tag": "NotInvestigator",
+         "contents": {
+          "tag": "InvestigatorWithId",
+          "contents": "$controller"
+         }
+        },
+        {
+         "tag": "InvestigatorAt",
+         "contents": {
+          "tag": "LocationWithAsset",
+          "contents": {
+           "tag": "AssetWithId",
+           "contents": "$id"
+          }
+         }
+        }
+       ]
+      },
+      "modifiers": [
+       {
+        "tag": "CanAssignDamageToAsset",
+        "contents": "$id"
+       },
+       {
+        "tag": "CanAssignHorrorToAsset",
+        "contents": "$id"
+       }
+      ]
+     }
+    ],
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "AssetDefeated",
+        "contents": [
+         "When",
+         {
+          "tag": "ByAny"
+         },
+         {
+          "tag": "AssetWithId",
+          "contents": "$id"
+         }
+        ]
+       },
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetMatches",
+            "contents": [
+             {
+              "tag": "AssetIs",
+              "contents": "c:dreaming:001"
+             },
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "You"
+              }
+             }
+            ]
+           },
+           {
+            "tag": "AssetWithTokens",
+            "contents": [
+             {
+              "tag": "GreaterThanOrEqualTo",
+              "contents": {
+               "tag": "Static",
+               "contents": 1
+              }
+             },
+             "custom:dream"
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.knightDefeated",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$iid"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "removeDream": {
+            "from": "$d",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.removeDreamFrom"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14003",
+   "kind": "json",
+   "type": "asset",
+   "name": "Knight's Longsword",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Weapon",
+     "Melee",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Guardian"
+    ],
+    "level": 0,
+    "slots": [
+     "HandSlot"
+    ]
+   },
+   "meta": {
+    "dreaming": 3,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.longswordFight",
+      "steps": [
+       {
+        "fight": {
+         "modifiers": [
+          {
+           "tag": "DamageDealt",
+           "contents": 1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "IfEnemyDefeated",
+        "contents": [
+         "After",
+         {
+          "tag": "You"
+         },
+         {
+          "tag": "BySource",
+          "contents": {
+           "tag": "SourceIsAbility",
+           "contents": {
+            "tag": "AbilityIs",
+            "contents": [
+             {
+              "tag": "AssetSource",
+              "contents": "$id"
+             },
+             1
+            ]
+           }
+          }
+         },
+         {
+          "tag": "AnyEnemy"
+         }
+        ]
+       },
+       "cost": {
+        "tag": "ExhaustCost",
+        "contents": {
+         "tag": "AssetTarget",
+         "contents": "$id"
+        }
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetMatches",
+            "contents": [
+             {
+              "tag": "AssetIs",
+              "contents": "c:dreaming:001"
+             },
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "You"
+              }
+             }
+            ]
+           },
+           {
+            "tag": "AssetWithTokens",
+            "contents": [
+             {
+              "tag": "GreaterThanOrEqualTo",
+              "contents": {
+               "tag": "Static",
+               "contents": 1
+              }
+             },
+             "custom:dream"
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.longswordDefeat",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$iid"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "removeDream": {
+            "from": "$d",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.removeDreamFrom"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14008",
+   "kind": "json",
+   "type": "skill",
+   "name": "Dream Mastery",
+   "def": {
+    "cardTraits": [
+     "Practiced"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     }
+    ],
+    "classSymbols": [
+     "Guardian"
+    ],
+    "level": 0
+   },
+   "meta": {
+    "_handlers": [
+     {
+      "on": "PassedSkillTest",
+      "requires": [
+       [
+        "$3",
+        {
+         "tag": "SkillTarget",
+         "contents": "$id"
+        }
+       ]
+      ],
+      "steps": [
+       {
+        "let": "iid",
+        "be": "$owner"
+       },
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorAt",
+                "contents": {
+                 "tag": "LocationWithInvestigator",
+                 "contents": {
+                  "tag": "InvestigatorWithId",
+                  "contents": "$iid"
+                 }
+                }
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "removeDream": {
+            "from": "$d",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.removeDreamFrom"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14011",
+   "kind": "json",
+   "type": "event",
+   "name": "Oathsworn",
+   "def": {
+    "cardTraits": [
+     "Upgrade",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Guardian"
+    ],
+    "level": 3,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 0
+    },
+    "criteria": {
+     "tag": "AssetExists",
+     "contents": {
+      "tag": "AssetMatches",
+      "contents": [
+       {
+        "tag": "AssetWithTrait",
+        "contents": "Ally"
+       },
+       {
+        "tag": "AssetControlledBy",
+        "contents": {
+         "tag": "InvestigatorAt",
+         "contents": {
+          "tag": "LocationWithInvestigator",
+          "contents": {
+           "tag": "You"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "chooseFrom": {
+       "query": {
+        "kind": "asset",
+        "matcher": {
+         "tag": "AssetMatches",
+         "contents": [
+          {
+           "tag": "AssetWithTrait",
+           "contents": "Ally"
+          },
+          {
+           "tag": "AssetControlledBy",
+           "contents": {
+            "tag": "InvestigatorAt",
+            "contents": {
+             "tag": "LocationWithInvestigator",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       "bind": "a",
+       "steps": [
+        {
+         "place": {
+          "target": {
+           "tag": "EventTarget",
+           "contents": "$id"
+          },
+          "placement": {
+           "tag": "AttachedToAsset",
+           "contents": [
+            "$a",
+            null
+           ]
+          }
+         }
+        }
+       ],
+       "questionLabel": "$mod.pod.labels.oathswornAttach"
+      }
+     }
+    ],
+    "_modifiers": [
+     {
+      "kind": "asset",
+      "matcher": {
+       "tag": "AssetWithAttachedEvent",
+       "contents": {
+        "tag": "EventWithId",
+        "contents": "$id"
+       }
+      },
+      "modifiers": [
+       {
+        "tag": "HealthModifier",
+        "contents": 1
+       },
+       {
+        "tag": "SanityModifier",
+        "contents": 1
+       }
+      ]
+     }
+    ],
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "AssetDefeated",
+        "contents": [
+         "When",
+         {
+          "tag": "ByAny"
+         },
+         {
+          "tag": "AssetWithAttachedEvent",
+          "contents": {
+           "tag": "EventWithId",
+           "contents": "$id"
+          }
+         }
+        ]
+       },
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "tooltip": "$mod.pod.tooltips.oathswornSave",
+      "steps": [
+       {
+        "query": {
+         "kind": "asset",
+         "matcher": {
+          "tag": "AssetWithAttachedEvent",
+          "contents": {
+           "tag": "EventWithId",
+           "contents": "$id"
+          }
+         }
+        },
+        "mode": "first",
+        "bind": "host"
+       },
+       {
+        "push": {
+         "tag": "Discard",
+         "contents": [
+          "$iid",
+          "$source",
+          {
+           "tag": "EventTarget",
+           "contents": "$id"
+          }
+         ]
+        }
+       },
+       {
+        "when": {
+         "ne": [
+          "$host",
+          null
+         ]
+        },
+        "then": [
+         {
+          "flipFacedown": {
+           "asset": "$host",
+           "dreams": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14013",
+   "kind": "json",
+   "type": "asset",
+   "name": "Somnium Shotcaster",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Weapon",
+     "Firearm",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Guardian"
+    ],
+    "level": 4,
+    "slots": [
+     "HandSlot"
+    ],
+    "fastWindow": {
+     "tag": "AnyWindow"
+    },
+    "uses": {
+     "type": "Ammo",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 4
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 2,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "AssetEntersPlay",
+        "contents": [
+         "When",
+         {
+          "tag": "AssetWithId",
+          "contents": "$id"
+         }
+        ]
+       },
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "AnyEnemy"
+          }
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.shotcasterEnter",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "enemy",
+          "matcher": {
+           "tag": "AnyEnemy"
+          }
+         },
+         "bind": "e",
+         "steps": [
+          {
+           "push": {
+            "tag": "DamageMessage",
+            "contents": {
+             "tag": "DealDamage_",
+             "contents": [
+              {
+               "tag": "EnemyTarget",
+               "contents": "$e"
+              },
+              {
+               "damageAssignmentSource": "$source",
+               "damageAssignmentAmount": 1,
+               "damageAssignmentDamageEffect": "NonAttackDamageEffect",
+               "damageAssignmentDirect": false,
+               "damageAssignmentDelayed": false
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Ammo",
+           1
+          ]
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.shotcasterFight",
+      "steps": [
+       {
+        "fight": {
+         "modifiers": [
+          {
+           "tag": "SkillModifier",
+           "skillType": "SkillCombat",
+           "value": 2
+          },
+          {
+           "tag": "DamageDealt",
+           "contents": 1
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14016",
+   "kind": "json",
+   "type": "asset",
+   "name": "Grimoire of Ages",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Tome",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     }
+    ],
+    "classSymbols": [
+     "Seeker"
+    ],
+    "level": 0,
+    "slots": [
+     "HandSlot"
+    ],
+    "uses": {
+     "type": "Secret",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 3
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 2,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "AssetEntersPlay",
+        "contents": [
+         "After",
+         {
+          "tag": "AssetWithId",
+          "contents": "$id"
+         }
+        ]
+       },
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "DifferentAssetsExist",
+         "contents": [
+          {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetOneOf",
+               "contents": [
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:dreaming:001"
+                },
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:pod:14028"
+                }
+               ]
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "You"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetOneOf",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetMatches",
+               "contents": [
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:pod:14028"
+                },
+                {
+                 "tag": "AssetWithTokens",
+                 "contents": [
+                  {
+                   "tag": "LessThan",
+                   "contents": {
+                    "tag": "Static",
+                    "contents": 5
+                   }
+                  },
+                  "custom:dream"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "AssetControlledBy",
+             "contents": {
+              "tag": "You"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.grimoireEnter",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetOneOf",
+               "contents": [
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:dreaming:001"
+                },
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:pod:14028"
+                }
+               ]
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$iid"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "from",
+         "steps": [
+          {
+           "chooseFrom": {
+            "query": {
+             "kind": "asset",
+             "matcher": {
+              "tag": "AssetMatches",
+              "contents": [
+               {
+                "tag": "AssetMatches",
+                "contents": [
+                 {
+                  "tag": "AssetOneOf",
+                  "contents": [
+                   {
+                    "tag": "AssetIs",
+                    "contents": "c:dreaming:001"
+                   },
+                   {
+                    "tag": "AssetIs",
+                    "contents": "c:pod:14028"
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "AssetControlledBy",
+                  "contents": {
+                   "tag": "InvestigatorWithId",
+                   "contents": "$iid"
+                  }
+                 }
+                ]
+               },
+               {
+                "tag": "NotAsset",
+                "contents": {
+                 "tag": "AssetWithId",
+                 "contents": "$from"
+                }
+               },
+               {
+                "tag": "NotAsset",
+                "contents": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetIs",
+                   "contents": "c:pod:14028"
+                  },
+                  {
+                   "tag": "AssetWithTokens",
+                   "contents": [
+                    {
+                     "tag": "GreaterThanOrEqualTo",
+                     "contents": {
+                      "tag": "Static",
+                      "contents": 5
+                     }
+                    },
+                    "custom:dream"
+                   ]
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "bind": "to",
+            "steps": [
+             {
+              "moveDream": {
+               "from": "$from",
+               "to": "$to",
+               "amount": 1
+              }
+             }
+            ],
+            "questionLabel": "$mod.pod.labels.moveDreamTo"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.moveDreamFrom"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "FastAbility'",
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Secret",
+           1
+          ]
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "DuringTurn",
+         "contents": {
+          "tag": "You"
+         }
+        },
+        {
+         "tag": "InvestigatorExists",
+         "contents": {
+          "tag": "InvestigatorMatches",
+          "contents": [
+           {
+            "tag": "InvestigatorAt",
+            "contents": {
+             "tag": "LocationWithInvestigator",
+             "contents": {
+              "tag": "You"
+             }
+            }
+           },
+           {
+            "tag": "InvestigatorWithoutModifier",
+            "contents": {
+             "tag": "CannotDrawCards"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.grimoireDraw",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "investigator",
+          "matcher": {
+           "tag": "InvestigatorMatches",
+           "contents": [
+            {
+             "tag": "InvestigatorAt",
+             "contents": {
+              "tag": "LocationWithInvestigator",
+              "contents": {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             }
+            },
+            {
+             "tag": "InvestigatorWithoutModifier",
+             "contents": {
+              "tag": "CannotDrawCards"
+             }
+            }
+           ]
+          }
+         },
+         "bind": "who",
+         "steps": [
+          {
+           "draw": {
+            "iid": "$who",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.grimoireDrawWho"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14017",
+   "kind": "json",
+   "type": "asset",
+   "name": "Lunar Charts",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     }
+    ],
+    "classSymbols": [
+     "Seeker"
+    ],
+    "level": 0,
+    "slots": [
+     "HandSlot"
+    ],
+    "uses": {
+     "type": "Secret",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 3
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 3,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Investigate"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Secret",
+           1
+          ]
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.lunarInvestigate",
+      "steps": [
+       {
+        "investigate": {
+         "modifiers": [
+          {
+           "tag": "SkillModifier",
+           "skillType": "SkillIntellect",
+           "value": 2
+          }
+         ],
+         "onSuccess": {
+          "steps": [
+           {
+            "when": {
+             "tag": "DifferentAssetsExist",
+             "contents": [
+              {
+               "tag": "AssetMatches",
+               "contents": [
+                {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetOneOf",
+                   "contents": [
+                    {
+                     "tag": "AssetIs",
+                     "contents": "c:dreaming:001"
+                    },
+                    {
+                     "tag": "AssetIs",
+                     "contents": "c:pod:14028"
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "AssetControlledBy",
+                   "contents": {
+                    "tag": "You"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "tag": "AssetWithTokens",
+                 "contents": [
+                  {
+                   "tag": "GreaterThanOrEqualTo",
+                   "contents": {
+                    "tag": "Static",
+                    "contents": 1
+                   }
+                  },
+                  "custom:dream"
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "AssetMatches",
+               "contents": [
+                {
+                 "tag": "AssetOneOf",
+                 "contents": [
+                  {
+                   "tag": "AssetIs",
+                   "contents": "c:dreaming:001"
+                  },
+                  {
+                   "tag": "AssetMatches",
+                   "contents": [
+                    {
+                     "tag": "AssetIs",
+                     "contents": "c:pod:14028"
+                    },
+                    {
+                     "tag": "AssetWithTokens",
+                     "contents": [
+                      {
+                       "tag": "LessThan",
+                       "contents": {
+                        "tag": "Static",
+                        "contents": 5
+                       }
+                      },
+                      "custom:dream"
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "tag": "AssetControlledBy",
+                 "contents": {
+                  "tag": "You"
+                 }
+                }
+               ]
+              }
+             ]
+            },
+            "then": [
+             {
+              "chooseFrom": {
+               "query": {
+                "kind": "asset",
+                "matcher": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetMatches",
+                   "contents": [
+                    {
+                     "tag": "AssetOneOf",
+                     "contents": [
+                      {
+                       "tag": "AssetIs",
+                       "contents": "c:dreaming:001"
+                      },
+                      {
+                       "tag": "AssetIs",
+                       "contents": "c:pod:14028"
+                      }
+                     ]
+                    },
+                    {
+                     "tag": "AssetControlledBy",
+                     "contents": {
+                      "tag": "InvestigatorWithId",
+                      "contents": "$iid"
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "AssetWithTokens",
+                   "contents": [
+                    {
+                     "tag": "GreaterThanOrEqualTo",
+                     "contents": {
+                      "tag": "Static",
+                      "contents": 1
+                     }
+                    },
+                    "custom:dream"
+                   ]
+                  }
+                 ]
+                }
+               },
+               "bind": "from",
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetMatches",
+                      "contents": [
+                       {
+                        "tag": "AssetOneOf",
+                        "contents": [
+                         {
+                          "tag": "AssetIs",
+                          "contents": "c:dreaming:001"
+                         },
+                         {
+                          "tag": "AssetIs",
+                          "contents": "c:pod:14028"
+                         }
+                        ]
+                       },
+                       {
+                        "tag": "AssetControlledBy",
+                        "contents": {
+                         "tag": "InvestigatorWithId",
+                         "contents": "$iid"
+                        }
+                       }
+                      ]
+                     },
+                     {
+                      "tag": "NotAsset",
+                      "contents": {
+                       "tag": "AssetWithId",
+                       "contents": "$from"
+                      }
+                     },
+                     {
+                      "tag": "NotAsset",
+                      "contents": {
+                       "tag": "AssetMatches",
+                       "contents": [
+                        {
+                         "tag": "AssetIs",
+                         "contents": "c:pod:14028"
+                        },
+                        {
+                         "tag": "AssetWithTokens",
+                         "contents": [
+                          {
+                           "tag": "GreaterThanOrEqualTo",
+                           "contents": {
+                            "tag": "Static",
+                            "contents": 5
+                           }
+                          },
+                          "custom:dream"
+                         ]
+                        }
+                       ]
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "to",
+                  "steps": [
+                   {
+                    "moveDream": {
+                     "from": "$from",
+                     "to": "$to",
+                     "amount": 1
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.moveDreamTo"
+                 }
+                }
+               ],
+               "questionLabel": "$mod.pod.labels.moveDreamFrom",
+               "optional": true,
+               "declineLabel": "$mod.pod.labels.dreamDecline"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14021",
+   "kind": "json",
+   "type": "event",
+   "name": "Oneiric Insight",
+   "def": {
+    "cardTraits": [
+     "Insight",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Seeker"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 1
+    }
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "chooseFrom": {
+       "query": {
+        "kind": "investigator",
+        "matcher": {
+         "tag": "Anyone"
+        }
+       },
+       "bind": "who",
+       "portraits": true,
+       "questionLabel": "$mod.pod.labels.insightWho",
+       "steps": [
+        {
+         "let": "iid",
+         "be": "$who"
+        },
+        {
+         "search": {
+          "of": "$who",
+          "zones": [
+           {
+            "zone": "topOfDeck",
+            "amount": 9
+           }
+          ],
+          "matcher": {
+           "tag": "BasicCardMatch",
+           "contents": {
+            "tag": "CardMatches",
+            "contents": [
+             {
+              "tag": "CardWithType",
+              "contents": "AssetType"
+             },
+             {
+              "tag": "CardWithLevel",
+              "contents": 0
+             },
+             {
+              "tag": "NonWeakness"
+             },
+             {
+              "tag": "CardWithCostAtLeast",
+              "contents": 0
+             }
+            ]
+           }
+          },
+          "bind": "found",
+          "onFound": [
+           {
+            "let": "iid",
+            "be": {
+             "get": "owner",
+             "kind": "card",
+             "of": "$found"
+            }
+           },
+           {
+            "chooseFrom": {
+             "over": "$founds",
+             "kind": "card",
+             "bind": "c",
+             "questionLabel": "$mod.pod.labels.insightPick",
+             "steps": [
+              {
+               "let": "cost",
+               "be": {
+                "get": "printedCost",
+                "kind": "card",
+                "of": "$c"
+               }
+              },
+              {
+               "dream": {
+                "card": "$c",
+                "iid": "$iid",
+                "amount": "$cost"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14026",
+   "kind": "json",
+   "type": "event",
+   "name": "Light of Ilarnek",
+   "def": {
+    "cardTraits": [
+     "Ritual",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     }
+    ],
+    "classSymbols": [
+     "Seeker"
+    ],
+    "level": 3,
+    "fastWindow": {
+     "tag": "DuringTurn",
+     "contents": {
+      "tag": "You"
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 2,
+    "_onPlay": [
+     {
+      "discover": {
+       "amount": 1
+      }
+     },
+     {
+      "chooseFrom": {
+       "query": {
+        "kind": "location",
+        "matcher": {
+         "tag": "LocationMatchAll",
+         "contents": [
+          {
+           "tag": "RevealedLocation"
+          },
+          {
+           "tag": "NotLocation",
+           "contents": {
+            "tag": "LocationWithAttachedEvent",
+            "contents": {
+             "tag": "EventIs",
+             "contents": "c:pod:14026"
+            }
+           }
+          }
+         ]
+        }
+       },
+       "bind": "l",
+       "steps": [
+        {
+         "place": {
+          "target": {
+           "tag": "EventTarget",
+           "contents": "$id"
+          },
+          "placement": {
+           "tag": "AttachedToLocation",
+           "contents": "$l"
+          }
+         }
+        }
+       ],
+       "questionLabel": "$mod.pod.labels.lightAttach"
+      }
+     }
+    ],
+    "_modifiers": [
+     {
+      "kind": "location",
+      "matcher": {
+       "tag": "LocationWithAttachedEvent",
+       "contents": {
+        "tag": "EventWithId",
+        "contents": "$id"
+       }
+      },
+      "modifiers": [
+       {
+        "tag": "ShroudModifier",
+        "contents": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14028",
+   "kind": "json",
+   "type": "asset",
+   "name": "Idol of Bokrug",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Relic",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "WildIcon"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Seeker"
+    ],
+    "level": 5,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 2
+    },
+    "slots": [
+     "AccessorySlot"
+    ],
+    "unique": true,
+    "name": {
+     "title": "Idol of Bokrug",
+     "subtitle": "Remnant of Ib"
+    }
+   },
+   "meta": {
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ForcedAbility",
+       "window": {
+        "tag": "TurnBegins",
+        "contents": [
+         "After",
+         {
+          "tag": "You"
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "TokensOnThis",
+         "contents": [
+          "custom:dream",
+          {
+           "tag": "LessThan",
+           "contents": {
+            "tag": "Static",
+            "contents": 5
+           }
+          }
+         ]
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetMatches",
+            "contents": [
+             {
+              "tag": "AssetIs",
+              "contents": "c:dreaming:001"
+             },
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "You"
+              }
+             }
+            ]
+           },
+           {
+            "tag": "AssetWithTokens",
+            "contents": [
+             {
+              "tag": "GreaterThanOrEqualTo",
+              "contents": {
+               "tag": "Static",
+               "contents": 1
+              }
+             },
+             "custom:dream"
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.idolForced",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$iid"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "moveDream": {
+            "from": "$d",
+            "to": "$id",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.moveDreamFrom"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [],
+       "skillTypes": null,
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "TokensOnThis",
+         "contents": [
+          "custom:dream",
+          {
+           "tag": "GreaterThanOrEqualTo",
+           "contents": {
+            "tag": "Static",
+            "contents": 1
+           }
+          }
+         ]
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetControlledBy",
+            "contents": {
+             "tag": "You"
+            }
+           },
+           {
+            "tag": "AssetWithUseType",
+            "contents": "Secret"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.idolToSecrets",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetControlledBy",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            },
+            {
+             "tag": "AssetWithUseType",
+             "contents": "Secret"
+            }
+           ]
+          }
+         },
+         "bind": "a",
+         "steps": [
+          {
+           "moveDream": {
+            "from": "$id",
+            "to": "$a",
+            "as": "Secret",
+            "amount": "all"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.idolSecretsTo"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14030",
+   "kind": "json",
+   "type": "asset",
+   "name": "Dalkura",
+   "def": {
+    "cardTraits": [
+     "Ally",
+     "Corsair",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Rogue"
+    ],
+    "level": 0,
+    "slots": [
+     "AllySlot"
+    ],
+    "unique": true,
+    "name": {
+     "title": "Dalkura",
+     "subtitle": "Many-Pockets"
+    }
+   },
+   "meta": {
+    "dreaming": 3,
+    "health": 2,
+    "sanity": 1,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ResourceCost",
+          "contents": 1
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": []
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.dalkura1",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": []
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.dalkuraPick1"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ResourceCost",
+          "contents": 2
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": [
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14013"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14016"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14026"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14040"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14057"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14061"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14067"
+              }
+             ]
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.dalkura2",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": [
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14013"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14016"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14026"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14040"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14057"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14061"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14067"
+               }
+              ]
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.dalkuraPick2"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ResourceCost",
+          "contents": 3
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": [
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14003"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14017"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14030"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14033"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14045"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14054"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14055"
+              }
+             ]
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.dalkura3",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": [
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14003"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14017"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14030"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14033"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14045"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14054"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14055"
+               }
+              ]
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.dalkuraPick3"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ResourceCost",
+          "contents": 4
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": [
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14002"
+              }
+             ]
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.dalkura4",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": [
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14002"
+               }
+              ]
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.dalkuraPick4"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ResourceCost",
+          "contents": 5
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": []
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.dalkura5",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": []
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.dalkuraPick5"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14033",
+   "kind": "json",
+   "type": "event",
+   "name": "Corsair's Cache",
+   "def": {
+    "cardTraits": [
+     "Supply",
+     "Illicit",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Rogue"
+    ],
+    "level": 0
+   },
+   "meta": {
+    "dreaming": 3,
+    "_onPlay": [
+     {
+      "chooseFrom": {
+       "query": {
+        "kind": "investigator",
+        "matcher": {
+         "tag": "InvestigatorAt",
+         "contents": {
+          "tag": "LocationWithInvestigator",
+          "contents": {
+           "tag": "InvestigatorWithId",
+           "contents": "$iid"
+          }
+         }
+        }
+       },
+       "bind": "who",
+       "steps": [
+        {
+         "search": {
+          "of": "$who",
+          "zones": [
+           {
+            "zone": "topOfDeck",
+            "amount": 9
+           }
+          ],
+          "matcher": {
+           "tag": "CardWithTrait",
+           "contents": "Item"
+          },
+          "bind": "found",
+          "onFound": [
+           {
+            "let": "iid",
+            "be": {
+             "get": "owner",
+             "kind": "card",
+             "of": "$found"
+            }
+           },
+           {
+            "choose": {
+             "options": [
+              {
+               "label": "$mod.pod.labels.cacheToHand",
+               "steps": [
+                {
+                 "push": {
+                  "tag": "AddToHand",
+                  "contents": [
+                   "$iid",
+                   [
+                    "$found"
+                   ]
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "label": "$mod.pod.labels.cacheForResources",
+               "steps": [
+                {
+                 "discardCard": {
+                  "card": "$found"
+                 }
+                },
+                {
+                 "let": "cost",
+                 "be": {
+                  "get": "printedCost",
+                  "kind": "card",
+                  "of": "$found"
+                 }
+                },
+                {
+                 "push": {
+                  "tag": "TakeResources",
+                  "contents": [
+                   "$iid",
+                   "$cost",
+                   "$source",
+                   false
+                  ]
+                 }
+                }
+               ]
+              }
+             ],
+             "questionLabel": "$mod.pod.labels.cacheWhat"
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "questionLabel": "$mod.pod.labels.cacheWho"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14034",
+   "kind": "json",
+   "type": "event",
+   "name": "Double Team",
+   "def": {
+    "cardTraits": [
+     "Tactic",
+     "Trick"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Rogue"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 2
+    },
+    "fastWindow": {
+     "tag": "InitiatedSkillTest",
+     "contents": [
+      "When",
+      {
+       "tag": "InvestigatorAt",
+       "contents": {
+        "tag": "LocationWithInvestigator",
+        "contents": {
+         "tag": "You"
+        }
+       }
+      },
+      {
+       "tag": "AnySkillType"
+      },
+      {
+       "tag": "AnySkillTestValue"
+      },
+      {
+       "tag": "WhileAttackingAnEnemy",
+       "contents": {
+        "tag": "AnyEnemy"
+       }
+      }
+     ]
+    }
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "let": "agi",
+      "be": {
+       "get": "InvestigatorAgility",
+       "kind": "investigator",
+       "of": "$iid"
+      }
+     },
+     {
+      "let": "performer",
+      "be": {
+       "skillTest": "investigator"
+      }
+     },
+     {
+      "let": "attacked",
+      "be": {
+       "skillTest": "target"
+      }
+     },
+     {
+      "withSkillTest": {
+       "steps": [
+        {
+         "modify": {
+          "target": {
+           "tag": "InvestigatorTarget",
+           "contents": "$performer"
+          },
+          "modifiers": [
+           {
+            "tag": "AnySkillValue",
+            "contents": "$agi"
+           }
+          ]
+         }
+        }
+       ],
+       "onSuccess": {
+        "by": {
+         "tag": "GreaterThanOrEqualTo",
+         "contents": {
+          "tag": "Static",
+          "contents": 2
+         }
+        },
+        "steps": [
+         {
+          "push": {
+           "tag": "EvadeMessage",
+           "contents": {
+            "tag": "EvadedTarget_",
+            "contents": [
+             "$performer",
+             "$attacked"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14040",
+   "kind": "json",
+   "type": "asset",
+   "name": "Blade of the Sky-Sea",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Weapon",
+     "Melee",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Rogue"
+    ],
+    "level": 3,
+    "slots": [
+     "HandSlot"
+    ]
+   },
+   "meta": {
+    "dreaming": 2,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.bladeFight",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "enemy",
+          "matcher": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         },
+         "bind": "e",
+         "steps": [
+          {
+           "if": {
+            "kind": "enemy",
+            "matcher": {
+             "tag": "EnemyMatchAll",
+             "contents": [
+              {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              {
+               "tag": "ExhaustedEnemy"
+              }
+             ]
+            }
+           },
+           "then": [
+            {
+             "fight": {
+              "matcher": {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              "modifiers": [
+               {
+                "tag": "SkillModifier",
+                "skillType": "SkillCombat",
+                "value": 2
+               },
+               {
+                "tag": "DamageDealt",
+                "contents": 1
+               }
+              ],
+              "onSuccess": {
+               "steps": [
+                {
+                 "push": {
+                  "tag": "TakeResources",
+                  "contents": [
+                   "$iid",
+                   1,
+                   "$source",
+                   false
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "else": [
+            {
+             "fight": {
+              "matcher": {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              "modifiers": [
+               {
+                "tag": "SkillModifier",
+                "skillType": "SkillCombat",
+                "value": 2
+               }
+              ],
+              "onSuccess": {
+               "steps": [
+                {
+                 "push": {
+                  "tag": "TakeResources",
+                  "contents": [
+                   "$iid",
+                   1,
+                   "$source",
+                   false
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14042",
+   "kind": "json",
+   "type": "event",
+   "name": "Boarding Party",
+   "def": {
+    "cardTraits": [
+     "Tactic",
+     "Trick"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Rogue"
+    ],
+    "level": 5,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 3
+    },
+    "actions": [
+     "Fight"
+    ]
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "fight": {
+       "modifiers": [
+        {
+         "tag": "SkillModifier",
+         "skillType": "SkillCombat",
+         "value": 3
+        },
+        {
+         "tag": "DamageDealt",
+         "contents": 2
+        }
+       ]
+      }
+     },
+     {
+      "when": {
+       "kind": "asset",
+       "matcher": {
+        "tag": "AssetMatches",
+        "contents": [
+         {
+          "tag": "AssetControlledBy",
+          "contents": {
+           "tag": "InvestigatorWithId",
+           "contents": "$iid"
+          }
+         },
+         {
+          "tag": "AssetWithTrait",
+          "contents": "Ally"
+         },
+         {
+          "tag": "AssetReady"
+         }
+        ]
+       }
+      },
+      "then": [
+       {
+        "choose": {
+         "options": [
+          {
+           "label": "$mod.pod.labels.boardingAgain",
+           "steps": [
+            {
+             "chooseFrom": {
+              "query": {
+               "kind": "asset",
+               "matcher": {
+                "tag": "AssetMatches",
+                "contents": [
+                 {
+                  "tag": "AssetControlledBy",
+                  "contents": {
+                   "tag": "InvestigatorWithId",
+                   "contents": "$iid"
+                  }
+                 },
+                 {
+                  "tag": "AssetWithTrait",
+                  "contents": "Ally"
+                 },
+                 {
+                  "tag": "AssetReady"
+                 }
+                ]
+               }
+              },
+              "bind": "a",
+              "steps": [
+               {
+                "push": {
+                 "tag": "ExhaustMessage",
+                 "contents": {
+                  "tag": "Exhaust_",
+                  "contents": {
+                   "exhaustionSource": "$source",
+                   "exhaustionTarget": {
+                    "tag": "AssetTarget",
+                    "contents": "$a"
+                   },
+                   "exhaustionThen": []
+                  }
+                 }
+                }
+               },
+               {
+                "fight": {
+                 "modifiers": [
+                  {
+                   "tag": "SkillModifier",
+                   "skillType": "SkillCombat",
+                   "value": 3
+                  },
+                  {
+                   "tag": "DamageDealt",
+                   "contents": 2
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "label": "$mod.pod.labels.boardingDone",
+           "steps": []
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.boardingWhat"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14043",
+   "kind": "json",
+   "type": "asset",
+   "name": "Enchanting Fife",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Relic",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     }
+    ],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 2
+    },
+    "slots": [
+     "HandSlot"
+    ],
+    "uses": {
+     "type": "Charge",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 3
+     }
+    }
+   },
+   "meta": {
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         },
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Charge",
+           1
+          ]
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AnyCriterion",
+         "contents": [
+          {
+           "tag": "InvestigatorExists",
+           "contents": {
+            "tag": "HealableInvestigator",
+            "contents": [
+             {
+              "tag": "AssetSource",
+              "contents": "$id"
+             },
+             "HorrorType",
+             {
+              "tag": "InvestigatorAt",
+              "contents": {
+               "tag": "LocationWithInvestigator",
+               "contents": {
+                "tag": "You"
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "tag": "AssetExists",
+           "contents": {
+            "tag": "HealableAsset",
+            "contents": [
+             {
+              "tag": "AssetSource",
+              "contents": "$id"
+             },
+             "HorrorType",
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "InvestigatorAt",
+               "contents": {
+                "tag": "LocationWithInvestigator",
+                "contents": {
+                 "tag": "You"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.fifeCharge",
+      "steps": [
+       {
+        "choose": {
+         "options": [
+          {
+           "label": "$mod.pod.labels.fifeHealInvestigator",
+           "query": {
+            "kind": "investigator",
+            "matcher": {
+             "tag": "HealableInvestigator",
+             "contents": [
+              {
+               "tag": "AssetSource",
+               "contents": "$id"
+              },
+              "HorrorType",
+              {
+               "tag": "InvestigatorAt",
+               "contents": {
+                "tag": "LocationWithInvestigator",
+                "contents": {
+                 "tag": "InvestigatorWithId",
+                 "contents": "$iid"
+                }
+               }
+              }
+             ]
+            }
+           },
+           "bind": "who",
+           "steps": [
+            {
+             "push": {
+              "tag": "HorrorMessage",
+              "contents": {
+               "tag": "HealHorror_",
+               "contents": [
+                {
+                 "tag": "InvestigatorTarget",
+                 "contents": "$who"
+                },
+                "$source",
+                1
+               ]
+              }
+             }
+            },
+            {
+             "let": "iid",
+             "be": "$who"
+            },
+            {
+             "choose": {
+              "options": [
+               {
+                "label": "$mod.pod.labels.fifeDraw",
+                "steps": [
+                 {
+                  "draw": {
+                   "amount": 1
+                  }
+                 }
+                ]
+               }
+              ],
+              "done": "$mod.pod.labels.fifeNoDraw"
+             }
+            }
+           ]
+          },
+          {
+           "label": "$mod.pod.labels.fifeHealAsset",
+           "query": {
+            "kind": "asset",
+            "matcher": {
+             "tag": "HealableAsset",
+             "contents": [
+              {
+               "tag": "AssetSource",
+               "contents": "$id"
+              },
+              "HorrorType",
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorAt",
+                "contents": {
+                 "tag": "LocationWithInvestigator",
+                 "contents": {
+                  "tag": "InvestigatorWithId",
+                  "contents": "$iid"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "bind": "a",
+           "steps": [
+            {
+             "let": "who",
+             "be": {
+              "get": "AssetController",
+              "kind": "asset",
+              "of": "$a"
+             }
+            },
+            {
+             "push": {
+              "tag": "HorrorMessage",
+              "contents": {
+               "tag": "HealHorror_",
+               "contents": [
+                {
+                 "tag": "AssetTarget",
+                 "contents": "$a"
+                },
+                "$source",
+                1
+               ]
+              }
+             }
+            },
+            {
+             "let": "iid",
+             "be": "$who"
+            },
+            {
+             "choose": {
+              "options": [
+               {
+                "label": "$mod.pod.labels.fifeDraw",
+                "steps": [
+                 {
+                  "draw": {
+                   "amount": 1
+                  }
+                 }
+                ]
+               }
+              ],
+              "done": "$mod.pod.labels.fifeNoDraw"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Parley"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "ExhaustCost",
+          "contents": {
+           "tag": "AssetTarget",
+           "contents": "$id"
+          }
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetIs",
+            "contents": "c:dreaming:001"
+           },
+           {
+            "tag": "AssetControlledBy",
+            "contents": {
+             "tag": "You"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "tag": "AnyCriterion",
+         "contents": [
+          {
+           "tag": "InvestigatorExists",
+           "contents": {
+            "tag": "HealableInvestigator",
+            "contents": [
+             {
+              "tag": "AssetSource",
+              "contents": "$id"
+             },
+             "HorrorType",
+             {
+              "tag": "InvestigatorAt",
+              "contents": {
+               "tag": "LocationWithInvestigator",
+               "contents": {
+                "tag": "You"
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "tag": "AssetExists",
+           "contents": {
+            "tag": "HealableAsset",
+            "contents": [
+             {
+              "tag": "AssetSource",
+              "contents": "$id"
+             },
+             "HorrorType",
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "InvestigatorAt",
+               "contents": {
+                "tag": "LocationWithInvestigator",
+                "contents": {
+                 "tag": "You"
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.fifeDream",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetIs",
+             "contents": "c:dreaming:001"
+            },
+            {
+             "tag": "AssetControlledBy",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "placeDream": {
+            "on": "$d",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.placeDreamOn"
+        }
+       },
+       {
+        "choose": {
+         "options": [
+          {
+           "label": "$mod.pod.labels.fifeHealInvestigator",
+           "query": {
+            "kind": "investigator",
+            "matcher": {
+             "tag": "HealableInvestigator",
+             "contents": [
+              {
+               "tag": "AssetSource",
+               "contents": "$id"
+              },
+              "HorrorType",
+              {
+               "tag": "InvestigatorAt",
+               "contents": {
+                "tag": "LocationWithInvestigator",
+                "contents": {
+                 "tag": "InvestigatorWithId",
+                 "contents": "$iid"
+                }
+               }
+              }
+             ]
+            }
+           },
+           "bind": "who",
+           "steps": [
+            {
+             "push": {
+              "tag": "HorrorMessage",
+              "contents": {
+               "tag": "HealHorror_",
+               "contents": [
+                {
+                 "tag": "InvestigatorTarget",
+                 "contents": "$who"
+                },
+                "$source",
+                1
+               ]
+              }
+             }
+            },
+            {
+             "let": "iid",
+             "be": "$who"
+            },
+            {
+             "choose": {
+              "options": [
+               {
+                "label": "$mod.pod.labels.fifeDraw",
+                "steps": [
+                 {
+                  "draw": {
+                   "amount": 1
+                  }
+                 }
+                ]
+               }
+              ],
+              "done": "$mod.pod.labels.fifeNoDraw"
+             }
+            }
+           ]
+          },
+          {
+           "label": "$mod.pod.labels.fifeHealAsset",
+           "query": {
+            "kind": "asset",
+            "matcher": {
+             "tag": "HealableAsset",
+             "contents": [
+              {
+               "tag": "AssetSource",
+               "contents": "$id"
+              },
+              "HorrorType",
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorAt",
+                "contents": {
+                 "tag": "LocationWithInvestigator",
+                 "contents": {
+                  "tag": "InvestigatorWithId",
+                  "contents": "$iid"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           },
+           "bind": "a",
+           "steps": [
+            {
+             "let": "who",
+             "be": {
+              "get": "AssetController",
+              "kind": "asset",
+              "of": "$a"
+             }
+            },
+            {
+             "push": {
+              "tag": "HorrorMessage",
+              "contents": {
+               "tag": "HealHorror_",
+               "contents": [
+                {
+                 "tag": "AssetTarget",
+                 "contents": "$a"
+                },
+                "$source",
+                1
+               ]
+              }
+             }
+            },
+            {
+             "let": "iid",
+             "be": "$who"
+            },
+            {
+             "choose": {
+              "options": [
+               {
+                "label": "$mod.pod.labels.fifeDraw",
+                "steps": [
+                 {
+                  "draw": {
+                   "amount": 1
+                  }
+                 }
+                ]
+               }
+              ],
+              "done": "$mod.pod.labels.fifeNoDraw"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14045",
+   "kind": "json",
+   "type": "asset",
+   "name": "Luke Robinson",
+   "def": {
+    "cardTraits": [
+     "Ally",
+     "Dreamer",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     }
+    ],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 0,
+    "slots": [
+     "AllySlot"
+    ],
+    "unique": true,
+    "name": {
+     "title": "Luke Robinson",
+     "subtitle": "Wanderer in Dreams"
+    }
+   },
+   "meta": {
+    "dreaming": 3,
+    "health": 1,
+    "sanity": 1,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ForcedAbility",
+       "window": {
+        "tag": "AssetEntersPlay",
+        "contents": [
+         "After",
+         {
+          "tag": "AssetWithId",
+          "contents": "$id"
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "tooltip": "$mod.pod.tooltips.lukeEnters",
+      "steps": [
+       {
+        "when": {
+         "kind": "investigator",
+         "matcher": {
+          "tag": "HealableInvestigator",
+          "contents": [
+           "$source",
+           "DamageType",
+           {
+            "tag": "InvestigatorWithId",
+            "contents": "$iid"
+           }
+          ]
+         }
+        },
+        "then": [
+         {
+          "push": {
+           "tag": "DamageMessage",
+           "contents": {
+            "tag": "HealDamage_",
+            "contents": [
+             {
+              "tag": "InvestigatorTarget",
+              "contents": "$iid"
+             },
+             "$source",
+             1
+            ]
+           }
+          }
+         }
+        ]
+       },
+       {
+        "push": {
+         "tag": "TakeResources",
+         "contents": [
+          "$iid",
+          1,
+          "$source",
+          false
+         ]
+        }
+       },
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetControlledBy",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            },
+            {
+             "tag": "AssetWithUseType",
+             "contents": "Charge"
+            },
+            {
+             "tag": "AssetNotAtUseLimit"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "push": {
+            "tag": "AddUses",
+            "contents": [
+             "$source",
+             "$c",
+             "Charge",
+             1
+            ]
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.lukeCharge"
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "FastAbility'",
+       "cost": {
+        "tag": "ResourceCost",
+        "contents": 2
+       },
+       "actions": []
+      },
+      "limit": {
+       "tag": "PlayerLimit",
+       "contents": [
+        {
+         "tag": "PerRound"
+        },
+        1
+       ]
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "DuringSkillTest",
+         "contents": {
+          "tag": "YourSkillTest",
+          "contents": {
+           "tag": "SkillTestSourceMatches",
+           "contents": {
+            "tag": "SourceWithTrait",
+            "contents": "Spell"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.lukeBoost",
+      "steps": [
+       {
+        "withSkillTest": {
+         "steps": [
+          {
+           "modify": {
+            "target": {
+             "tag": "InvestigatorTarget",
+             "contents": "$iid"
+            },
+            "modifiers": [
+             {
+              "tag": "AnySkillValue",
+              "contents": 2
+             }
+            ],
+            "window": {
+             "tag": "EffectSkillTestWindow",
+             "contents": "$skillTestId"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "flipFacedown": {
+         "asset": "$id",
+         "dreams": 2
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14048",
+   "kind": "json",
+   "type": "event",
+   "name": "Veil of Thalarion",
+   "def": {
+    "cardTraits": [
+     "Spell"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 5
+    },
+    "fastWindow": {
+     "tag": "DealtDamageOrHorror",
+     "contents": [
+      "When",
+      {
+       "tag": "SourceIsCancelable",
+       "contents": {
+        "tag": "AnySource"
+       }
+      },
+      {
+       "tag": "InvestigatorAt",
+       "contents": {
+        "tag": "LocationWithInvestigator",
+        "contents": {
+         "tag": "You"
+        }
+       }
+      }
+     ]
+    },
+    "outOfPlayEffects": [
+     "InHandEffect"
+    ]
+   },
+   "meta": {
+    "_modifiers": [
+     {
+      "kind": "card",
+      "matcher": {
+       "tag": "CardWithId",
+       "contents": "$cardId"
+      },
+      "let": [
+       {
+        "name": "veilReduce",
+        "be": {
+         "max": {
+          "map": "token:custom:dream",
+          "kind": "asset",
+          "of": {
+           "query": {
+            "kind": "asset",
+            "matcher": {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetIs",
+               "contents": "c:dreaming:001"
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$owner"
+               }
+              }
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      ],
+      "modifiers": [
+       {
+        "tag": "ReduceCostOf",
+        "contents": [
+         {
+          "tag": "CardWithId",
+          "contents": "$cardId"
+         },
+         "$veilReduce"
+        ]
+       }
+      ]
+     }
+    ],
+    "_onPlay": [
+     {
+      "let": "victim",
+      "be": {
+       "field": "contents",
+       "of": "$w1"
+      }
+     },
+     {
+      "when": {
+       "gt": [
+        "$w2",
+        0
+       ]
+      },
+      "then": [
+       {
+        "push": {
+         "tag": "CancelDamage",
+         "contents": [
+          "$victim",
+          "$w2"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "gt": [
+        "$w3",
+        0
+       ]
+      },
+      "then": [
+       {
+        "push": {
+         "tag": "HorrorMessage",
+         "contents": {
+          "tag": "CancelHorror_",
+          "contents": [
+           "$victim",
+           "$w3"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14052",
+   "kind": "json",
+   "type": "asset",
+   "name": "Sigil of Thalarion",
+   "def": {
+    "cardTraits": [
+     "Pact",
+     "Sigil",
+     "Dreamlands"
+    ],
+    "skills": [],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 2,
+    "unique": true,
+    "permanent": true,
+    "keywords": [
+     {
+      "tag": "Permanent"
+     }
+    ],
+    "name": {
+     "title": "Sigil of Thalarion",
+     "subtitle": "Sign of a Thousand Wonders"
+    },
+    "limits": [
+     {
+      "tag": "LimitPerTrait",
+      "contents": [
+       "Sigil",
+       1
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "TurnEnds",
+        "contents": [
+         "When",
+         {
+          "tag": "You"
+         }
+        ]
+       },
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AssetExists",
+         "contents": {
+          "tag": "AssetMatches",
+          "contents": [
+           {
+            "tag": "AssetMatches",
+            "contents": [
+             {
+              "tag": "AssetIs",
+              "contents": "c:dreaming:001"
+             },
+             {
+              "tag": "AssetControlledBy",
+              "contents": {
+               "tag": "You"
+              }
+             }
+            ]
+           },
+           {
+            "tag": "AssetWithTokens",
+            "contents": [
+             {
+              "tag": "GreaterThanOrEqualTo",
+              "contents": {
+               "tag": "Static",
+               "contents": 5
+              }
+             },
+             "custom:dream"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "tag": "ExtendedCardExists",
+         "contents": {
+          "tag": "ExtendedCardMatches",
+          "contents": [
+           {
+            "tag": "InHandOf",
+            "contents": [
+             "NotForPlay",
+             {
+              "tag": "You"
+             }
+            ]
+           },
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardWithOneOf",
+             "contents": [
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14002"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14003"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14013"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14016"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14017"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14026"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14030"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14033"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14040"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14045"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14054"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14055"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14057"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14061"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14067"
+              }
+             ]
+            }
+           },
+           {
+            "tag": "CardWithoutUniqueCopyInPlay"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.sigilPlay",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "card",
+          "matcher": {
+           "tag": "ExtendedCardMatches",
+           "contents": [
+            {
+             "tag": "InHandOf",
+             "contents": [
+              "NotForPlay",
+              {
+               "tag": "InvestigatorWithId",
+               "contents": "$iid"
+              }
+             ]
+            },
+            {
+             "tag": "BasicCardMatch",
+             "contents": {
+              "tag": "CardWithOneOf",
+              "contents": [
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14002"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14003"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14013"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14016"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14017"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14026"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14030"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14033"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14040"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14045"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14054"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14055"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14057"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14061"
+               },
+               {
+                "tag": "CardWithCardCode",
+                "contents": "c:pod:14067"
+               }
+              ]
+             }
+            },
+            {
+             "tag": "CardWithoutUniqueCopyInPlay"
+            }
+           ]
+          }
+         },
+         "bind": "c",
+         "steps": [
+          {
+           "playDreaming": {
+            "card": "$c",
+            "iid": "$iid"
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.sigilPick"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14054",
+   "kind": "json",
+   "type": "asset",
+   "name": "Lunar Sight",
+   "def": {
+    "cardTraits": [
+     "Spell",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 3,
+    "slots": [
+     "ArcaneSlot"
+    ],
+    "uses": {
+     "type": "Charge",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 4
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 3,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Investigate"
+       ],
+       "skillTypes": {
+        "tag": "AbilitySkill",
+        "contents": "SkillWillpower"
+       },
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.lunarSight",
+      "steps": [
+       {
+        "investigate": {
+         "skill": "SkillWillpower",
+         "insteadOf": "SkillIntellect",
+         "modifiers": [],
+         "onReveal": {
+          "tokens": {
+           "tag": "ChaosTokenFaceIs",
+           "contents": "Skull"
+          },
+          "steps": [
+           {
+            "choose": {
+             "options": [
+              {
+               "label": "$mod.pod.labels.dreamRiderPlace",
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetIs",
+                      "contents": "c:dreaming:001"
+                     },
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "d",
+                  "steps": [
+                   {
+                    "placeDream": {
+                     "on": "$d",
+                     "amount": 1
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.placeDreamOn"
+                 }
+                }
+               ],
+               "criteria": {
+                "kind": "asset",
+                "matcher": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetIs",
+                   "contents": "c:dreaming:001"
+                  },
+                  {
+                   "tag": "AssetControlledBy",
+                   "contents": {
+                    "tag": "InvestigatorWithId",
+                    "contents": "$iid"
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "label": "$mod.pod.labels.lunarHorrorDiscard",
+               "steps": [
+                {
+                 "push": {
+                  "tag": "InvestigatorMessage",
+                  "contents": {
+                   "tag": "InvestigatorAssignDamage_",
+                   "contents": [
+                    "$iid",
+                    "$source",
+                    {
+                     "tag": "DamageAny"
+                    },
+                    0,
+                    1
+                   ]
+                  }
+                 }
+                },
+                {
+                 "push": {
+                  "tag": "Discard",
+                  "contents": [
+                   "$iid",
+                   "$source",
+                   {
+                    "tag": "AssetTarget",
+                    "contents": "$id"
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Investigate"
+       ],
+       "skillTypes": {
+        "tag": "AbilitySkill",
+        "contents": "SkillWillpower"
+       },
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Charge",
+           1
+          ]
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.lunarSightCharge",
+      "steps": [
+       {
+        "withLocationOf": {
+         "of": "$iid",
+         "steps": [
+          {
+           "modify": {
+            "target": {
+             "tag": "LocationTarget",
+             "contents": "$location"
+            },
+            "modifiers": [
+             {
+              "tag": "ShroudModifier",
+              "contents": -2
+             }
+            ],
+            "window": {
+             "tag": "EffectSkillTestMatchingWindow",
+             "contents": {
+              "tag": "SkillTestSourceMatches",
+              "contents": {
+               "tag": "SourceIs",
+               "contents": "$source"
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "investigate": {
+         "skill": "SkillWillpower",
+         "insteadOf": "SkillIntellect",
+         "modifiers": [
+          {
+           "tag": "DiscoveredClues",
+           "contents": 1
+          }
+         ],
+         "onReveal": {
+          "tokens": {
+           "tag": "ChaosTokenFaceIs",
+           "contents": "Skull"
+          },
+          "steps": [
+           {
+            "choose": {
+             "options": [
+              {
+               "label": "$mod.pod.labels.dreamRiderPlace",
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetIs",
+                      "contents": "c:dreaming:001"
+                     },
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "d",
+                  "steps": [
+                   {
+                    "placeDream": {
+                     "on": "$d",
+                     "amount": 1
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.placeDreamOn"
+                 }
+                }
+               ],
+               "criteria": {
+                "kind": "asset",
+                "matcher": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetIs",
+                   "contents": "c:dreaming:001"
+                  },
+                  {
+                   "tag": "AssetControlledBy",
+                   "contents": {
+                    "tag": "InvestigatorWithId",
+                    "contents": "$iid"
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "label": "$mod.pod.labels.lunarHorrorDiscard",
+               "steps": [
+                {
+                 "push": {
+                  "tag": "InvestigatorMessage",
+                  "contents": {
+                   "tag": "InvestigatorAssignDamage_",
+                   "contents": [
+                    "$iid",
+                    "$source",
+                    {
+                     "tag": "DamageAny"
+                    },
+                    0,
+                    1
+                   ]
+                  }
+                 }
+                },
+                {
+                 "push": {
+                  "tag": "Discard",
+                  "contents": [
+                   "$iid",
+                   "$source",
+                   {
+                    "tag": "AssetTarget",
+                    "contents": "$id"
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14055",
+   "kind": "json",
+   "type": "asset",
+   "name": "Reality Fracture",
+   "def": {
+    "cardTraits": [
+     "Spell",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Mystic"
+    ],
+    "level": 3,
+    "slots": [
+     "ArcaneSlot"
+    ],
+    "uses": {
+     "type": "Charge",
+     "amount": {
+      "tag": "Fixed",
+      "contents": 4
+     }
+    }
+   },
+   "meta": {
+    "dreaming": 3,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": {
+        "tag": "AbilitySkill",
+        "contents": "SkillWillpower"
+       },
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.realityFracture",
+      "steps": [
+       {
+        "fight": {
+         "skill": "SkillWillpower",
+         "onReveal": {
+          "tokens": {
+           "tag": "ChaosTokenFaceIs",
+           "contents": "Cultist"
+          },
+          "steps": [
+           {
+            "choose": {
+             "options": [
+              {
+               "label": "$mod.pod.labels.dreamRiderPlace",
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetIs",
+                      "contents": "c:dreaming:001"
+                     },
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "d",
+                  "steps": [
+                   {
+                    "placeDream": {
+                     "on": "$d",
+                     "amount": 1
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.placeDreamOn"
+                 }
+                }
+               ],
+               "criteria": {
+                "kind": "asset",
+                "matcher": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetIs",
+                   "contents": "c:dreaming:001"
+                  },
+                  {
+                   "tag": "AssetControlledBy",
+                   "contents": {
+                    "tag": "InvestigatorWithId",
+                    "contents": "$iid"
+                   }
+                  }
+                 ]
+                }
+               }
+              },
+              {
+               "label": "$mod.pod.labels.fractureDamageDiscard",
+               "steps": [
+                {
+                 "push": {
+                  "tag": "InvestigatorMessage",
+                  "contents": {
+                   "tag": "InvestigatorAssignDamage_",
+                   "contents": [
+                    "$iid",
+                    "$source",
+                    {
+                     "tag": "DamageAny"
+                    },
+                    1,
+                    0
+                   ]
+                  }
+                 }
+                },
+                {
+                 "push": {
+                  "tag": "Discard",
+                  "contents": [
+                   "$iid",
+                   "$source",
+                   {
+                    "tag": "AssetTarget",
+                    "contents": "$id"
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": {
+        "tag": "AbilitySkill",
+        "contents": "SkillWillpower"
+       },
+       "cost": {
+        "tag": "Costs",
+        "contents": [
+         {
+          "tag": "ActionCost",
+          "contents": 1
+         },
+         {
+          "tag": "UseCost",
+          "contents": [
+           {
+            "tag": "AssetWithId",
+            "contents": "$id"
+           },
+           "Charge",
+           1
+          ]
+         }
+        ]
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.realityFractureCharge",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "enemy",
+          "matcher": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         },
+         "bind": "e",
+         "steps": [
+          {
+           "modify": {
+            "target": {
+             "tag": "EnemyTarget",
+             "contents": "$e"
+            },
+            "modifiers": [
+             {
+              "tag": "EnemyFight",
+              "contents": -2
+             }
+            ],
+            "window": {
+             "tag": "EffectSkillTestMatchingWindow",
+             "contents": {
+              "tag": "SkillTestSourceMatches",
+              "contents": {
+               "tag": "SourceIs",
+               "contents": "$source"
+              }
+             }
+            }
+           }
+          },
+          {
+           "fight": {
+            "matcher": {
+             "tag": "EnemyWithId",
+             "contents": "$e"
+            },
+            "skill": "SkillWillpower",
+            "modifiers": [
+             {
+              "tag": "DamageDealt",
+              "contents": 1
+             }
+            ],
+            "onReveal": {
+             "tokens": {
+              "tag": "ChaosTokenFaceIs",
+              "contents": "Cultist"
+             },
+             "steps": [
+              {
+               "choose": {
+                "options": [
+                 {
+                  "label": "$mod.pod.labels.dreamRiderPlace",
+                  "steps": [
+                   {
+                    "chooseFrom": {
+                     "query": {
+                      "kind": "asset",
+                      "matcher": {
+                       "tag": "AssetMatches",
+                       "contents": [
+                        {
+                         "tag": "AssetIs",
+                         "contents": "c:dreaming:001"
+                        },
+                        {
+                         "tag": "AssetControlledBy",
+                         "contents": {
+                          "tag": "InvestigatorWithId",
+                          "contents": "$iid"
+                         }
+                        }
+                       ]
+                      }
+                     },
+                     "bind": "d",
+                     "steps": [
+                      {
+                       "placeDream": {
+                        "on": "$d",
+                        "amount": 1
+                       }
+                      }
+                     ],
+                     "questionLabel": "$mod.pod.labels.placeDreamOn"
+                    }
+                   }
+                  ],
+                  "criteria": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetIs",
+                      "contents": "c:dreaming:001"
+                     },
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 {
+                  "label": "$mod.pod.labels.fractureDamageDiscard",
+                  "steps": [
+                   {
+                    "push": {
+                     "tag": "InvestigatorMessage",
+                     "contents": {
+                      "tag": "InvestigatorAssignDamage_",
+                      "contents": [
+                       "$iid",
+                       "$source",
+                       {
+                        "tag": "DamageAny"
+                       },
+                       1,
+                       0
+                      ]
+                     }
+                    }
+                   },
+                   {
+                    "push": {
+                     "tag": "Discard",
+                     "contents": [
+                      "$iid",
+                      "$source",
+                      {
+                       "tag": "AssetTarget",
+                       "contents": "$id"
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14057",
+   "kind": "json",
+   "type": "asset",
+   "name": "Explorer's Sextant",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Tool",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     }
+    ],
+    "classSymbols": [
+     "Survivor"
+    ],
+    "level": 0,
+    "slots": [
+     "HandSlot"
+    ]
+   },
+   "meta": {
+    "dreaming": 2,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Investigate"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "ControlsThis"
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.sextant",
+      "steps": [
+       {
+        "investigate": {
+         "modifiers": [
+          {
+           "tag": "SkillModifier",
+           "skillType": "SkillIntellect",
+           "value": 1
+          }
+         ],
+         "onFailure": {
+          "steps": [
+           {
+            "chooseFrom": {
+             "query": {
+              "kind": "asset",
+              "matcher": {
+               "tag": "AssetMatches",
+               "contents": [
+                {
+                 "tag": "AssetControlledBy",
+                 "contents": {
+                  "tag": "InvestigatorWithId",
+                  "contents": "$iid"
+                 }
+                },
+                {
+                 "tag": "NonWeaknessAsset"
+                },
+                {
+                 "tag": "AssetNonStory"
+                },
+                {
+                 "tag": "NotAsset",
+                 "contents": {
+                  "tag": "AssetIs",
+                  "contents": "c:dreaming:001"
+                 }
+                }
+               ]
+              }
+             },
+             "bind": "f",
+             "steps": [
+              {
+               "flipFacedown": {
+                "asset": "$f",
+                "dreams": 3
+               }
+              }
+             ],
+             "questionLabel": "$mod.pod.labels.flipFacedown"
+            }
+           }
+          ]
+         },
+         "onSuccess": {
+          "steps": [
+           {
+            "choose": {
+             "options": [
+              {
+               "label": "$mod.pod.labels.sextantClue",
+               "steps": [
+                {
+                 "push": {
+                  "tag": "ExhaustMessage",
+                  "contents": {
+                   "tag": "Exhaust_",
+                   "contents": {
+                    "exhaustionSource": "$source",
+                    "exhaustionTarget": {
+                     "tag": "AssetTarget",
+                     "contents": "$id"
+                    },
+                    "exhaustionThen": []
+                   }
+                  }
+                 }
+                },
+                {
+                 "discover": {
+                  "amount": 1
+                 }
+                }
+               ],
+               "criteria": {
+                "kind": "asset",
+                "matcher": {
+                 "tag": "AssetMatches",
+                 "contents": [
+                  {
+                   "tag": "AssetWithId",
+                   "contents": "$id"
+                  },
+                  {
+                   "tag": "AssetReady"
+                  }
+                 ]
+                }
+               }
+              }
+             ],
+             "done": "$mod.pod.labels.sextantNo"
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14060",
+   "kind": "json",
+   "type": "event",
+   "name": "Dream Quest",
+   "def": {
+    "cardTraits": [
+     "Insight",
+     "Dreamlands"
+    ],
+    "skills": [],
+    "classSymbols": [
+     "Survivor"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 1
+    },
+    "playableFromDiscard": true,
+    "actions": [
+     "Investigate"
+    ],
+    "criteria": {
+     "tag": "AnyCriterion",
+     "contents": [
+      {
+       "tag": "Negate",
+       "contents": {
+        "tag": "InYourDiscard"
+       }
+      },
+      {
+       "tag": "AssetExists",
+       "contents": {
+        "tag": "AssetMatches",
+        "contents": [
+         {
+          "tag": "AssetControlledBy",
+          "contents": {
+           "tag": "You"
+          }
+         },
+         {
+          "tag": "NonWeaknessAsset"
+         },
+         {
+          "tag": "AssetNonStory"
+         },
+         {
+          "tag": "NotAsset",
+          "contents": {
+           "tag": "AssetIs",
+           "contents": "c:dreaming:001"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "when": {
+       "eq": [
+        "$playedFrom",
+        {
+         "tag": "FromDiscard"
+        }
+       ]
+      },
+      "then": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetControlledBy",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            },
+            {
+             "tag": "NonWeaknessAsset"
+            },
+            {
+             "tag": "AssetNonStory"
+            },
+            {
+             "tag": "NotAsset",
+             "contents": {
+              "tag": "AssetIs",
+              "contents": "c:dreaming:001"
+             }
+            }
+           ]
+          }
+         },
+         "bind": "f",
+         "steps": [
+          {
+           "flipFacedown": {
+            "asset": "$f",
+            "dreams": 2
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.flipFacedown"
+        }
+       }
+      ]
+     },
+     {
+      "investigate": {
+       "modifiers": [
+        {
+         "tag": "SkillModifier",
+         "skillType": "SkillIntellect",
+         "value": 2
+        }
+       ],
+       "onSuccess": {
+        "steps": [
+         {
+          "choose": {
+           "options": [
+            {
+             "label": "$mod.pod.labels.dreamQuestDraw",
+             "steps": [
+              {
+               "draw": {
+                "amount": 1
+               }
+              }
+             ]
+            }
+           ],
+           "done": "$mod.pod.labels.dreamQuestNoDraw"
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "_modifiers": [
+     {
+      "kind": "event",
+      "matcher": {
+       "tag": "EventWithId",
+       "contents": "$id"
+      },
+      "requires": [
+       [
+        "$playedFrom",
+        {
+         "tag": "FromDiscard"
+        }
+       ]
+      ],
+      "modifiers": [
+       {
+        "tag": "SetAfterPlay",
+        "contents": {
+         "tag": "RemoveThisFromGame"
+        }
+       }
+      ]
+     }
+    ],
+    "_handlers": [
+     {
+      "on": "FinishedEvent",
+      "global": true,
+      "requires": [
+       [
+        "$0",
+        "$id"
+       ],
+       [
+        "$playedFrom",
+        {
+         "tag": "FromDiscard"
+        }
+       ]
+      ],
+      "steps": [
+       {
+        "let": "card",
+        "be": {
+         "apply": "fetchCard",
+         "kind": "event",
+         "to": "$id"
+        }
+       },
+       {
+        "push": {
+         "tag": "PutCardOnBottomOfDeck",
+         "contents": [
+          "$owner",
+          {
+           "tag": "InvestigatorDeck",
+           "contents": "$owner"
+          },
+          "$card"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14061",
+   "kind": "json",
+   "type": "event",
+   "name": "Dreams of Peace",
+   "def": {
+    "cardTraits": [
+     "Spirit",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillWillpower"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Survivor"
+    ],
+    "level": 0
+   },
+   "meta": {
+    "dreaming": 2,
+    "_onPlay": [
+     {
+      "choose": {
+       "options": [
+        {
+         "label": "$mod.pod.labels.peaceDiscard",
+         "steps": [
+          {
+           "chooseFrom": {
+            "query": {
+             "kind": "treachery",
+             "matcher": {
+              "tag": "TreacheryMatches",
+              "contents": [
+               {
+                "tag": "TreacheryInThreatAreaOf",
+                "contents": {
+                 "tag": "InvestigatorWithId",
+                 "contents": "$iid"
+                }
+               },
+               {
+                "tag": "TreacheryIsNonWeakness"
+               },
+               {
+                "tag": "NotTreachery",
+                "contents": {
+                 "tag": "TreacheryOneOf",
+                 "contents": [
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c01135"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c01178"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c02085"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c02101"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c02221"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c02256"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c02259"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03082"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03084a"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03084b"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03084c"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03084d"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03104"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03145"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03186"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03187"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03340"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03341"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c03342"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04082"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04092"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04093"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04144"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04189"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c04215"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05108"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05183"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05185"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05269"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05270"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05312"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c05343"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06087"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06088"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06089"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06090"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06314"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06315"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06316"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06317"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06319"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06320"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06321"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c06322"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c07100"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c07101"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c07335"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c07336"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c08586"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c08704"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c08705"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09559"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09589"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09678"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09718"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09725"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c09751"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c10624"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c10649"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c11669"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c11717"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c11719"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c11743"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c12124"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c12195"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c13101"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c51062"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c51064"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c51072"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52011"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52012"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52013"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52039"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52057"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52058"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52065"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52070"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52071"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52072"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52073"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52074"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c52076"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c53060"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c53065"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c53075"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c54040"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c54065"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c70055"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c70061"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c72014"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c73046"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c73058"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c82031"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c82032"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c83053"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c84030"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c87049"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c88040a"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c88040b"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c88040c"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c88053a"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c88053b"
+                  },
+                  {
+                   "tag": "TreacheryIs",
+                   "contents": "c90077"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "bind": "t",
+            "steps": [
+             {
+              "push": {
+               "tag": "Discard",
+               "contents": [
+                "$iid",
+                "$source",
+                {
+                 "tag": "TreacheryTarget",
+                 "contents": "$t"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "criteria": {
+          "kind": "treachery",
+          "matcher": {
+           "tag": "TreacheryMatches",
+           "contents": [
+            {
+             "tag": "TreacheryInThreatAreaOf",
+             "contents": {
+              "tag": "InvestigatorWithId",
+              "contents": "$iid"
+             }
+            },
+            {
+             "tag": "TreacheryIsNonWeakness"
+            },
+            {
+             "tag": "NotTreachery",
+             "contents": {
+              "tag": "TreacheryOneOf",
+              "contents": [
+               {
+                "tag": "TreacheryIs",
+                "contents": "c01135"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c01178"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c02085"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c02101"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c02221"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c02256"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c02259"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03082"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03084a"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03084b"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03084c"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03084d"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03104"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03145"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03186"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03187"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03340"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03341"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c03342"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04082"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04092"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04093"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04144"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04189"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c04215"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05108"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05183"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05185"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05269"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05270"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05312"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c05343"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06087"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06088"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06089"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06090"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06314"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06315"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06316"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06317"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06319"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06320"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06321"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c06322"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c07100"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c07101"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c07335"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c07336"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c08586"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c08704"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c08705"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09559"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09589"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09678"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09718"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09725"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c09751"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c10624"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c10649"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c11669"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c11717"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c11719"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c11743"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c12124"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c12195"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c13101"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c51062"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c51064"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c51072"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52011"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52012"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52013"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52039"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52057"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52058"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52065"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52070"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52071"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52072"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52073"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52074"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c52076"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c53060"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c53065"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c53075"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c54040"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c54065"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c70055"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c70061"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c72014"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c73046"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c73058"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c82031"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c82032"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c83053"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c84030"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c87049"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c88040a"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c88040b"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c88040c"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c88053a"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c88053b"
+               },
+               {
+                "tag": "TreacheryIs",
+                "contents": "c90077"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "label": "$mod.pod.labels.peaceHeal",
+         "steps": [
+          {
+           "push": {
+            "tag": "DamageMessage",
+            "contents": {
+             "tag": "HealDamage_",
+             "contents": [
+              {
+               "tag": "InvestigatorTarget",
+               "contents": "$iid"
+              },
+              "$source",
+              1
+             ]
+            }
+           }
+          },
+          {
+           "push": {
+            "tag": "HorrorMessage",
+            "contents": {
+             "tag": "HealHorror_",
+             "contents": [
+              {
+               "tag": "InvestigatorTarget",
+               "contents": "$iid"
+              },
+              "$source",
+              1
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "questionLabel": "$mod.pod.labels.peaceWhat"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14067",
+   "kind": "json",
+   "type": "asset",
+   "name": "Lash of Ulthar",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Weapon",
+     "Melee",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillCombat"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Survivor"
+    ],
+    "level": 2,
+    "slots": [
+     "HandSlot"
+    ]
+   },
+   "meta": {
+    "dreaming": 2,
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ActionAbility",
+       "actions": [
+        "Fight"
+       ],
+       "skillTypes": null,
+       "cost": {
+        "tag": "ActionCost",
+        "contents": 1
+       }
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "EnemyCriteria",
+         "contents": {
+          "tag": "EnemyExists",
+          "contents": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "triggersSkillTest": true,
+      "tooltip": "$mod.pod.tooltips.lash",
+      "steps": [
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "enemy",
+          "matcher": {
+           "tag": "CanFightEnemy",
+           "contents": {
+            "tag": "AssetSource",
+            "contents": "$id"
+           }
+          }
+         },
+         "bind": "e",
+         "steps": [
+          {
+           "if": {
+            "kind": "enemy",
+            "matcher": {
+             "tag": "EnemyMatchAll",
+             "contents": [
+              {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              {
+               "tag": "EnemyWithoutTrait",
+               "contents": "Elite"
+              }
+             ]
+            }
+           },
+           "then": [
+            {
+             "fight": {
+              "matcher": {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              "modifiers": [
+               {
+                "tag": "SkillModifier",
+                "skillType": "SkillCombat",
+                "value": 2
+               }
+              ],
+              "onFailure": {
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     },
+                     {
+                      "tag": "NonWeaknessAsset"
+                     },
+                     {
+                      "tag": "AssetNonStory"
+                     },
+                     {
+                      "tag": "NotAsset",
+                      "contents": {
+                       "tag": "AssetIs",
+                       "contents": "c:dreaming:001"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "f",
+                  "steps": [
+                   {
+                    "flipFacedown": {
+                     "asset": "$f",
+                     "dreams": 2
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.flipFacedown"
+                 }
+                }
+               ]
+              },
+              "onSuccess": {
+               "steps": [
+                {
+                 "choose": {
+                  "options": [
+                   {
+                    "label": "$mod.pod.labels.lashEvade",
+                    "steps": [
+                     {
+                      "push": {
+                       "tag": "ExhaustMessage",
+                       "contents": {
+                        "tag": "Exhaust_",
+                        "contents": {
+                         "exhaustionSource": "$source",
+                         "exhaustionTarget": {
+                          "tag": "AssetTarget",
+                          "contents": "$id"
+                         },
+                         "exhaustionThen": []
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "push": {
+                       "tag": "EvadeMessage",
+                       "contents": {
+                        "tag": "EvadedTarget_",
+                        "contents": [
+                         "$iid",
+                         {
+                          "tag": "EnemyTarget",
+                          "contents": "$e"
+                         }
+                        ]
+                       }
+                      }
+                     }
+                    ],
+                    "criteria": {
+                     "kind": "asset",
+                     "matcher": {
+                      "tag": "AssetMatches",
+                      "contents": [
+                       {
+                        "tag": "AssetWithId",
+                        "contents": "$id"
+                       },
+                       {
+                        "tag": "AssetReady"
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ],
+                  "done": "$mod.pod.labels.lashNoEvade"
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "else": [
+            {
+             "fight": {
+              "matcher": {
+               "tag": "EnemyWithId",
+               "contents": "$e"
+              },
+              "modifiers": [
+               {
+                "tag": "SkillModifier",
+                "skillType": "SkillCombat",
+                "value": 2
+               }
+              ],
+              "onFailure": {
+               "steps": [
+                {
+                 "chooseFrom": {
+                  "query": {
+                   "kind": "asset",
+                   "matcher": {
+                    "tag": "AssetMatches",
+                    "contents": [
+                     {
+                      "tag": "AssetControlledBy",
+                      "contents": {
+                       "tag": "InvestigatorWithId",
+                       "contents": "$iid"
+                      }
+                     },
+                     {
+                      "tag": "NonWeaknessAsset"
+                     },
+                     {
+                      "tag": "AssetNonStory"
+                     },
+                     {
+                      "tag": "NotAsset",
+                      "contents": {
+                       "tag": "AssetIs",
+                       "contents": "c:dreaming:001"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "bind": "f",
+                  "steps": [
+                   {
+                    "flipFacedown": {
+                     "asset": "$f",
+                     "dreams": 2
+                    }
+                   }
+                  ],
+                  "questionLabel": "$mod.pod.labels.flipFacedown"
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14070",
+   "kind": "json",
+   "type": "asset",
+   "name": "Staff of Atal",
+   "def": {
+    "cardTraits": [
+     "Item",
+     "Relic",
+     "Dreamlands"
+    ],
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillAgility"
+     }
+    ],
+    "classSymbols": [
+     "Survivor"
+    ],
+    "level": 3,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 2
+    },
+    "slots": [
+     "HandSlot"
+    ],
+    "unique": true,
+    "name": {
+     "title": "Staff of Atal",
+     "subtitle": "Hand of Ulthar"
+    }
+   },
+   "meta": {
+    "_modifiers": [
+     {
+      "kind": "investigator",
+      "matcher": {
+       "tag": "InvestigatorWithId",
+       "contents": "$controller"
+      },
+      "modifiers": [
+       {
+        "tag": "ScenarioModifier",
+        "contents": "dreamingLimit+1"
+       }
+      ]
+     }
+    ],
+    "_abilities": [
+     {
+      "type": {
+       "tag": "ReactionAbility",
+       "window": {
+        "tag": "ScenarioEvent",
+        "contents": [
+         "After",
+         {
+          "tag": "You"
+         },
+         "assetFlippedFacedown"
+        ]
+       },
+       "cost": {
+        "tag": "ExhaustCost",
+        "contents": {
+         "tag": "AssetTarget",
+         "contents": "$id"
+        }
+       },
+       "actions": []
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "ControlsThis"
+        },
+        {
+         "tag": "AnyCriterion",
+         "contents": [
+          {
+           "tag": "ClueOnLocation"
+          },
+          {
+           "tag": "AssetExists",
+           "contents": {
+            "tag": "AssetMatches",
+            "contents": [
+             {
+              "tag": "AssetMatches",
+              "contents": [
+               {
+                "tag": "AssetOneOf",
+                "contents": [
+                 {
+                  "tag": "AssetIs",
+                  "contents": "c:dreaming:001"
+                 },
+                 {
+                  "tag": "AssetIs",
+                  "contents": "c:pod:14028"
+                 }
+                ]
+               },
+               {
+                "tag": "AssetControlledBy",
+                "contents": {
+                 "tag": "You"
+                }
+               }
+              ]
+             },
+             {
+              "tag": "AssetWithTokens",
+              "contents": [
+               {
+                "tag": "GreaterThanOrEqualTo",
+                "contents": {
+                 "tag": "Static",
+                 "contents": 1
+                }
+               },
+               "custom:dream"
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "tooltip": "$mod.pod.tooltips.staff",
+      "steps": [
+       {
+        "discover": {
+         "amount": 1
+        }
+       },
+       {
+        "chooseFrom": {
+         "query": {
+          "kind": "asset",
+          "matcher": {
+           "tag": "AssetMatches",
+           "contents": [
+            {
+             "tag": "AssetMatches",
+             "contents": [
+              {
+               "tag": "AssetOneOf",
+               "contents": [
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:dreaming:001"
+                },
+                {
+                 "tag": "AssetIs",
+                 "contents": "c:pod:14028"
+                }
+               ]
+              },
+              {
+               "tag": "AssetControlledBy",
+               "contents": {
+                "tag": "InvestigatorWithId",
+                "contents": "$iid"
+               }
+              }
+             ]
+            },
+            {
+             "tag": "AssetWithTokens",
+             "contents": [
+              {
+               "tag": "GreaterThanOrEqualTo",
+               "contents": {
+                "tag": "Static",
+                "contents": 1
+               }
+              },
+              "custom:dream"
+             ]
+            }
+           ]
+          }
+         },
+         "bind": "d",
+         "steps": [
+          {
+           "moveDream": {
+            "from": "$d",
+            "toResources": "$iid",
+            "amount": 1
+           }
+          }
+         ],
+         "questionLabel": "$mod.pod.labels.moveDreamFrom"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "code": ":pod:14071",
+   "kind": "json",
+   "type": "event",
+   "name": "Call of the Dreamlands",
+   "def": {
+    "cardTraits": [
+     "Insight"
+    ],
+    "skills": [
+     {
+      "tag": "WildIcon"
+     }
+    ],
+    "classSymbols": [
+     "Neutral"
+    ],
+    "level": 0,
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 0
+    }
+   },
+   "meta": {
+    "_onPlay": [
+     {
+      "search": {
+       "zones": [
+        {
+         "zone": "topOfDeck",
+         "amount": 9
+        }
+       ],
+       "matcher": {
+        "tag": "ExtendedCardWithOneOf",
+        "contents": [
+         {
+          "tag": "BasicCardMatch",
+          "contents": {
+           "tag": "CardMatches",
+           "contents": [
+            {
+             "tag": "CardWithTrait",
+             "contents": "Dreamlands"
+            },
+            {
+             "tag": "CardWithOneOf",
+             "contents": [
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14002"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14003"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14013"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14016"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14017"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14026"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14030"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14033"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14040"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14045"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14054"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14055"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14057"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14061"
+              },
+              {
+               "tag": "CardWithCardCode",
+               "contents": "c:pod:14067"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "tag": "PlayableCardWithCostReduction",
+          "contents": [
+           "NoAction",
+           1,
+           {
+            "tag": "BasicCardMatch",
+            "contents": {
+             "tag": "CardMatches",
+             "contents": [
+              {
+               "tag": "CardWithTrait",
+               "contents": "Dreamlands"
+              },
+              {
+               "tag": "NotCard",
+               "contents": {
+                "tag": "CardWithOneOf",
+                "contents": [
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14002"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14003"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14013"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14016"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14017"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14026"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14030"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14033"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14040"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14045"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14054"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14055"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14057"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14061"
+                 },
+                 {
+                  "tag": "CardWithCardCode",
+                  "contents": "c:pod:14067"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "bind": "found",
+       "onFound": [
+        {
+         "chooseFrom": {
+          "over": "$founds",
+          "kind": "card",
+          "bind": "c",
+          "questionLabel": "$mod.pod.labels.callPick",
+          "steps": [
+           {
+            "if": {
+             "gt": [
+              {
+               "count": {
+                "filter": {
+                 "in": [
+                  "c:pod:14002",
+                  "c:pod:14003",
+                  "c:pod:14013",
+                  "c:pod:14016",
+                  "c:pod:14017",
+                  "c:pod:14026",
+                  "c:pod:14030",
+                  "c:pod:14033",
+                  "c:pod:14040",
+                  "c:pod:14045",
+                  "c:pod:14054",
+                  "c:pod:14055",
+                  "c:pod:14057",
+                  "c:pod:14061",
+                  "c:pod:14067"
+                 ]
+                },
+                "by": "cardCode",
+                "kind": "card",
+                "of": [
+                 "$c"
+                ]
+               }
+              },
+              0
+             ]
+            },
+            "then": [
+             {
+              "dream": {
+               "card": "$c",
+               "reduce": 1
+              }
+             }
+            ],
+            "else": [
+             {
+              "playCard": {
+               "card": "$c",
+               "discount": 1
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

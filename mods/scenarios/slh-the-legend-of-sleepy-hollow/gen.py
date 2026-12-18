@@ -258,10 +258,29 @@ scenario["cover"] = "fan-the-legend-of-sleepy-hollow-001"
 for _r in (1, 2):
     shutil.copyfile(ROOT + f"inbox/art/endings-slh-1215/resolution{_r}/full.webp", os.path.join(here0, "art", f"ending-{_r}.webp"))
 scenario["endings"] = {"resolution1": "art/ending-1.webp", "resolution2": "art/ending-2.webp"}
+# 冒险参考卡（剧本左上角名字悬停、点开看的那张：各难度混沌标记效果）。12-18 主工程：mod 版没有这张卡，名字悬停、点开都没东西，
+# 自带的睡谷有。它不是核心的卡，挂在剧本的 "reference" 上（前端 ModLoader 登记成卡号同剧本的卡面 + 卡图，不交核心、不算指纹）：
+# front 同卡牌的 front（fan-zh-cards 里官方睡谷 001 的中文卡面，非官方翻译 + 英文原文），art / artBack 是 html 版中文原图
+ref_front = json.loads(json.dumps(fan[OFF + "001"]).replace(OFF, ":slh:"))
+ref_front["pack_code"] = "slh"
+for key, value in I18N.items():
+    if key.startswith(":slh:001.") and value.get("zh"):
+        ref_front[key[len(":slh:001."):]] = value["zh"]
+scenario["reference"] = {"front": ref_front}
+for side, key in (("", "art"), ("b", "artBack")):
+    f = art_file("001" + side)
+    if f:
+        shutil.copyfile(f, os.path.join(here0, "art", "001" + side + ".webp"))
+        scenario["reference"][key] = "art/001" + side + ".webp"
 cards = flatten(cards)
 scenario = flatten(scenario)
 manifest = {
-    "id": "slh", "version": "0.4.1", "api": 2, "dev": True,
+    "id": "slh", "version": "0.4.2", "api": 2, "dev": True,
+    # 发过的 0.3 / 0.4 / 0.4.1 的旧指纹（1.0.0 之前按整个文件夹算）：这几版和 0.4.2 规则指纹一样（rules-0e934518…，只差卡图、结局图、
+    # 冒险参考卡），用它们存的档照样能读
+    "compatSha256": ["2e640591269908f5a625b277264344843e656173ba4cc52a14dc7e8755d94804",   # 0.3
+                     "cb642ba112609cd379ba29ac3e6547eafd9fee2a456df507aa2d7e26f8dadddb",   # 0.4
+                     "0127d70fa88fb075b4582e31027bbcb00e47a7741b4297b7c0af3e57a1edb045"],  # 0.4.1
     "name": {"zh": "睡谷传说（JSON mod 试做）", "en": "The Legend of Sleepy Hollow (JSON mod trial)"},
     "about": {"zh": "把核心里的《睡谷传说》改写成 JSON mod 的试做包；非官方翻译。", "en": "Trial: The Legend of Sleepy Hollow rewritten as a JSON mod."},
     "cards": cards, "scenarios": [scenario],

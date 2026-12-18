@@ -1,0 +1,51 @@
+# mod 接口更新记录
+
+按游戏版本记 mod 能做什么、写法有什么变化。
+
+## 1.0.0
+
+### 接口 2 正式可用
+- **JSON 卡语言**：卡和剧本的规则写成 JSON，由规则核心直接执行（[docs/json-cards.md](docs/json-cards.md)）。
+  能写的卡型：支援、事件、技能、敌人、诡计、地点、场景、密谋、剧情、剧本里的故事支援；还有整个剧本（开局、混沌袋、混沌标记效果、结局）。调查员还不支持。
+- **C → wasm**：JSON 说不出来的效果用 C 写（[docs/wasm.md](docs/wasm.md)）；公用库 `ahstd.wasm` 游戏自带。
+- 以前这些只在开发版能用；JavaScript 写法（接口 1）照旧。
+
+### 六个平台都能装
+- Windows、Linux、Mac、安卓（鸿蒙）、iOS 的 设置 → Mod 页都能「从 zip 安装」。
+- 安卓用系统文件选择器；iOS 先用「文件」App 把 zip 放进本游戏的文件夹。手机上装完要退出游戏再打开。
+- 标了 `"dev": true` 的包正式版也读。
+
+### 包的指纹只算规则
+- 指纹以 `rules-` 开头，只算交给规则核心的东西。改卡图、音效、包名、简介、版本号、`text.json`、`front`，旧存档照样能读，联机也不再报 mod 不同。
+- 新字段 `compatSha256`：写上规则没变的旧版本指纹，用旧版存的档也能读。游戏会自动加上按旧算法算的整包哈希。
+- 见 [docs/manifest.md](docs/manifest.md) §6。
+
+### 剧本
+- `endings`：剧本自己的结局图，结局故事页和结束页用它。
+- `reference`：冒险参考卡，牌桌左上角剧本名悬停或点开看，能翻背面。只给界面，不算指纹。
+- 自制剧本的遭遇卡在「抽到时」响应窗口前先翻开大图；卡表没写 `encounter_code` 的按神话阵营认作遭遇卡。
+- 自制剧本的弱点不会被抽成随机基础弱点。
+
+### 入梦（梦境X）
+- 规则核心自带入梦规则：卡的 `meta` 写 `"dreaming": X` 即可。
+- 6 个新步骤：`dream` `removeDream` `moveDream` `placeDream` `flipFacedown` `playDreaming`。
+- 游戏自带「幻梦之力」包（27 张入梦卡），规则源码见 [`mods/cards/pod-power-of-the-dreamlands/`](mods/cards/pod-power-of-the-dreamlands/)。
+- 牌桌上入梦中的卡牌放在单独的「梦境区」。
+
+### 出错处理
+- 安装和启动时逐张检查卡牌；有问题的包单独停用，Mod 页写明原因（「不兼容，已停用：…」），别的包照常。
+- 读缺 mod 的存档时提示缺的是哪个包；继续一局缺 mod 的游戏时，提示怎么恢复，然后回主菜单。
+
+### 显示
+- Mod 页显示包名（manifest 新字段 `name`）；游戏自带的包标「自带，不能卸载」。
+- 卡牌筛选里 mod 系列显示包名。
+- mod 卡的小卡显示检定图标（`front` 的 `skill_*` 也算）。
+- 图鉴收录自制战役、自制剧本和自制玩家卡。
+
+### 本仓库
+- 新文档 [docs/json-cards.md](docs/json-cards.md)、[docs/wasm.md](docs/wasm.md)；manifest 说明和 schema 补上接口 2 的字段。
+- 睡谷传说 mod 更新到 0.4.2（冒险参考卡）；新增幻梦之力规则源码。
+
+## 12-15（首次发布）
+
+- 接口 1：JavaScript 脚本写支援卡和代理卡；前端动效 `fx`；AI 提示 `ai.json`；只有电脑版能装。

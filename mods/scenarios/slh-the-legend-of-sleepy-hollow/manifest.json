@@ -1,8 +1,13 @@
 {
  "id": "slh",
- "version": "0.4.1",
+ "version": "0.4.2",
  "api": 2,
  "dev": true,
+ "compatSha256": [
+  "2e640591269908f5a625b277264344843e656173ba4cc52a14dc7e8755d94804",
+  "cb642ba112609cd379ba29ac3e6547eafd9fee2a456df507aa2d7e26f8dadddb",
+  "0127d70fa88fb075b4582e31027bbcb00e47a7741b4297b7c0af3e57a1edb045"
+ ],
  "name": {
   "zh": "睡谷传说（JSON mod 试做）",
   "en": "The Legend of Sleepy Hollow (JSON mod trial)"
@@ -6731,6 +6736,38 @@
    "endings": {
     "resolution1": "art/ending-1.webp",
     "resolution2": "art/ending-2.webp"
+   },
+   "reference": {
+    "front": {
+     "code": ":slh:001",
+     "name": "睡谷传说",
+     "real_name": "Legend of Sleepy Hollow",
+     "type_code": "scenario",
+     "type_name": "冒险",
+     "faction_code": "mythos",
+     "faction_name": "mythos",
+     "pack_code": "slh",
+     "pack_name": "the-legend-of-sleepy-hollow",
+     "is_unique": false,
+     "double_sided": true,
+     "aliases": [
+      "c:slh:001"
+     ],
+     "text": "<b>简单/普通</b>\n[skull]：-X。X为1加上放有毁灭标记的地点数量。\n[cultist]：-2。如果你所在地点有毁灭标记，你必须受到1点伤害，或将此标记的修正值改为-4。\n[tablet]：-2。如果你所在地点有[[灵怪]]敌人，你必须受到1点恐惧，或将此标记的修正值改为-4。\n[elder_thing]：-3。如果这是对抗[无头骑士]的攻击或躲避检定，改为本次检定自动失败。",
+     "back_name": "睡谷传说",
+     "back_text": "<b>困难/专家</b>\n[skull]：-X。X为2加上放有毁灭标记的地点数量。\n[cultist]：-3。如果你所在地点有毁灭标记，你必须受到1点伤害，或将此标记的修正值改为-5。\n[tablet]：-3。如果你所在地点有[[灵怪]]敌人，你必须受到1点恐惧，或将此标记的修正值改为-5。\n[elder_thing]：-4。如果这是对抗[无头骑士]的攻击或躲避检定，改为本次检定自动失败。",
+     "real_text": "<b>EASY / STANDARD</b>\n[skull]: -X. X is 1 + the number of locations with doom on them.\n[cultist]: -2. If there is doom on your location, you must either take 1 damage or make this token -4 instead.\n[tablet]: -2. If there is a [[Geist]] enemy at your location, you must either take 1 horror or make this token -4 instead.\n[elder_thing]: -3. If this is a fight or evade test against The Headless Horseman, it automatically fails instead.",
+     "real_back_name": "Legend of Sleepy Hollow",
+     "real_back_text": "<b>HARD / EXPERT</b>\n[skull]: -X. X is 2 + the number of locations with doom on them.\n[cultist]: -3. If there is doom on your location, you must either take 1 damage or make this token -5 instead.\n[tablet]: -3. If there is a [[Geist]] enemy at your location, you must either take 1 horror or make this token -5 instead.\n[elder_thing]: -4. If this is a fight or evade test against The Headless Horseman, it automatically fails instead.",
+     "unofficial_zh": [
+      "name",
+      "text",
+      "back_name",
+      "back_text"
+     ]
+    },
+    "art": "art/001.webp",
+    "artBack": "art/001b.webp"
    }
   }
  ]

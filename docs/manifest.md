@@ -13,13 +13,15 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 |---|---|---|---|
 | `id` | 字符串 | 是 | 包名。只能用小写字母、数字、`-`、`_`，以字母或数字开头，最长 40 个字符。装好后就是文件夹名，也写进存档和牌组。不能和别的包重名 |
 | `version` | 字符串 | 否（默认 `"0"`） | 版本号，给人看、写进存档和牌组的 mod 清单。发新版时改它 |
-| `api` | 整数 | 否（默认 `1`） | 要的接口版本。JavaScript 脚本卡写 `1`。比游戏或规则核心支持的新，整个包不装 |
+| `api` | 整数 | 否（默认 `1`） | 要的接口版本：JavaScript 脚本卡写 `1`；JSON 卡、剧本、wasm 写 `2`（1.0.0 起正式版可用）。比游戏或规则核心支持的新，整个包不装 |
+| `name` | 字符串，或 `{"zh": …, "en": …}` | 否 | 包的显示名，Mod 页和卡牌筛选里显示（不写就显示 `id`） |
 | `lib` | 布尔 | 否（默认 `false`） | `true` = 卡脚本前先加载游戏自带的公用函数库，脚本里能用 `lib.*`（见 [script-api.md](script-api.md) §6） |
 | `about` | 字符串，或 `{"zh": …, "en": …}` | 否 | 一两句介绍，显示在设置 → Mod 和安装确认框里（列表里超过 90 个字会截断） |
-| `dev` | 布尔 | 否 | `true` = 只在游戏的开发版里装。**发给玩家的包不要写** |
+| `dev` | 布尔 | 否 | 标明是测试包。1.0.0 起正式版也读，不影响能不能装 |
+| `compatSha256` | 字符串数组 | 否 | 1.0.0：规则没变的旧版本的指纹，用旧版存的档也能读，见 §6 |
 | `cards` | 数组 | 是 | 卡，见 §2 |
-| `wasm` | 字符串 | 否 | 只给 `"api": 2` 的包，见 [script-api.md](script-api.md) §8（预览，这一版不建议用） |
-| `scenarios` | — | — | mod 剧本：**这一版还不支持，不要写** |
+| `wasm` | 字符串 | 否 | 只给 `"api": 2` 的包：包里的 `.wasm` 文件，见 [wasm.md](wasm.md) |
+| `scenarios` | 数组 | 否 | 只给 `"api": 2` 的包：mod 剧本，见 [json-cards.md](json-cards.md) §10 |
 
 不认识的字段会被忽略。
 
@@ -34,7 +36,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `code` | 字符串 | 是 | 卡号，写成 `:前缀:三位编号`，如 `:myfirst:001`。前缀建议和包名一样或相近，别和别人、和游戏里已有的卡重复。编号 001–999 |
-| `kind` | 字符串 | 否（默认 `"asset"`） | `"asset"` 支援卡；`"proxy"` 代理卡（代表一张面朝下放进游戏区的牌，见 [script-api.md](script-api.md) §7） |
+| `kind` | 字符串 | 否（默认 `"asset"`） | `"asset"` 支援卡；`"proxy"` 代理卡（代表一张面朝下放进游戏区的牌，见 [script-api.md](script-api.md) §7）；`"json"` JSON 卡（§2.1b） |
 | `name` | 字符串 | 是 | **英文**卡名（规则核心内部用）。只能是字符串，不能写 `{"zh","en"}`。中文名写在 `front.name` |
 | `script` | 字符串 | 否 | 规则脚本的文件名（包内相对路径），如 `"myfirst-001.js"`。不写 = 没有规则的白板卡（只有卡面数值） |
 | `cost` | 整数 | 否 | 费用。不写 = 没有费用（代理卡通常不写） |
@@ -45,6 +47,19 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | `slots` | 字符串数组 | 否 | 占的槽位：`hand` `arcane` `accessory` `body` `ally` `tarot` `head`。双手就写两次 `"hand"` |
 | `unique` | 布尔 | 否 | 独特（卡名前的星号） |
 | `catalog` | 对象 | 能放进牌组的卡要 | 组牌目录条目，见 §4。**不写 = 这张卡不能放进牌组**（代理卡不要写） |
+
+### 2.1b JSON 卡（`"kind": "json"`，接口 2）
+
+规则用核心的 JSON 卡语言写的卡，不写上表的 `script` `cost` `level` `classes` `skills` `traits` `slots`，改写：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `kind` | 字符串 | 是 | `"json"` |
+| `type` | 字符串 | 是 | `asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`（调查员还不支持） |
+| `def` | 对象 | 否 | 卡面数据（特性、职阶、费用、图标、槽位、敌人数值……） |
+| `meta` | 对象 | 否 | 卡的规则（能力、打出效果、修正……） |
+
+`code`、`name`、`catalog`、§2.2 的界面字段照旧。`def` 和 `meta` 怎么写见 [json-cards.md](json-cards.md)。
 
 ### 2.2 界面用的
 
@@ -119,10 +134,17 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | `fx.text` | 最多 12 个字，多的截掉 |
 | 脚本 | 见 [script-api.md](script-api.md) §5 |
 
-## 6. 包的哈希（存档、联机靠它）
+## 6. 包的指纹（存档、联机靠它）
 
-游戏把包里**所有文件**（`tests/` 文件夹和根目录的 `ai.json` 除外）的内容算成一个哈希；用了 `"lib": true` 的包，游戏自带公用函数库的内容也算进去。
+1.0.0 起，指纹只算**交给规则核心的东西**（指纹以 `rules-` 开头）：
 
-- 存档只记它**实际用到的** mod 包和哈希。读档时哈希不一样（改了卡面、脚本、图、音效、`fx`、`front` 的文字……），就打不开。
-- 联机时两边比对已装 mod 的包名和哈希。
-- 所以：`tests/` 里放什么、改 `ai.json`，都不影响存档；其他文件改一个字节，旧存档就对不上。
+| 算进指纹 | 不算 |
+|---|---|
+| 卡的规则字段（`code` `kind` `name` `type` `def` `meta` `cost` `level` `classes` `skills` `traits` `slots` `catalog`…，去掉卡图路径） | 包名 `name`、简介 `about`、`version`、作者 |
+| 剧本数据（去掉 `cover`、`endings`、`reference`） | 卡图、结局图、冒险参考卡、音效 |
+| 脚本 `.js`、`.wasm`；用了 `"lib": true` 时游戏自带的公用库 | `front`、`build`、`fx`、`text.json`、`ai.json`、`tests/` |
+
+- 存档只记它**实际用到的** mod 包和指纹。读档时指纹不一样（改了规则），就提示缺 mod、打不开；改右边那一栏的东西，旧存档照样能读。
+- 联机时两边比对已装 mod 的包名和指纹。
+- **`compatSha256`**：改过规则、但你确认旧版本存的档在新版下也没问题时，把旧版本的指纹写进这个数组，用旧版存的档就也能读。
+  游戏还会自动加上这个文件夹按 1.0.0 以前的算法算出的整包哈希：包里的文件和当时一模一样时，1.0.0 以前存的档不用写也能读；改过卡图之类再发新版，就把旧版的整包哈希写进来。
