@@ -35,7 +35,7 @@
                 "uses": {"type": "Ammo", "amount": {"tag": "Fixed", "contents": 4}} },
       "meta": { "dreaming": 2, "_abilities": [ … ] },
       "front":   { … 界面显示，同接口 1 … },
-      "catalog": { … 组牌目录，同接口 1 … },
+      "catalog": { … 组牌目录，同接口 1，记得写 "encounter_code": null … },
       "art": "art/14013.webp"
     }
   ]

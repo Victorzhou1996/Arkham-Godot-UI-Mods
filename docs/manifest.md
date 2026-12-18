@@ -95,7 +95,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | `faction_name` / `type_name` / `pack_name` | `"神秘者"` / `"支援"` / `"My First Mod（自制）"` | 显示用的文字；`pack_name` 建议带「（自制）」 |
 | `illustrator` | | 画师（有卡图时） |
 | `aliases` | `["c:myfirst:001"]` | 照写：`"c"` + 卡号 |
-| `encounter_code` | `"myfirst-proxy"` | **只给代理卡写**，让它不算作玩家自己的牌 |
+| `encounter_code` | `"myfirst-proxy"` | **只给代理卡写**，让它不算作玩家自己的牌（这是 `front` 里的；`catalog` 里的见 §4） |
 
 **卡文写法**：
 - 图标：`[action]` `[reaction]` `[fast]` `[free]` `[willpower]` `[intellect]` `[combat]` `[agility]` `[wild]`；加粗用 `<b>…</b>`；换行用 `\n`。
@@ -119,6 +119,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | `deck_limit` | 建议 | 每副牌最多几张 |
 | `quantity` | 否 | 组牌工坊认为你拥有几张；不写用 `deck_limit` |
 | `pack_code` | 建议 | 同 `front.pack_code` |
+| `encounter_code` | **是，写 `null`** | 表示这是玩家卡。1.0.0 的规则核心只把写了 `"encounter_code": null` 的卡算进牌组张数：不写的话，组牌工坊显示 30/30，开局时核心却算成 29 张、拦住不让开（1.0.1 起不写也照常计数，写上没坏处）。加这一行会改包的指纹，已经发过的包见 §6 |
 | `cost`、`text`、`real_slot`、`official` | 否 | 参考信息；`official` 写 `false` |
 
 ---

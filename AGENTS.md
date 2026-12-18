@@ -43,7 +43,7 @@
 - `classes` / `skills` / `slots` / `kind` 只能用文档列出的小写英文词。拼错会让规则核心拒绝登记，用户**所有** mod 卡都失效。
 - `traits` 用英文官方特性名（`Item`、`Weapon`、`Melee`、`Spell`……），`catalog.traits` 写成 `"Item. Weapon. Melee."`。
 - 卡号 `:前缀:三位编号`；`front.code`、`catalog.code` 和卡号完全一样；前缀、`front.pack_code`、`catalog.pack_code` 保持一致。
-- 能放进牌组的卡写 `catalog`；代理卡不写 `catalog`，`front` 里写 `encounter_code`。
+- 能放进牌组的卡写 `catalog`，并在 `catalog` 里写 `"encounter_code": null`（不写的话 1.0.0 开局时这张卡不算牌组张数）；代理卡不写 `catalog`，`front` 里写 `encounter_code`。
 
 **内容。**
 - 不复制官方卡的卡图、卡文，不冒充官方卡。卡名、卡文由用户定；你起草时标明是草稿。
@@ -82,6 +82,7 @@
 ## 4. 检查清单
 
 - [ ] manifest 用 schema 校验通过；`id` 合规；`version` 是字符串。
+- [ ] 每张能进牌组的卡的 `catalog` 里有 `"encounter_code": null`。
 - [ ] 每张卡：`code` / `front.code` / `catalog.code` 一致；`name` 是英文字符串；`classes` `skills` `slots` `traits` 拼写对。
 - [ ] `front` 有中英文名、中英文卡文、`type_code`、`faction_code`、`pack_code`、`xp`、`cost`、`deck_limit`、技能图标数；能力每个单独一行，以 `[action]` 开头。
 - [ ] `script` 指的文件存在；`"lib": true` 时才用 `lib.*`。

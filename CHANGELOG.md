@@ -2,6 +2,10 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## 1.0.0 已知问题（1.0.1 修）
+
+- 规则核心只把 `catalog` 里写了 `"encounter_code": null` 的卡算进牌组张数。没写的 mod 玩家卡，工坊显示 30/30，开局却被算成 29 张、开不了局。**现在请在每张能进牌组的卡的 `catalog` 里写上 `"encounter_code": null`**（[docs/manifest.md](docs/manifest.md) §4）；1.0.1 起不写也照常计数。
+
 ## 1.0.0
 
 ### 接口 2 正式可用

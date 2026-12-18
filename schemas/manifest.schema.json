@@ -329,6 +329,10 @@
           "enum": [
             false
           ]
+        },
+        "encounter_code": {
+          "description": "Write null: marks a player card. The 1.0.0 rules core only counts catalog entries with \"encounter_code\": null towards deck size.",
+          "type": "null"
         }
       }
     },

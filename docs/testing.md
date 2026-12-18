@@ -106,6 +106,7 @@ MOD :myfirst:001 event=3 facts=[1,1,0,0,0,0,0,0] -> [[3,3,1],[4,1,0]] 0.42ms
 - 卡面里的 `classes`、`skills`、`slots`、`kind` 拼错，或 `catalog` 缺 `code` / `name` / `type_code`：规则核心会拒绝登记，**这时所有 mod 的卡都不生效**，不只是写错的那个包。对照 [manifest.md](manifest.md) §2.1 检查，或用 [schemas/manifest.schema.json](../schemas/manifest.schema.json) 校验。
 - 卡没有中文名、卡文：`front` 没写或 `front.code` 和卡号不一致。
 - 组牌工坊搜不到：没写 `catalog`，或 `front` 不全。
+- 组牌工坊显示 30/30，开局却说「需要 30 张，现在 29 张」（或多放一张反而能开）：`catalog` 里没写 `"encounter_code": null`，1.0.0 的规则核心没把这张卡算进张数。补上这一行（[manifest.md](manifest.md) §4）。1.0.1 起不写也照常计数。
 - 能力按钮没有：`EV.ABILITIES` 没回答 `FIGHT_ABILITY`。用了能力却没发起攻击：`EV.USE_ABILITY` 没回答 `BEGIN_FIGHT`。
 - 开跟踪日志看核心问了什么、脚本答了什么。
 
