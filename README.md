@@ -1,7 +1,7 @@
 # 诡镇奇谈 Mod 制作说明
 
 给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）做 mod 的说明、接口和示例。
-本仓库有说明文档、接口描述、公用函数库、示例包，以及已做好的 mod 源码（`mods/`）；不含游戏本体。
+本仓库有说明文档、接口描述、公用函数库、示例包，以及两个完整的 mod 例子（`mods/`：睡谷传说剧本、幻梦之力玩家卡）；不含游戏本体。
 
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
@@ -52,7 +52,7 @@
 ## 2. 快速上手
 
 1. **选写法、找例子复制**：
-   - JSON 玩家卡：[`mods/cards/pod-power-of-the-dreamlands/`](mods/cards/pod-power-of-the-dreamlands/) 的 `rules.json` 里找一张效果相近的卡；
+   - JSON 玩家卡：[`mods/cards/pod-power-of-the-dreamlands/`](mods/cards/pod-power-of-the-dreamlands/) 的 `manifest.json` 里找一张效果相近的卡（规则源码在同目录 `logic*.py`）；
    - JSON 剧本：[`mods/scenarios/slh-the-legend-of-sleepy-hollow/`](mods/scenarios/slh-the-legend-of-sleepy-hollow/)；
    - JavaScript 支援卡：[`examples/minimal-pack/`](examples/minimal-pack/)。
 2. **改 manifest.json**：换包名 `id`、卡号（`:你的前缀:001`）、卡面数据。字段见 [docs/manifest.md](docs/manifest.md)，写完用 [schemas/manifest.schema.json](schemas/manifest.schema.json) 校验。
@@ -83,7 +83,7 @@
 | 包 | 写法 | 说明 |
 |---|---|---|
 | [睡谷传说 `slh`](mods/scenarios/slh-the-legend-of-sleepy-hollow/) | JSON 剧本 | 整个剧本，含结局图、冒险参考卡 |
-| [幻梦之力 `pod`](mods/cards/pod-power-of-the-dreamlands/) | JSON 玩家卡 | 27 张入梦卡的规则（游戏自带这个包；这里只放规则，不放卡图和卡文） |
+| [幻梦之力 `pod`](mods/cards/pod-power-of-the-dreamlands/) | JSON 玩家卡 | 27 张入梦卡的完整包（游戏自带的就是这个包） |
 | [咏春棍 5 级 `yc5`](mods/cards/yc5-dragon-pole-lv5/) | C → wasm | 自制支援卡 |
 | [示例 `my-first-mod`](examples/minimal-pack/) | JavaScript | 最小的能装上的包 |
 

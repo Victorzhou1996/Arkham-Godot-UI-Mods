@@ -1,0 +1,294 @@
+{
+ "dreamAction": {
+  "en": "Dream",
+  "zh": "入梦"
+ },
+ "labels.boardingAgain": {
+  "en": "Exhaust an Ally asset you control to resolve it again",
+  "zh": "横置你控制的一个盟友支援，再结算一次"
+ },
+ "labels.boardingDone": {
+  "en": "Do not",
+  "zh": "不再结算"
+ },
+ "labels.boardingWhat": {
+  "en": "Boarding Party",
+  "zh": "登船突击队"
+ },
+ "labels.cacheForResources": {
+  "en": "Discard it and gain resources equal to its printed cost",
+  "zh": "弃掉，并获得等于其印刷费用的资源"
+ },
+ "labels.cacheToHand": {
+  "en": "Add it to hand",
+  "zh": "加入手牌"
+ },
+ "labels.cacheWhat": {
+  "en": "The Item card found",
+  "zh": "找到的道具卡"
+ },
+ "labels.cacheWho": {
+  "en": "Choose an investigator at your location",
+  "zh": "选择你所在地点的一位调查员"
+ },
+ "labels.callPick": {
+  "en": "Choose a [[Dreamlands]] card to play (cost or dreaming value reduced by 1)",
+  "zh": "选择要打出的[[幻梦境]]卡牌（费用或梦境值减1）"
+ },
+ "labels.dalkuraPick1": {
+  "en": "Choose a card in your hand with dreaming 1",
+  "zh": "选择你手牌中一张具有梦境1的卡牌"
+ },
+ "labels.dalkuraPick2": {
+  "en": "Choose a card in your hand with dreaming 2",
+  "zh": "选择你手牌中一张具有梦境2的卡牌"
+ },
+ "labels.dalkuraPick3": {
+  "en": "Choose a card in your hand with dreaming 3",
+  "zh": "选择你手牌中一张具有梦境3的卡牌"
+ },
+ "labels.dalkuraPick4": {
+  "en": "Choose a card in your hand with dreaming 4",
+  "zh": "选择你手牌中一张具有梦境4的卡牌"
+ },
+ "labels.dalkuraPick5": {
+  "en": "Choose a card in your hand with dreaming 5",
+  "zh": "选择你手牌中一张具有梦境5的卡牌"
+ },
+ "labels.dreamDecline": {
+  "en": "Do not move",
+  "zh": "不移动"
+ },
+ "labels.dreamQuestDraw": {
+  "en": "Draw 1 card",
+  "zh": "抽取1张卡牌"
+ },
+ "labels.dreamQuestNoDraw": {
+  "en": "Do not draw",
+  "zh": "不抽牌"
+ },
+ "labels.dreamRiderPlace": {
+  "en": "Place 1 resource (from the token pool) on a dreaming card you control, as a dream",
+  "zh": "在你控制的一张入梦中的卡牌上放置1资源（从供应堆拿取）作为梦境标记"
+ },
+ "labels.fifeDraw": {
+  "en": "Draw a card",
+  "zh": "抽取1张卡牌"
+ },
+ "labels.fifeHealAsset": {
+  "en": "Heal 1 horror from that asset",
+  "zh": "治愈该支援上的1点恐惧"
+ },
+ "labels.fifeHealInvestigator": {
+  "en": "Heal 1 horror from that investigator",
+  "zh": "治愈该调查员的1点恐惧"
+ },
+ "labels.fifeNoDraw": {
+  "en": "Do not draw",
+  "zh": "不抽牌"
+ },
+ "labels.flipFacedown": {
+  "en": "Choose an asset to flip facedown",
+  "zh": "选择要翻至背面朝上的支援"
+ },
+ "labels.fractureDamageDiscard": {
+  "en": "Take 1 damage and discard this card",
+  "zh": "受到1点伤害并弃掉本卡牌"
+ },
+ "labels.grimoireDrawWho": {
+  "en": "Choose an investigator at your location to draw 1 card",
+  "zh": "选择你所在地点的一位调查员抽取1张卡牌"
+ },
+ "labels.idolSecretsTo": {
+  "en": "Choose an asset with uses (secrets)",
+  "zh": "选择一个具有使用(秘密)的支援"
+ },
+ "labels.insightPick": {
+  "en": "Choose an asset to play as if it had dreaming X (X = its printed resource cost)",
+  "zh": "选择要打出的支援（如同其具有梦境X，X为其印刷资源费用）"
+ },
+ "labels.insightWho": {
+  "en": "Choose an investigator to search the top 9 cards of their deck",
+  "zh": "选择一位调查员，其查找自己牌库顶的9张卡牌"
+ },
+ "labels.lashEvade": {
+  "en": "Exhaust Lash of Ulthar to automatically evade that enemy",
+  "zh": "横置乌撒之鞭，自动躲避该敌人"
+ },
+ "labels.lashNoEvade": {
+  "en": "Do not",
+  "zh": "不躲避"
+ },
+ "labels.lightAttach": {
+  "en": "Choose a location to attach Light of Ilarnek to",
+  "zh": "选择伊拉尼克之光要附属的地点"
+ },
+ "labels.lukeCharge": {
+  "en": "Choose an asset to replenish 1 charge on",
+  "zh": "选择要补充1充能的支援"
+ },
+ "labels.lunarHorrorDiscard": {
+  "en": "Take 1 horror and discard this card",
+  "zh": "受到1点恐惧并弃掉本卡牌"
+ },
+ "labels.moveDreamFrom": {
+  "en": "Choose a dreaming card to move 1 dream from",
+  "zh": "选择要移走1个梦境标记的入梦中的卡牌"
+ },
+ "labels.moveDreamTo": {
+  "en": "Choose a dreaming card to move the dream to",
+  "zh": "选择要移入梦境标记的入梦中的卡牌"
+ },
+ "labels.oathswornAttach": {
+  "en": "Choose an Ally asset to attach Oathsworn to",
+  "zh": "选择誓约之盟要附属的盟友支援"
+ },
+ "labels.peaceDiscard": {
+  "en": "Discard a non-peril, non-weakness treachery from your threat area",
+  "zh": "弃掉你威胁区域的一张非险境、非弱点诡计"
+ },
+ "labels.peaceHeal": {
+  "en": "Heal 1 damage and 1 horror",
+  "zh": "治愈1点伤害和1点恐惧"
+ },
+ "labels.peaceWhat": {
+  "en": "Dreams of Peace",
+  "zh": "安宁之梦"
+ },
+ "labels.placeDreamOn": {
+  "en": "Choose a dreaming card to place the dream on",
+  "zh": "选择要放置梦境标记的入梦中的卡牌"
+ },
+ "labels.removeDreamFrom": {
+  "en": "Choose a dreaming card to remove 1 dream from",
+  "zh": "选择要移除1个梦境标记的入梦中的卡牌"
+ },
+ "labels.sextantClue": {
+  "en": "Exhaust Explorer's Sextant to discover 1 additional clue at your location",
+  "zh": "横置探险家的六分仪，发现你所在地点额外1个线索"
+ },
+ "labels.sextantNo": {
+  "en": "Do not",
+  "zh": "不横置"
+ },
+ "labels.sigilPick": {
+  "en": "Play a card with dreaming X from your hand",
+  "zh": "从你的手牌打出一张具有梦境X的卡牌"
+ },
+ "tooltips.bladeFight": {
+  "en": "Fight, +2 [combat]; +1 damage if the enemy is exhausted; gain 1 resource if you succeed",
+  "zh": "攻击，+2[combat]；敌人横置则伤害+1；成功获得1资源"
+ },
+ "tooltips.dalkura1": {
+  "en": "Spend 1 resources and exhaust Dalkura: Parley. Choose a card in your hand with dreaming 1. Play the chosen card, ignoring all costs.",
+  "zh": "花费1资源并横置达尔库拉：谈判。选择你手牌中一张具有梦境1的卡牌，打出所选卡牌，忽略所有费用。"
+ },
+ "tooltips.dalkura2": {
+  "en": "Spend 2 resources and exhaust Dalkura: Parley. Choose a card in your hand with dreaming 2. Play the chosen card, ignoring all costs.",
+  "zh": "花费2资源并横置达尔库拉：谈判。选择你手牌中一张具有梦境2的卡牌，打出所选卡牌，忽略所有费用。"
+ },
+ "tooltips.dalkura3": {
+  "en": "Spend 3 resources and exhaust Dalkura: Parley. Choose a card in your hand with dreaming 3. Play the chosen card, ignoring all costs.",
+  "zh": "花费3资源并横置达尔库拉：谈判。选择你手牌中一张具有梦境3的卡牌，打出所选卡牌，忽略所有费用。"
+ },
+ "tooltips.dalkura4": {
+  "en": "Spend 4 resources and exhaust Dalkura: Parley. Choose a card in your hand with dreaming 4. Play the chosen card, ignoring all costs.",
+  "zh": "花费4资源并横置达尔库拉：谈判。选择你手牌中一张具有梦境4的卡牌，打出所选卡牌，忽略所有费用。"
+ },
+ "tooltips.dalkura5": {
+  "en": "Spend 5 resources and exhaust Dalkura: Parley. Choose a card in your hand with dreaming 5. Play the chosen card, ignoring all costs.",
+  "zh": "花费5资源并横置达尔库拉：谈判。选择你手牌中一张具有梦境5的卡牌，打出所选卡牌，忽略所有费用。"
+ },
+ "tooltips.fifeCharge": {
+  "en": "Exhaust Enchanting Fife and spend 1 charge: Parley. Heal 1 horror from a card controlled by an investigator at your location; that card's controller may draw a card",
+  "zh": "横置迷魂短笛，并花费1充能：谈判。治愈你所在地点一位调查员控制的一张卡牌上的1点恐惧，该卡牌的控制者可以抽取1张卡牌"
+ },
+ "tooltips.fifeDream": {
+  "en": "Exhaust Enchanting Fife and place 1 resource (from the token pool) on a dreaming card you control, as a dream: Parley. Heal 1 horror from a card controlled by an investigator at your location; that card's controller may draw a card",
+  "zh": "横置迷魂短笛，并在你控制的一张入梦中的卡牌上放置1资源（从供应堆拿取）作为梦境标记：谈判。治愈你所在地点一位调查员控制的一张卡牌上的1点恐惧，该卡牌的控制者可以抽取1张卡牌"
+ },
+ "tooltips.grimoireDraw": {
+  "en": "Spend 1 secret and exhaust Grimoire of Ages: choose an investigator at your location to draw 1 card",
+  "zh": "花费1秘密并横置万世魔典：选择你所在地点的一位调查员，其抽取1张卡牌"
+ },
+ "tooltips.grimoireEnter": {
+  "en": "After Grimoire of Ages enters play: move 1 dream from a dreaming card you control to another dreaming card you control",
+  "zh": "万世魔典入场后：将你控制的一张入梦中的卡牌上的1个梦境标记移动到你控制的另一张入梦中的卡牌上"
+ },
+ "tooltips.idolForced": {
+  "en": "After your turn begins: move 1 dream from a dreaming card you control to Idol of Bokrug",
+  "zh": "你的回合开始后：将你控制的一张入梦中的卡牌上的1个梦境标记移动到伯克鲁格神像上"
+ },
+ "tooltips.idolToSecrets": {
+  "en": "Move all dreams from Idol of Bokrug to an asset you control with uses (secrets), as secrets",
+  "zh": "将伯克鲁格神像上的所有梦境标记移动到你控制的一个具有使用(秘密)的支援上，作为秘密"
+ },
+ "tooltips.knightDefeated": {
+  "en": "Knight of Celephaïs is defeated: remove 1 dream from a dreaming card you control",
+  "zh": "塞勒菲斯骑士被击败时：移除你控制的一张入梦中的卡牌上的1个梦境标记"
+ },
+ "tooltips.lash": {
+  "en": "Fight, +2 [combat]. If you fail, flip a non-weakness, non-story asset you control facedown with 2 dreams; if you succeed and the enemy is non-Elite, you may exhaust Lash of Ulthar to automatically evade it",
+  "zh": "攻击，+2[combat]。失败：将你控制的一个非弱点、非剧情支援翻至背面朝上并放置2个梦境标记；成功且敌人为非精英：可以横置乌撒之鞭，自动躲避该敌人"
+ },
+ "tooltips.longswordDefeat": {
+  "en": "This attack defeated an enemy: exhaust Knight's Longsword to remove 1 dream from a dreaming card you control",
+  "zh": "本次攻击击败了敌人：横置骑士长剑，移除你控制的一张入梦中的卡牌上的1个梦境标记"
+ },
+ "tooltips.longswordFight": {
+  "en": "Fight ([combat]). This attack deals +1 damage",
+  "zh": "攻击（[combat]），本次攻击造成伤害+1"
+ },
+ "tooltips.lukeBoost": {
+  "en": "During a skill test on a [[Spell]] card, flip Luke Robinson facedown and place 2 of your resources on him, as dreams: you get +2 skill value for this test (max once per round)",
+  "zh": "在[[法术]]卡牌上的技能检定期间，将卢克·罗宾逊翻至背面朝上，并将你的2资源放在他上面作为梦境标记：你本次检定得到+2技能值（每轮最多一次）"
+ },
+ "tooltips.lukeEnters": {
+  "en": "Luke Robinson enters play: heal 1 damage, gain 1 resource, and replenish 1 charge on an asset you control",
+  "zh": "卢克·罗宾逊入场：治愈1点伤害，获得1资源，并补充你控制的一个支援的1充能"
+ },
+ "tooltips.lunarInvestigate": {
+  "en": "Spend 1 secret: Investigate ([intellect]), +2 [intellect]; if you succeed you may move 1 dream between your dreaming cards",
+  "zh": "花费1秘密：调查（[intellect]），+2[intellect]；成功可以在你的入梦中的卡牌之间移动1个梦境标记"
+ },
+ "tooltips.lunarSight": {
+  "en": "Investigate ([willpower]). If a [skull] is revealed: place 1 dream on a dreaming card you control, or take 1 horror and discard this card",
+  "zh": "调查([willpower])。揭示[skull]：在你控制的一张入梦中的卡牌上放置1个梦境标记，或者受到1点恐惧并弃掉本卡牌"
+ },
+ "tooltips.lunarSightCharge": {
+  "en": "Spend 1 charge: Investigate ([willpower]); your location gets -2 shroud for this test, and if you succeed discover 1 additional clue there. If a [skull] is revealed: place 1 dream on a dreaming card you control, or take 1 horror and discard this card",
+  "zh": "花费1充能：调查([willpower])，本次检定你所在地点隐藏值-2，成功则发现你所在地点额外1个线索。揭示[skull]：在你控制的一张入梦中的卡牌上放置1个梦境标记，或者受到1点恐惧并弃掉本卡牌"
+ },
+ "tooltips.oathswornSave": {
+  "en": "When attached asset would be defeated: discard Oathsworn instead. Flip attached asset facedown and place 1 dream on it",
+  "zh": "所附属的支援将要被击败时：改为弃掉誓约之盟。将所附属的支援翻至背面朝上，并在其上放置1个梦境标记"
+ },
+ "tooltips.realityFracture": {
+  "en": "Fight ([willpower]). If a [cultist] is revealed: place 1 dream on a dreaming card you control, or take 1 damage and discard this card",
+  "zh": "攻击([willpower])。揭示[cultist]：在你控制的一张入梦中的卡牌上放置1个梦境标记，或者受到1点伤害并弃掉本卡牌"
+ },
+ "tooltips.realityFractureCharge": {
+  "en": "Spend 1 charge: Fight ([willpower]); the attacked enemy gets -2 fight for this test, and +1 damage if you succeed. If a [cultist] is revealed: place 1 dream on a dreaming card you control, or take 1 damage and discard this card",
+  "zh": "花费1充能：攻击([willpower])，受到攻击的敌人本次检定攻击值-2，成功则伤害+1。揭示[cultist]：在你控制的一张入梦中的卡牌上放置1个梦境标记，或者受到1点伤害并弃掉本卡牌"
+ },
+ "tooltips.sextant": {
+  "en": "Investigate, +1 [intellect]. If you fail, flip a non-weakness, non-story asset you control facedown with 3 dreams; if you succeed, you may exhaust Explorer's Sextant to discover 1 additional clue at your location",
+  "zh": "调查，+1[intellect]。失败：将你控制的一个非弱点、非剧情支援翻至背面朝上并放置3个梦境标记；成功：可以横置探险家的六分仪，发现你所在地点额外1个线索"
+ },
+ "tooltips.shotcasterEnter": {
+  "en": "Somnium Shotcaster enters play: deal 1 damage to an enemy at any location",
+  "zh": "梦铳入场时：对任意地点的一个敌人造成1点伤害"
+ },
+ "tooltips.shotcasterFight": {
+  "en": "Spend 1 ammo: Fight, +2 [combat], +1 damage",
+  "zh": "花费1子弹：攻击，+2[combat]，伤害+1"
+ },
+ "tooltips.sigilPlay": {
+  "en": "When your turn ends, if you control a dreaming card with 5 or more dreams: play a card with dreaming X from your hand.",
+  "zh": "在你的回合结束时，如果你控制一张有至少5个梦境标记的入梦中的卡牌：从你的手牌打出一张具有梦境X的卡牌。"
+ },
+ "tooltips.staff": {
+  "en": "After an asset you control is flipped facedown, exhaust Staff of Atal: discover 1 clue at your location and move 1 dream from a dreaming card you control to your resource pool, as a resource",
+  "zh": "你控制的支援被翻至背面朝上后，横置阿塔尔之杖：发现你所在地点的1个线索，并将你控制的一张入梦中的卡牌上的1个梦境标记移动到你的资源池，作为资源"
+ }
+}

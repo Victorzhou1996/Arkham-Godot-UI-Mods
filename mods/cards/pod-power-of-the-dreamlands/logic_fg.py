@@ -12,8 +12,8 @@ def text(key, zh, en):
     TEXT[key] = {"zh": zh, "en": en}
     return "$mod.pod." + key
 
-# --- 「具有梦境X的卡牌」：只有本包的卡有梦境值，按 card-stats.json 列卡号（游戏里的生成器读完整卡表；这里只放卡号和梦境值）
-_SRC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "card-stats.json"), encoding="utf-8"))["cards"]
+# --- 「具有梦境X的卡牌」：只有本包的卡有梦境值，按 cards-src.json 列卡号
+_SRC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cards-src.json"), encoding="utf-8"))["cards"]
 DREAMING_VALUES = {c["code"]: c["dreaming"] for c in _SRC if "dreaming" in c}
 def dreaming_codes(x=None):
     return [cc(n) for n, v in sorted(DREAMING_VALUES.items()) if x is None or v == x]

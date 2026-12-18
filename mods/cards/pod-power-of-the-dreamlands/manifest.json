@@ -1,8 +1,25 @@
 {
- "_about": "游戏自带的幻梦之力 0.3.2 交给规则核心的部分：每张卡的 code / kind / type / name / def / meta。卡面文字（front）、组牌目录（catalog）、卡图、text.json 不在这里。",
  "id": "pod",
  "version": "0.3.2",
  "api": 2,
+ "dev": false,
+ "compatSha256": [
+  "163e0f45d7f677925f5ae6b43fd87f046a8ed7d5c94f66c088fe9bcee047bf46",
+  "rules-8f96fdda6fd63e2593e6052e5489766266dcfa6d1927dd689debec510b171f15",
+  "61735ceba6f4d7bdc30dd9cb0da2139a46f601b45599995720457940196c1fbd",
+  "rules-431a6f2acdb90f3262bfc3af3d206fe3cfd51e3751b1c522ff14f88524058a9a",
+  "4410245e502a6d02b1d0425f7a6f63d345ef4d05c9dcd159834037317d0955b9",
+  "rules-20264d295c1c17444bd4d1f502ac64b2632b407eeba04391b1b0118f16a887aa",
+  "rules-c1398d4bfe63fbbdea4b8e5f721263fd6f63182cf51a6ba9a91e65438a6302d9"
+ ],
+ "name": {
+  "zh": "幻梦之力（入梦卡）",
+  "en": "Power of the Dreamlands (dreaming cards)"
+ },
+ "about": {
+  "zh": "幻梦之力 27 张玩家卡，卡名和卡面文字用官方中文；用核心的 JSON 自定义卡语言写，入梦规则在核心里。",
+  "en": "The 27 player cards of Power of the Dreamlands, written in the core's JSON card language; the dreaming rules live in the core. Card names and text use the official Chinese translation."
+ },
  "cards": [
   {
    "code": ":pod:14002",
@@ -196,7 +213,62 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14002",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "health": 3,
+    "sanity": 2,
+    "skill_intellect": 1,
+    "skill_combat": 1,
+    "dreaming": 4,
+    "name": "Knight of Celephaïs",
+    "real_name": "Knight of Celephaïs",
+    "text": "Dreaming 4.\nKnight of Celephaïs may be assigned damage and/or horror dealt to other investigators at your location.\n[reaction]When Knight of Celephaïs is defeated: Remove 1 dream from a dreaming card you control.",
+    "traits": "Ally. Soldier. Dreamlands.",
+    "real_slot": "Ally",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14002",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "health": 3,
+    "sanity": 2,
+    "skill_intellect": 1,
+    "skill_combat": 1,
+    "dreaming": 4,
+    "name": "塞勒菲斯骑士",
+    "real_name": "Knight of Celephaïs",
+    "text": "梦境4。\n你所在地点的其他调查员受到的伤害和/或恐惧，可以分配给[塞勒菲斯骑士]。\n[reaction]在[塞勒菲斯骑士]被击败时：移除你控制的一张入梦中的卡牌上的1个梦境标记。",
+    "real_text": "Dreaming 4.\nKnight of Celephaïs may be assigned damage and/or horror dealt to other investigators at your location.\n[reaction]When Knight of Celephaïs is defeated: Remove 1 dream from a dreaming card you control.",
+    "traits": "盟友. 士兵. 幻梦境.",
+    "real_traits": "Ally. Soldier. Dreamlands.",
+    "slot": "盟友",
+    "real_slot": "Ally",
+    "type_name": "支援",
+    "faction_name": "守护者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14002"
+    ]
+   },
+   "art": "art/14002.webp"
   },
   {
    "code": ":pod:14003",
@@ -418,7 +490,58 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14003",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "Knight's Longsword",
+    "real_name": "Knight's Longsword",
+    "text": "Dreaming 3.\n[action]: <b>Fight</b> ([combat]). This attack deals +1 damage. If this attack defeats an enemy, you may exhaust Knight's Longsword to remove 1 dream from a dreaming card you control.",
+    "traits": "Item. Weapon. Melee. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14003",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "骑士长剑",
+    "real_name": "Knight's Longsword",
+    "text": "梦境3。\n[action]:<b>攻击</b>([combat])。本次攻击造成伤害+1。如果本次攻击击败了一个敌人，你可以横置[骑士长剑]，以移除你控制的一张入梦中的卡牌上的1个梦境标记。",
+    "real_text": "Dreaming 3.\n[action]: <b>Fight</b> ([combat]). This attack deals +1 damage. If this attack defeats an enemy, you may exhaust Knight's Longsword to remove 1 dream from a dreaming card you control.",
+    "traits": "道具. 武器. 近战. 幻梦境.",
+    "real_traits": "Item. Weapon. Melee. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "守护者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14003"
+    ]
+   },
+   "art": "art/14003.webp"
   },
   {
    "code": ":pod:14008",
@@ -522,7 +645,55 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14008",
+    "type_code": "skill",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "name": "Dream Mastery",
+    "real_name": "Dream Mastery",
+    "text": "If this skill test is successful, remove 1 dream from a dreaming card controlled by an investigator at your location.",
+    "traits": "Practiced.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14008",
+    "type_code": "skill",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "name": "掌控梦境",
+    "real_name": "Dream Mastery",
+    "text": "如果本次技能检定成功，移除你所在地点的一位调查员控制的一张入梦中的卡牌上的1个梦境标记。",
+    "real_text": "If this skill test is successful, remove 1 dream from a dreaming card controlled by an investigator at your location.",
+    "traits": "精通.",
+    "real_traits": "Practiced.",
+    "flavor": "梦的力量，尽在掌中。",
+    "real_flavor": "The power of your dreams in the palm of your hand.",
+    "type_name": "技能",
+    "faction_name": "守护者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14008"
+    ]
+   },
+   "art": "art/14008.webp"
   },
   {
    "code": ":pod:14011",
@@ -729,7 +900,54 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14011",
+    "type_code": "event",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 2,
+    "skill_wild": 1,
+    "name": "Oathsworn",
+    "real_name": "Oathsworn",
+    "text": "Attach to an [[Ally]] asset controlled by an investigator at your location.\nAttached asset gets +1 health and +1 sanity. \n[reaction]When attached asset would be defeated: Discard Oathsworn instead. Flip attached asset facedown and place 1 resource <i>(from the token pool)</i> on it, as a dream.",
+    "traits": "Upgrade. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14011",
+    "type_code": "event",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 2,
+    "skill_wild": 1,
+    "name": "誓约之盟",
+    "real_name": "Oathsworn",
+    "text": "附属到你所在地点的一位调查员控制的一张[[盟友]]支援。\n所附属支援得到生命值+1和神智值+1。\n[reaction]在所附属支援将要被击败时：改为弃掉[誓约之盟]。将所附属支援翻至背面朝上，并在其上放置1资源<i>(从供应堆拿取)</i>，作为梦境标记。",
+    "real_text": "Attach to an [[Ally]] asset controlled by an investigator at your location.\nAttached asset gets +1 health and +1 sanity. \n[reaction]When attached asset would be defeated: Discard Oathsworn instead. Flip attached asset facedown and place 1 resource <i>(from the token pool)</i> on it, as a dream.",
+    "traits": "升级. 幻梦境.",
+    "real_traits": "Upgrade. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "守护者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14011"
+    ]
+   },
+   "art": "art/14011.webp"
   },
   {
    "code": ":pod:14013",
@@ -917,7 +1135,58 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14013",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 4,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "dreaming": 2,
+    "name": "Somnium Shotcaster",
+    "real_name": "Somnium Shotcaster",
+    "text": "Dreaming 2. Fast. Uses (4 ammo).\n[reaction]When Somnium Shotcaster enters play: Deal 1 damage to an enemy at any location. \n[action]Spend 1 ammo: <b>Fight</b> ([combat]). You get +2 [combat] and deal +1 damage for this attack.",
+    "traits": "Item. Weapon. Firearm. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14013",
+    "type_code": "asset",
+    "faction_code": "guardian",
+    "pack_code": "pod",
+    "xp": 4,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "dreaming": 2,
+    "name": "梦铳",
+    "real_name": "Somnium Shotcaster",
+    "text": "梦境2。快速。使用(4子弹)。\n[reaction]在[梦铳]入场时：对任意地点的一个敌人造成1点伤害。\n[action]花费1子弹：<b>攻击</b>([combat])。你本次攻击得到+2[combat]并且造成伤害+1。",
+    "real_text": "Dreaming 2. Fast. Uses (4 ammo).\n[reaction]When Somnium Shotcaster enters play: Deal 1 damage to an enemy at any location. \n[action]Spend 1 ammo: <b>Fight</b> ([combat]). You get +2 [combat] and deal +1 damage for this attack.",
+    "traits": "道具. 武器. 枪械. 幻梦境.",
+    "real_traits": "Item. Weapon. Firearm. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "守护者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14013"
+    ]
+   },
+   "art": "art/14013.webp"
   },
   {
    "code": ":pod:14016",
@@ -1319,7 +1588,58 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14016",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 2,
+    "name": "Grimoire of Ages",
+    "real_name": "Grimoire of Ages",
+    "text": "Dreaming 2. Uses (3 secrets).\n[reaction]After Grimoire of Ages enters play: Move 1 dream from a dreaming card you control to another dreaming card you control.\n[fast] During your turn, spend 1 secret and exhaust Grimoire of Ages: Choose an investigator at your location to draw 1 card.",
+    "traits": "Item. Tome. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14016",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 2,
+    "name": "万世魔典",
+    "real_name": "Grimoire of Ages",
+    "text": "梦境2。使用(3秘密)。\n[reaction][万世魔典]入场后：在你控制的两张入梦中的卡牌之间移动1个梦境标记。\n[fast]你的回合期间，花费1秘密并横置[万世魔典]：选择你所在地点的一位调查员抽取1张卡牌。",
+    "real_text": "Dreaming 2. Uses (3 secrets).\n[reaction]After Grimoire of Ages enters play: Move 1 dream from a dreaming card you control to another dreaming card you control.\n[fast] During your turn, spend 1 secret and exhaust Grimoire of Ages: Choose an investigator at your location to draw 1 card.",
+    "traits": "道具. 书籍. 幻梦境.",
+    "real_traits": "Item. Tome. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "探求者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14016"
+    ]
+   },
+   "art": "art/14016.webp"
   },
   {
    "code": ":pod:14017",
@@ -1640,7 +1960,58 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14017",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 3,
+    "name": "Lunar Charts",
+    "real_name": "Lunar Charts",
+    "text": "Dreaming 3. Uses (3 secrets).\n[action]Spend 1 secret: <b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, you may move 1 dream from a dreaming card you control to another dreaming card you control.",
+    "traits": "Item. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14017",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 3,
+    "name": "月面图",
+    "real_name": "Lunar Charts",
+    "text": "梦境3。使用(3秘密)。\n[action]花费1秘密：<b>调查</b>([intellect])。你本次调查得到+2[intellect]。如果你检定成功，你可以在你控制的两张入梦中的卡牌之间移动1个梦境标记。",
+    "real_text": "Dreaming 3. Uses (3 secrets).\n[action]Spend 1 secret: <b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, you may move 1 dream from a dreaming card you control to another dreaming card you control.",
+    "traits": "道具. 幻梦境.",
+    "real_traits": "Item. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "探求者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14017"
+    ]
+   },
+   "art": "art/14017.webp"
   },
   {
    "code": ":pod:14021",
@@ -1763,7 +2134,54 @@
       }
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14021",
+    "type_code": "event",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 1,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "name": "Oneiric Insight",
+    "real_name": "Oneiric Insight",
+    "text": "Choose an investigator to search the top 9 cards of their deck for a level 0 non-weakness asset. That investigator plays that asset as if it had dreaming X, where X is that asset's printed resource cost. That investigator shuffles their deck.",
+    "traits": "Insight. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14021",
+    "type_code": "event",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 1,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "name": "梦中顿悟",
+    "real_name": "Oneiric Insight",
+    "text": "选择一位调查员查找其牌库顶的9张卡牌，找出一张等级0的非弱点支援。该调查员打出该支援，视为其具有梦境X，X为该支援的印刷资源费用。该调查员混洗其牌库。",
+    "real_text": "Choose an investigator to search the top 9 cards of their deck for a level 0 non-weakness asset. That investigator plays that asset as if it had dreaming X, where X is that asset's printed resource cost. That investigator shuffles their deck.",
+    "traits": "洞察. 幻梦境.",
+    "real_traits": "Insight. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "探求者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14021"
+    ]
+   },
+   "art": "art/14021.webp"
   },
   {
    "code": ":pod:14026",
@@ -1864,7 +2282,53 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14026",
+    "type_code": "event",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_intellect": 2,
+    "dreaming": 2,
+    "name": "Light of Ilarnek",
+    "real_name": "Light of Ilarnek",
+    "text": "Dreaming 2. Fast. Play only during your turn.\nDiscover 1 clue at your location. Then, attach Light of Ilarnek to any revealed location. Limit 1 per location.\nAttached location gets -2 shroud.",
+    "traits": "Ritual. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14026",
+    "type_code": "event",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_intellect": 2,
+    "dreaming": 2,
+    "name": "伊拉尼克之光",
+    "real_name": "Light of Ilarnek",
+    "text": "梦境2。快速。只能在你的回合期间打出。\n发现你所在地点的1个线索。然后，将[伊拉尼克之光]附属到任意一个已揭示的地点。每个地点仅限1张。\n所附属地点得到隐藏值-2。",
+    "real_text": "Dreaming 2. Fast. Play only during your turn.\nDiscover 1 clue at your location. Then, attach Light of Ilarnek to any revealed location. Limit 1 per location.\nAttached location gets -2 shroud.",
+    "traits": "仪式. 幻梦境.",
+    "real_traits": "Ritual. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "探求者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14026"
+    ]
+   },
+   "art": "art/14026.webp"
   },
   {
    "code": ":pod:14028",
@@ -2127,7 +2591,62 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14028",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 5,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "skill_wild": 2,
+    "name": "Idol of Bokrug",
+    "real_name": "Idol of Bokrug",
+    "real_subname": "Remnant of Ib",
+    "text": "Dreams may be moved to and from Idol of Bokrug as if it were a dreaming card under your control.\n<b>Forced</b> - After your turn begins: Move 1 dream from a dreaming card you control to Idol of Bokrug. (Limit 5 dreams on Idol of Bokrug.)\n[action]: Move all dreams from Idol of Bokrug to an asset you control with uses (secrets), as secrets.",
+    "traits": "Item. Relic. Dreamlands.",
+    "real_slot": "Accessory",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14028",
+    "type_code": "asset",
+    "faction_code": "seeker",
+    "pack_code": "pod",
+    "xp": 5,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "skill_wild": 2,
+    "name": "伯克鲁格神像",
+    "real_name": "Idol of Bokrug",
+    "subname": "伊伯遗物",
+    "real_subname": "Remnant of Ib",
+    "text": "将梦境标记移到[伯克鲁格神像]上或从其上移走时，可将其视为你控制的一张入梦中的卡牌。\n<b>强制</b> - 你的回合开始后：将你控制的一张入梦中的卡牌上的1个梦境标记移到[伯克鲁格神像]上。([伯克鲁格神像]上仅限5个梦境标记。)\n[action]:将[伯克鲁格神像]上的所有梦境标记移到你控制的一张具有使用(秘密)的支援上，作为秘密。",
+    "real_text": "Dreams may be moved to and from Idol of Bokrug as if it were a dreaming card under your control.\n<b>Forced</b> - After your turn begins: Move 1 dream from a dreaming card you control to Idol of Bokrug. (Limit 5 dreams on Idol of Bokrug.)\n[action]: Move all dreams from Idol of Bokrug to an asset you control with uses (secrets), as secrets.",
+    "traits": "道具. 遗物. 幻梦境.",
+    "real_traits": "Item. Relic. Dreamlands.",
+    "slot": "配饰",
+    "real_slot": "Accessory",
+    "type_name": "支援",
+    "faction_name": "探求者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14028"
+    ]
+   },
+   "art": "art/14028.webp"
   },
   {
    "code": ":pod:14030",
@@ -2840,7 +3359,65 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14030",
+    "type_code": "asset",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "health": 2,
+    "sanity": 1,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "dreaming": 3,
+    "name": "Dalkura",
+    "real_name": "Dalkura",
+    "real_subname": "Many-Pockets",
+    "text": "Dreaming 3.\n[action] Spend 1-5 resources and exhaust Dalkura: <b>Parley.</b> Choose a card in your hand with dreaming X, where X is the number of resources spent as part of this ability's cost. Play the chosen card, ignoring all costs.",
+    "traits": "Ally. Corsair. Dreamlands.",
+    "real_slot": "Ally",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14030",
+    "type_code": "asset",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "health": 2,
+    "sanity": 1,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "dreaming": 3,
+    "name": "达尔库拉",
+    "real_name": "Dalkura",
+    "subname": "“百宝袋”",
+    "real_subname": "Many-Pockets",
+    "text": "梦境3。\n[action]花费1至5资源并横置[达尔库拉]：<b>谈判</b>。选择你手牌中一张具有梦境X的卡牌，X为支付本能力费用时花费的资源数。打出所选卡牌，无视所有费用。",
+    "real_text": "Dreaming 3.\n[action] Spend 1-5 resources and exhaust Dalkura: <b>Parley.</b> Choose a card in your hand with dreaming X, where X is the number of resources spent as part of this ability's cost. Play the chosen card, ignoring all costs.",
+    "traits": "盟友. 海盗. 幻梦境.",
+    "real_traits": "Ally. Corsair. Dreamlands.",
+    "slot": "盟友",
+    "real_slot": "Ally",
+    "type_name": "支援",
+    "faction_name": "流浪者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14030"
+    ]
+   },
+   "art": "art/14030.webp"
   },
   {
    "code": ":pod:14033",
@@ -2970,7 +3547,55 @@
       }
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14033",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "Corsair's Cache",
+    "real_name": "Corsair's Cache",
+    "text": "Dreaming 3.\nChoose an investigator at your location. That investigator searches the top 9 cards of their deck for an [[Item]] card and either adds it to their hand, or discards it and gains resources equal to its printed cost. That investigator shuffles their deck.",
+    "traits": "Supply. Illicit. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14033",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "海盗的秘藏",
+    "real_name": "Corsair's Cache",
+    "text": "梦境3。\n选择你所在地点的一位调查员。该调查员查找其牌库顶的9张卡牌，找出一张[[道具]]卡牌，将其加入手牌，或弃掉该卡牌并获得等同于其印刷费用的资源。该调查员混洗其牌库。",
+    "real_text": "Dreaming 3.\nChoose an investigator at your location. That investigator searches the top 9 cards of their deck for an [[Item]] card and either adds it to their hand, or discards it and gains resources equal to its printed cost. That investigator shuffles their deck.",
+    "traits": "供给. 违法. 幻梦境.",
+    "real_traits": "Supply. Illicit. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "流浪者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14033"
+    ]
+   },
+   "art": "art/14033.webp"
   },
   {
    "code": ":pod:14034",
@@ -3094,7 +3719,54 @@
       }
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14034",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "name": "Double Team",
+    "real_name": "Double Team",
+    "text": "Fast. Play when an investigator at your location attacks an enemy.\nAdd your [agility] to the performing investigator's skill value for this attack. If that attack succeeds by 2 or more, automatically evade the attacked enemy.",
+    "traits": "Tactic. Trick.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14034",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "name": "双人夹击",
+    "real_name": "Double Team",
+    "text": "快速。在你所在地点的一位调查员攻击一个敌人时打出。\n将你的[agility]加入执行本次攻击的调查员的技能值。如果本次攻击成功且超过难度至少2点，自动躲避被攻击的敌人。",
+    "real_text": "Fast. Play when an investigator at your location attacks an enemy.\nAdd your [agility] to the performing investigator's skill value for this attack. If that attack succeeds by 2 or more, automatically evade the attacked enemy.",
+    "traits": "策略. 技巧.",
+    "real_traits": "Tactic. Trick.",
+    "type_name": "事件",
+    "faction_name": "流浪者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14034"
+    ]
+   },
+   "art": "art/14034.webp"
   },
   {
    "code": ":pod:14040",
@@ -3273,7 +3945,60 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14040",
+    "type_code": "asset",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 2,
+    "name": "Blade of the Sky-Sea",
+    "real_name": "Blade of the Sky-Sea",
+    "text": "Dreaming 2.\n[action]: <b>Fight</b> ([combat]). You get +2 [combat] for this attack. If the attacked enemy is exhausted, this attack deals +1 damage. If you succeed, gain 1 resource.",
+    "traits": "Item. Weapon. Melee. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14040",
+    "type_code": "asset",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 2,
+    "name": "天海之刃",
+    "real_name": "Blade of the Sky-Sea",
+    "text": "梦境2。\n[action]:<b>攻击</b>([combat])。你本次攻击得到+2[combat]。如果被攻击的敌人处于横置状态，本次攻击造成伤害+1。如果你检定成功，获得1资源。",
+    "real_text": "Dreaming 2.\n[action]: <b>Fight</b> ([combat]). You get +2 [combat] for this attack. If the attacked enemy is exhausted, this attack deals +1 damage. If you succeed, gain 1 resource.",
+    "traits": "道具. 武器. 近战. 幻梦境.",
+    "real_traits": "Item. Weapon. Melee. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "流浪者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14040"
+    ]
+   },
+   "art": "art/14040.webp"
   },
   {
    "code": ":pod:14042",
@@ -3434,7 +4159,56 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14042",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 5,
+    "cost": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 2,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "name": "Boarding Party",
+    "real_name": "Boarding Party",
+    "text": "<b>Fight</b> ([combat]). You get +3 [combat] and deal +2 damage for this attack. After this attack resolves, you may exhaust an [[Ally]] asset you control to resolve this ability a second time.",
+    "traits": "Tactic. Trick.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14042",
+    "type_code": "event",
+    "faction_code": "rogue",
+    "pack_code": "pod",
+    "xp": 5,
+    "cost": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 2,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "name": "登船突击队",
+    "real_name": "Boarding Party",
+    "text": "<b>攻击</b>([combat])。你本次攻击得到+3[combat]并且造成伤害+2。本次攻击结算后，你可以横置你控制的一张[[盟友]]支援，以再次结算本能力。",
+    "real_text": "<b>Fight</b> ([combat]). You get +3 [combat] and deal +2 damage for this attack. After this attack resolves, you may exhaust an [[Ally]] asset you control to resolve this ability a second time.",
+    "traits": "策略. 技巧.",
+    "real_traits": "Tactic. Trick.",
+    "type_name": "事件",
+    "faction_name": "流浪者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14042"
+    ]
+   },
+   "art": "art/14042.webp"
   },
   {
    "code": ":pod:14043",
@@ -4011,7 +4785,55 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14043",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "name": "Enchanting Fife",
+    "real_name": "Enchanting Fife",
+    "text": "Uses (3 charges).\n[action] Exhaust Enchanting Fife and either spend 1 charge or place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream: <b>Parley.</b> Heal 1 horror from a card controlled by an investigator at your location. That card's controller may draw a card.",
+    "traits": "Item. Relic. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14043",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "name": "迷魂短笛",
+    "real_name": "Enchanting Fife",
+    "text": "使用(3充能)。\n[action]横置[迷魂短笛]，并花费1充能或在你控制的一张入梦中的卡牌上放置1资源<i>(从供应堆拿取)</i>作为梦境标记：<b>谈判</b>。治愈你所在地点的一位调查员控制的一张卡牌的1点恐惧。该卡牌的控制者可以抽取1张卡牌。",
+    "real_text": "Uses (3 charges).\n[action] Exhaust Enchanting Fife and either spend 1 charge or place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream: <b>Parley.</b> Heal 1 horror from a card controlled by an investigator at your location. That card's controller may draw a card.",
+    "traits": "道具. 遗物. 幻梦境.",
+    "real_traits": "Item. Relic. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14043"
+    ]
+   },
+   "art": "art/14043.webp"
   },
   {
    "code": ":pod:14045",
@@ -4229,7 +5051,63 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14045",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "health": 1,
+    "sanity": 1,
+    "skill_willpower": 1,
+    "dreaming": 3,
+    "name": "Luke Robinson",
+    "real_name": "Luke Robinson",
+    "real_subname": "Wanderer in Dreams",
+    "text": "Dreaming 3.\n<b>Forced</b> - When Luke Robinson enters play: Heal 1 damage, gain 1 resource, and replenish 1 charge on an asset you control.\n[fast] During a skill test on a [[Spell]] card, flip Luke Robinson facedown and place 2 of your resources on him, as dreams: You get +2 skill value for this test. (Max once per round.)",
+    "traits": "Ally. Dreamer. Dreamlands.",
+    "real_slot": "Ally",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14045",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "health": 1,
+    "sanity": 1,
+    "skill_willpower": 1,
+    "dreaming": 3,
+    "name": "卢克·罗宾逊",
+    "real_name": "Luke Robinson",
+    "subname": "梦中漫游者",
+    "real_subname": "Wanderer in Dreams",
+    "text": "梦境3。\n<b>强制</b> - 在[卢克·罗宾逊]入场时：治愈1点伤害，获得1资源，并为你控制的一张支援补充1充能。\n[fast]在[[法术]]卡牌上的技能检定期间，将[卢克·罗宾逊]翻至背面朝上，并将你的2资源放在他上面作为梦境标记：你本次检定得到技能值+2。(每轮最多一次。)",
+    "real_text": "Dreaming 3.\n<b>Forced</b> - When Luke Robinson enters play: Heal 1 damage, gain 1 resource, and replenish 1 charge on an asset you control.\n[fast] During a skill test on a [[Spell]] card, flip Luke Robinson facedown and place 2 of your resources on him, as dreams: You get +2 skill value for this test. (Max once per round.)",
+    "traits": "盟友. 入梦者. 幻梦境.",
+    "real_traits": "Ally. Dreamer. Dreamlands.",
+    "slot": "盟友",
+    "real_slot": "Ally",
+    "type_name": "支援",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14045"
+    ]
+   },
+   "art": "art/14045.webp"
   },
   {
    "code": ":pod:14048",
@@ -4391,7 +5269,56 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14048",
+    "type_code": "event",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 5,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "name": "Veil of Thalarion",
+    "real_name": "Veil of Thalarion",
+    "text": "Fast. Play when an investigator at your location would take damage and/or horror. Reduce this card's cost by 1 for each dream on 1 dreaming card you control.\nCancel all of that damage and/or horror.",
+    "traits": "Spell.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14048",
+    "type_code": "event",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 5,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "name": "塔纳利昂的帷幕",
+    "real_name": "Veil of Thalarion",
+    "text": "快速。你所在地点的调查员将要受到伤害和/或恐惧时打出。你控制的一张入梦中的卡牌上每有1个梦境标记，本卡牌费用减1。\n取消所有这些伤害和/或恐惧。",
+    "real_text": "Fast. Play when an investigator at your location would take damage and/or horror. Reduce this card's cost by 1 for each dream on 1 dreaming card you control.\nCancel all of that damage and/or horror.",
+    "traits": "法术.",
+    "real_traits": "Spell.",
+    "type_name": "事件",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14048"
+    ]
+   },
+   "art": "art/14048.webp"
   },
   {
    "code": ":pod:14052",
@@ -4689,7 +5616,54 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14052",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 2,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": true,
+    "name": "Sigil of Thalarion",
+    "real_name": "Sigil of Thalarion",
+    "real_subname": "Sign of a Thousand Wonders",
+    "text": "Permanent. Limit 1 [[Sigil]] per investigator. \n[reaction] When your turn ends, if you control a dreaming card with 5 or more dreams: Play a card with dreaming X from your hand. ",
+    "traits": "Pact. Sigil. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14052",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 2,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": true,
+    "name": "塔纳利昂的印记",
+    "real_name": "Sigil of Thalarion",
+    "subname": "千秘之城的徽记",
+    "real_subname": "Sign of a Thousand Wonders",
+    "text": "永久。每位调查员仅限1张[[印记]]。\n[reaction]在你的回合结束时，如果你控制一张有至少5个梦境标记的入梦中的卡牌：从你的手牌打出一张具有梦境X的卡牌。",
+    "real_text": "Permanent. Limit 1 [[Sigil]] per investigator. \n[reaction] When your turn ends, if you control a dreaming card with 5 or more dreams: Play a card with dreaming X from your hand. ",
+    "traits": "契约. 印记. 幻梦境.",
+    "real_traits": "Pact. Sigil. Dreamlands.",
+    "flavor": "唯有当之无愧者，方能窥见这禁忌的奥秘。",
+    "real_flavor": "To learn the secrets forbidden to all except the most worthy.",
+    "type_name": "支援",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14052"
+    ]
+   },
+   "art": "art/14052.webp"
   },
   {
    "code": ":pod:14054",
@@ -5057,7 +6031,60 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14054",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "Lunar Sight",
+    "real_name": "Lunar Sight",
+    "text": "Dreaming 3. Uses (4 charges).\n[action]: <b>Investigate</b> ([willpower]). When you activate this ability, you may spend 1 charge. If you do, your location gets -2 shroud for this test, and if you succeed, discover 1 additional clue at your location. If a [skull] is revealed during this skill test, you must either place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream, or take 1 horror and discard this card.",
+    "traits": "Spell. Dreamlands.",
+    "real_slot": "Arcane",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14054",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "月之视界",
+    "real_name": "Lunar Sight",
+    "text": "梦境3。使用(4充能)。\n[action]:<b>调查</b>([willpower])。触发本能力时，你可以花费1充能。如果你这么做，本次检定中你所在地点得到隐藏值-2，且检定成功时，发现你所在地点额外1个线索。本次技能检定期间如果揭示了[skull]标记，你必须在你控制的一张入梦中的卡牌上放置1资源<i>(从供应堆拿取)</i>作为梦境标记，或受到1点恐惧并弃掉本卡牌。",
+    "real_text": "Dreaming 3. Uses (4 charges).\n[action]: <b>Investigate</b> ([willpower]). When you activate this ability, you may spend 1 charge. If you do, your location gets -2 shroud for this test, and if you succeed, discover 1 additional clue at your location. If a [skull] is revealed during this skill test, you must either place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream, or take 1 horror and discard this card.",
+    "traits": "法术. 幻梦境.",
+    "real_traits": "Spell. Dreamlands.",
+    "slot": "法术",
+    "real_slot": "Arcane",
+    "type_name": "支援",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14054"
+    ]
+   },
+   "art": "art/14054.webp"
   },
   {
    "code": ":pod:14055",
@@ -5472,7 +6499,60 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14055",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "Reality Fracture",
+    "real_name": "Reality Fracture",
+    "text": "Dreaming 3. Uses (4 charges). \n[action]: <b>Fight</b> ([willpower]). When you activate this ability, you may spend 1 charge. If you do, the attacked enemy gets -2 fight for this test, and if you succeed this attack deals +1 damage. If a [cultist] is revealed during this skill test, you must either place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream, or take 1 damage and discard this card.",
+    "traits": "Spell. Dreamlands.",
+    "real_slot": "Arcane",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14055",
+    "type_code": "asset",
+    "faction_code": "mystic",
+    "pack_code": "pod",
+    "xp": 3,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_combat": 1,
+    "skill_wild": 1,
+    "dreaming": 3,
+    "name": "现实断裂",
+    "real_name": "Reality Fracture",
+    "text": "梦境3。使用(4充能)。\n[action]:<b>攻击</b>([willpower])。触发本能力时，你可以花费1充能。如果你这么做，本次检定中被攻击的敌人得到攻击值-2，且检定成功时，本次攻击造成伤害+1。本次技能检定期间如果揭示了[cultist]标记，你必须在你控制的一张入梦中的卡牌上放置1资源<i>(从供应堆拿取)</i>作为梦境标记，或受到1点伤害并弃掉本卡牌。",
+    "real_text": "Dreaming 3. Uses (4 charges). \n[action]: <b>Fight</b> ([willpower]). When you activate this ability, you may spend 1 charge. If you do, the attacked enemy gets -2 fight for this test, and if you succeed this attack deals +1 damage. If a [cultist] is revealed during this skill test, you must either place 1 resource <i>(from the token pool)</i> on a dreaming card you control, as a dream, or take 1 damage and discard this card.",
+    "traits": "法术. 幻梦境.",
+    "real_traits": "Spell. Dreamlands.",
+    "slot": "法术",
+    "real_slot": "Arcane",
+    "type_name": "支援",
+    "faction_name": "潜修者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14055"
+    ]
+   },
+   "art": "art/14055.webp"
   },
   {
    "code": ":pod:14057",
@@ -5636,7 +6716,58 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14057",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 2,
+    "name": "Explorer's Sextant",
+    "real_name": "Explorer's Sextant",
+    "text": "Dreaming 2.\n[action]: <b>Investigate</b> ([intellect]). You get +1 [intellect] for this investigation. If you fail, flip a non-weakness, non-story asset you control facedown and place 3 resources on it <i>(from the token pool)</i>, as dreams. If you succeed, you may exhaust Explorer's Sextant to discover 1 additional clue at your location.",
+    "traits": "Item. Tool. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14057",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_intellect": 1,
+    "dreaming": 2,
+    "name": "探险家的六分仪",
+    "real_name": "Explorer's Sextant",
+    "text": "梦境2。\n[action]:<b>调查</b>([intellect])。你本次调查得到+1[intellect]。如果你检定失败，将你控制的一张非弱点、非剧情支援翻至背面朝上，并在其上放置3资源<i>(从供应堆拿取)</i>，作为梦境标记。如果你检定成功，你可以横置[探险家的六分仪]，以发现你所在地点额外1个线索。",
+    "real_text": "Dreaming 2.\n[action]: <b>Investigate</b> ([intellect]). You get +1 [intellect] for this investigation. If you fail, flip a non-weakness, non-story asset you control facedown and place 3 resources on it <i>(from the token pool)</i>, as dreams. If you succeed, you may exhaust Explorer's Sextant to discover 1 additional clue at your location.",
+    "traits": "道具. 工具. 幻梦境.",
+    "real_traits": "Item. Tool. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "生存者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14057"
+    ]
+   },
+   "art": "art/14057.webp"
   },
   {
    "code": ":pod:14060",
@@ -5855,7 +6986,50 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14060",
+    "type_code": "event",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 1,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "name": "Dream Quest",
+    "real_name": "Dream Quest",
+    "text": "You may play Dream Quest from your discard pile. As an additional cost to do so, flip a non-weakness, non-story asset you control facedown and place 2 resources <i>(from the token pool)</i> on it, as dreams. If you do, place Dream Quest on the bottom of your deck after it resolves.\n<b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, you may draw 1 card.",
+    "traits": "Insight. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14060",
+    "type_code": "event",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 1,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "name": "寻梦之旅",
+    "real_name": "Dream Quest",
+    "text": "你可以从你的弃牌堆打出[寻梦之旅]。作为这么做的额外费用，将你控制的一张非弱点、非剧情支援翻至背面朝上，并在其上放置2资源<i>(从供应堆拿取)</i>，作为梦境标记。如果你这么做，[寻梦之旅]结算后将其放到你的牌库底。\n<b>调查</b>([intellect])。你本次调查得到+2[intellect]。如果你检定成功，你可以抽取1张卡牌。",
+    "real_text": "You may play Dream Quest from your discard pile. As an additional cost to do so, flip a non-weakness, non-story asset you control facedown and place 2 resources <i>(from the token pool)</i> on it, as dreams. If you do, place Dream Quest on the bottom of your deck after it resolves.\n<b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, you may draw 1 card.",
+    "traits": "洞察. 幻梦境.",
+    "real_traits": "Insight. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "生存者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14060"
+    ]
+   },
+   "art": "art/14060.webp"
   },
   {
    "code": ":pod:14061",
@@ -6831,7 +8005,55 @@
       }
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14061",
+    "type_code": "event",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_agility": 1,
+    "dreaming": 2,
+    "name": "Dreams of Peace",
+    "real_name": "Dreams of Peace",
+    "text": "Dreaming 2.\nEither discard a non-peril, non-weakness treachery from your threat area, or heal 1 damage and 1 horror.",
+    "traits": "Spirit. Dreamlands.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14061",
+    "type_code": "event",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_willpower": 1,
+    "skill_agility": 1,
+    "dreaming": 2,
+    "name": "安宁之梦",
+    "real_name": "Dreams of Peace",
+    "text": "梦境2。\n弃掉你威胁区域的一张非险境、非弱点诡计，或治愈1点伤害和1点恐惧。",
+    "real_text": "Dreaming 2.\nEither discard a non-peril, non-weakness treachery from your threat area, or heal 1 damage and 1 horror.",
+    "traits": "勇气. 幻梦境.",
+    "real_traits": "Spirit. Dreamlands.",
+    "type_name": "事件",
+    "faction_name": "生存者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14061"
+    ]
+   },
+   "art": "art/14061.webp"
   },
   {
    "code": ":pod:14067",
@@ -7131,7 +8353,60 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14067",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 2,
+    "cost": null,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 2,
+    "name": "Lash of Ulthar",
+    "real_name": "Lash of Ulthar",
+    "text": "Dreaming 2.\n[action]: <b>Fight</b> ([combat]). You get +2 [combat] for this attack. If you fail, flip a non-weakness, non-story asset you control facedown and place 2 resources on it <i>(from the token pool)</i>, as dreams. If you succeed and the attacked enemy is non-[[Elite]], you may exhaust Lash of Ulthar to automatically evade that enemy.",
+    "traits": "Item. Weapon. Melee. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14067",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 2,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "dreaming": 2,
+    "name": "乌撒之鞭",
+    "real_name": "Lash of Ulthar",
+    "text": "梦境2。\n[action]:<b>攻击</b>([combat])。你本次攻击得到+2[combat]。如果你检定失败，将你控制的一张非弱点、非剧情支援翻至背面朝上，并在其上放置2资源<i>(从供应堆拿取)</i>，作为梦境标记。如果你检定成功且被攻击的敌人为非[[精英]]敌人，你可以横置[乌撒之鞭]以自动躲避该敌人。",
+    "real_text": "Dreaming 2.\n[action]: <b>Fight</b> ([combat]). You get +2 [combat] for this attack. If you fail, flip a non-weakness, non-story asset you control facedown and place 2 resources on it <i>(from the token pool)</i>, as dreams. If you succeed and the attacked enemy is non-[[Elite]], you may exhaust Lash of Ulthar to automatically evade that enemy.",
+    "traits": "道具. 武器. 近战. 幻梦境.",
+    "real_traits": "Item. Weapon. Melee. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "生存者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14067"
+    ]
+   },
+   "art": "art/14067.webp"
   },
   {
    "code": ":pod:14070",
@@ -7342,7 +8617,60 @@
       ]
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14070",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "name": "Staff of Atal",
+    "real_name": "Staff of Atal",
+    "real_subname": "Hand of Ulthar",
+    "text": "You may control 1 additional dreaming card.\n[reaction] After an asset you control is flipped facedown, exhaust Staff of Atal: Discover 1 clue at your location and move 1 dream from a dreaming card you control to your resource pool, as a resource.",
+    "traits": "Item. Relic. Dreamlands.",
+    "real_slot": "Hand",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14070",
+    "type_code": "asset",
+    "faction_code": "survivor",
+    "pack_code": "pod",
+    "xp": 3,
+    "cost": 2,
+    "deck_limit": 2,
+    "is_unique": true,
+    "permanent": false,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "name": "阿塔尔之杖",
+    "real_name": "Staff of Atal",
+    "subname": "乌撒之手",
+    "real_subname": "Hand of Ulthar",
+    "text": "你可以额外控制1张入梦中的卡牌。\n[reaction]你控制的一张支援翻至背面朝上后，横置[阿塔尔之杖]：发现你所在地点的1个线索，并将你控制的一张入梦中的卡牌上的1个梦境标记移到你的资源池，作为资源。",
+    "real_text": "You may control 1 additional dreaming card.\n[reaction] After an asset you control is flipped facedown, exhaust Staff of Atal: Discover 1 clue at your location and move 1 dream from a dreaming card you control to your resource pool, as a resource.",
+    "traits": "道具. 遗物. 幻梦境.",
+    "real_traits": "Item. Relic. Dreamlands.",
+    "slot": "手部",
+    "real_slot": "Hand",
+    "type_name": "支援",
+    "faction_name": "生存者",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14070"
+    ]
+   },
+   "art": "art/14070.webp"
   },
   {
    "code": ":pod:14071",
@@ -7613,7 +8941,54 @@
       }
      }
     ]
-   }
+   },
+   "catalog": {
+    "code": ":pod:14071",
+    "type_code": "event",
+    "faction_code": "neutral",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_wild": 1,
+    "name": "Call of the Dreamlands",
+    "real_name": "Call of the Dreamlands",
+    "text": "Search the top 9 cards of your deck for a [[Dreamlands]] card and play it, reducing its cost or dreaming value by 1. Shuffle your deck.",
+    "traits": "Insight.",
+    "quantity": 2,
+    "exceptional": false,
+    "encounter_code": null,
+    "official": false
+   },
+   "front": {
+    "code": ":pod:14071",
+    "type_code": "event",
+    "faction_code": "neutral",
+    "pack_code": "pod",
+    "xp": 0,
+    "cost": 0,
+    "deck_limit": 2,
+    "is_unique": false,
+    "permanent": false,
+    "skill_wild": 1,
+    "name": "幻梦境的呼唤",
+    "real_name": "Call of the Dreamlands",
+    "text": "查找你牌库顶的9张卡牌，打出其中一张[[幻梦境]]卡牌，其费用或梦境值减1。混洗你的牌库。",
+    "real_text": "Search the top 9 cards of your deck for a [[Dreamlands]] card and play it, reducing its cost or dreaming value by 1. Shuffle your deck.",
+    "traits": "洞察.",
+    "real_traits": "Insight.",
+    "flavor": "“人行其间，恍入仙境。彼时的欢欣与惊奇，远非日后所能追忆。”<br>——H.P.洛夫克拉夫特<br>《梦寻秘境卡达斯》",
+    "real_flavor": "\"So that men walk through it as through a faery place, and feel greater joy and wonder than they ever afterward remember.\"\n—H.P. Lovecraft, The Dream-Quest of Unknown Kadath",
+    "type_name": "事件",
+    "faction_name": "中立",
+    "pack_name": "幻梦之力",
+    "aliases": [
+     "c:pod:14071"
+    ]
+   },
+   "art": "art/14071.webp"
   }
  ]
 }

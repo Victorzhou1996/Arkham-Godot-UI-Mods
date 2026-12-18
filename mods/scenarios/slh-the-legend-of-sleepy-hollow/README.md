@@ -4,10 +4,10 @@
 
 | 文件 | 内容 |
 |---|---|
-| `gen.py` | 生成器：读 `logic.py` 和文字，写出 `manifest.json`、`text.json`，并从游戏卡图库拷卡图（卡图路径指向主仓库，单独跑需要改 `ROOT`） |
+| `gen.py` | 生成器：读 `logic.py`、卡面和文字，写出 `manifest.json`、`text.json`。`python -I gen.py` 直接跑（卡面读 `i18n/fronts-src.json`，卡图用 `art/` 里的） |
 | `logic.py` | 每张卡的规则（地点、敌人、诡计、场景/密谋、混沌标记、结局） |
 | `manifest.json` | 生成好的包清单（卡面 + 规则 JSON） |
-| `text.json`、`i18n/` | 中英文文字（中文为非官方翻译；术语对照 0712 卡表） |
+| `text.json`、`i18n/` | 中英文文字（中文为非官方翻译；术语对照 0712 卡表）；`i18n/fronts-src.json` 是各卡卡面 |
 | `ai.json` | 给游戏内 AI 的提示 |
 
 **状态**：1.0.0 起正式版就能装（规则核心自带 JSON 卡语言）；`manifest.json` 里的 `"dev": true` 只是标明这是试做包，不影响安装。卡图在 `art/`（原作者已开源；中文卡面用开源制卡器重排）；结局图 `art/ending-1.webp`、`ending-2.webp`（manifest 剧本里的 `endings`）；冒险参考卡 `art/001.webp`、`001b.webp`（剧本里的 `reference`，牌桌左上角剧本名悬停或点开看）。

@@ -9,7 +9,7 @@
 | 例子 | 看什么 |
 |---|---|
 | [`mods/scenarios/slh-the-legend-of-sleepy-hollow/`](../mods/scenarios/slh-the-legend-of-sleepy-hollow/) | 整个剧本：地点、敌人、诡计、场景、密谋、混沌标记、结局 |
-| [`mods/cards/pod-power-of-the-dreamlands/`](../mods/cards/pod-power-of-the-dreamlands/) | 27 张玩家卡（支援、事件、技能），含入梦；`rules.json` 是每张卡交给核心的 JSON |
+| [`mods/cards/pod-power-of-the-dreamlands/`](../mods/cards/pod-power-of-the-dreamlands/) | 27 张玩家卡（支援、事件、技能），含入梦；游戏自带的就是这个包 |
 
 两个包都是用 Python 生成 `manifest.json` 的（`logic*.py` 里一张卡一段）。手写 JSON 也行，但卡一多，用脚本拼会省很多事、少很多错。
 

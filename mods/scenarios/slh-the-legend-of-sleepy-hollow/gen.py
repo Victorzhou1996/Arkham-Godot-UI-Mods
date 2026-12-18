@@ -185,17 +185,33 @@ for c in cards:
         if trig:
             ab.setdefault("triggersSkillTest", True)
 # 卡面文字和卡图：照官方《睡谷传说》（fan-zh-cards 的中文卡面、artstore 里 html 版的中文原图，不重绘），卡号换成 :slh:NNN
-ROOT = "G:/Python Project/Arkham UI/"
+# 两种跑法：
+#   独立运行（默认）：卡面读 i18n/fronts-src.json，卡图、结局图用 art/ 里现成的。拿到本仓库就能跑。
+#   在游戏仓库里重出：ARKHAM_UI_ROOT=<游戏仓库> python -I gen.py，卡面、卡图、结局图都从游戏的数据里重新取。
+here0 = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ARKHAM_UI_ROOT", "")
+if ROOT and not ROOT.endswith(("/", "\\")):
+    ROOT += "/"
+STANDALONE = not (ROOT and os.path.exists(ROOT + "artstore/index.json"))
 OFF = ":the-legend-of-sleepy-hollow:"
-fan = {c["code"]: c for c in json.load(open(ROOT + "app/assets/data/fan-zh-cards.json", encoding="utf-8-sig")) if c["code"].startswith(OFF)}
-art_index = json.load(open(ROOT + "artstore/index.json", encoding="utf-8"))["paths"]
+if STANDALONE:
+    fan = {c["code"]: c for c in json.load(open(os.path.join(here0, "i18n", "fronts-src.json"), encoding="utf-8"))["cards"]}
+    art_index = {}
+else:
+    fan = {c["code"]: c for c in json.load(open(ROOT + "app/assets/data/fan-zh-cards.json", encoding="utf-8-sig")) if c["code"].startswith(OFF)}
+    art_index = json.load(open(ROOT + "artstore/index.json", encoding="utf-8"))["paths"]
 HB = "game/frontend/dist/img/arkham/homebrew/the-legend-of-sleepy-hollow/"
 def art_file(num):
+    if STANDALONE:
+        f = os.path.join(here0, "art", num + ".webp")
+        return f if os.path.exists(f) else None
     for path in (HB + "zh/cards/" + num + ".avif", HB + "cards/" + num + ".avif"):
         if path in art_index:
             return ROOT + "artstore/" + art_index[path]["file"]
     return None
-here0 = os.path.dirname(os.path.abspath(__file__))
+def copy_art(src, dest):
+    if os.path.abspath(src) != os.path.abspath(dest):
+        shutil.copyfile(src, dest)
 os.makedirs(os.path.join(here0, "art"), exist_ok=True)
 import shutil
 for c in cards:
@@ -208,11 +224,11 @@ for c in cards:
         f = art_file(num + side)
         if f:
             dest = os.path.join(here0, "art", num + side + ".webp")
-            shutil.copyfile(f, dest)
+            copy_art(f, dest)
             c[key] = "art/" + num + side + ".webp"
             # 场景、密谋是横卡；html 版的正面图存成竖的（卡侧着放在里面），直接用会转 90 度显示（作者 12-15「场景和密谋篇的方向有问题」）。
             # 竖的就顺时针转正成横图，和官方场景、密谋卡图一样
-            if c["type"] in ("act", "agenda"):
+            if c["type"] in ("act", "agenda") and not STANDALONE:
                 from PIL import Image
                 im = Image.open(dest)
                 if im.height > im.width:
@@ -256,7 +272,8 @@ scenario["nameZh"] = "睡谷传说（mod 版）"
 scenario["cover"] = "fan-the-legend-of-sleepy-hollow-001"
 # 专用结局图（作者 12-15「睡谷需要有专用的结局图」，GPT 画、作者 12-16「可以用」；inbox/art/endings-slh-1215）
 for _r in (1, 2):
-    shutil.copyfile(ROOT + f"inbox/art/endings-slh-1215/resolution{_r}/full.webp", os.path.join(here0, "art", f"ending-{_r}.webp"))
+    if not STANDALONE:
+        shutil.copyfile(ROOT + f"inbox/art/endings-slh-1215/resolution{_r}/full.webp", os.path.join(here0, "art", f"ending-{_r}.webp"))
 scenario["endings"] = {"resolution1": "art/ending-1.webp", "resolution2": "art/ending-2.webp"}
 # 冒险参考卡（剧本左上角名字悬停、点开看的那张：各难度混沌标记效果）。12-18 主工程：mod 版没有这张卡，名字悬停、点开都没东西，
 # 自带的睡谷有。它不是核心的卡，挂在剧本的 "reference" 上（前端 ModLoader 登记成卡号同剧本的卡面 + 卡图，不交核心、不算指纹）：
@@ -270,7 +287,7 @@ scenario["reference"] = {"front": ref_front}
 for side, key in (("", "art"), ("b", "artBack")):
     f = art_file("001" + side)
     if f:
-        shutil.copyfile(f, os.path.join(here0, "art", "001" + side + ".webp"))
+        copy_art(f, os.path.join(here0, "art", "001" + side + ".webp"))
         scenario["reference"][key] = "art/001" + side + ".webp"
 cards = flatten(cards)
 scenario = flatten(scenario)

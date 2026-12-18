@@ -1,0 +1,838 @@
+{
+ "_about": "睡谷传说卡面（游戏卡表 fan-zh-cards 里官方睡谷那一份，卡号是 :the-legend-of-sleepy-hollow:NNN；中文为非官方翻译）。gen.py 独立运行时从这里读卡面。",
+ "cards": [
+  {
+   "code": ":the-legend-of-sleepy-hollow:001",
+   "name": "睡谷传说",
+   "real_name": "Legend of Sleepy Hollow",
+   "type_code": "scenario",
+   "type_name": "冒险",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:001"
+   ],
+   "text": "<b>简单/普通</b>\n[skull]：-X。X为1加上放有毁灭标记的地点数量。\n[cultist]：-2。如果你所在地点有毁灭标记，你必须受到1点伤害，或将此标记的修正值改为-4。\n[tablet]：-2。如果你所在地点有[[灵怪]]敌人，你必须受到1点恐惧，或将此标记的修正值改为-4。\n[elder_thing]：-3。如果这是对抗[无头骑士]的攻击或躲避检定，改为本次检定自动失败。",
+   "back_name": "睡谷传说",
+   "back_text": "<b>困难/专家</b>\n[skull]：-X。X为2加上放有毁灭标记的地点数量。\n[cultist]：-3。如果你所在地点有毁灭标记，你必须受到1点伤害，或将此标记的修正值改为-5。\n[tablet]：-3。如果你所在地点有[[灵怪]]敌人，你必须受到1点恐惧，或将此标记的修正值改为-5。\n[elder_thing]：-4。如果这是对抗[无头骑士]的攻击或躲避检定，改为本次检定自动失败。",
+   "real_text": "<b>EASY / STANDARD</b>\n[skull]: -X. X is 1 + the number of locations with doom on them.\n[cultist]: -2. If there is doom on your location, you must either take 1 damage or make this token -4 instead.\n[tablet]: -2. If there is a [[Geist]] enemy at your location, you must either take 1 horror or make this token -4 instead.\n[elder_thing]: -3. If this is a fight or evade test against The Headless Horseman, it automatically fails instead.",
+   "real_back_name": "Legend of Sleepy Hollow",
+   "real_back_text": "<b>HARD / EXPERT</b>\n[skull]: -X. X is 2 + the number of locations with doom on them.\n[cultist]: -3. If there is doom on your location, you must either take 1 damage or make this token -5 instead.\n[tablet]: -3. If there is a [[Geist]] enemy at your location, you must either take 1 horror or make this token -5 instead.\n[elder_thing]: -4. If this is a fight or evade test against The Headless Horseman, it automatically fails instead.",
+   "unofficial_zh": [
+    "name",
+    "text",
+    "back_name",
+    "back_text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:002",
+   "name": "乘风而至",
+   "real_name": "On the Wings of the Wind",
+   "type_code": "agenda",
+   "type_name": "密谋",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Forced</b> - When this agenda advances: Do not remove doom from each location in play.",
+   "real_traits": "",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:002"
+   ],
+   "text": "<b>强制</b> - 当本密谋推进时：保留场上所有地点上的毁灭标记。",
+   "flavor": "风摇撼着树木，像是一场暴风雨正在聚集；太阳也落得太快，快得不对劲。每过一分钟，谷中那邪恶之物便又苏醒几分。",
+   "back_name": "骑士出动！",
+   "back_text": "在没有毁灭标记且距离[威利沼泽]最近的地点上放置1个毁灭标记（[老荷兰教堂]除外）。本效果不能被取消。\n将[无头骑士]放置入场，位于[威利沼泽]。如果[无头骑士]已在场上，改为由他按玩家顺序攻击他所在地点的每位调查员。\n如果场上有5个地点放有毁灭标记，进入(→<b>结局1</b>)。否则，将本密谋翻回a面。",
+   "back_flavor": "疾驰的马蹄声里，夹着一阵说不出有多不祥的吟唱。那些非人的词句诉说着一个古老的世界，比最早的拓荒者、比土著部落都要古老得多，其威力也远非寻常鬼故事可比。骑士所到之处，浓密的枝叶纠缠成团，绝望的亡魂在惊怒中哀号。这道可怖的咒术必定以那闹鬼的骑士为核心——必须把他驱逐出去。",
+   "real_flavor": "The wind shakes the trees as if a storm were mustering, and the sun sets at a pace that feels far too quick. Something wicked stirs in the hollow with each passing minute.",
+   "real_back_name": "The Horseman Rides!",
+   "real_back_text": "Place 1 doom on the location that is closest to Wiley's Swamp that does not already have doom on it, other than Old Dutch Church. This effect cannot be canceled.\nPut The Headless Horseman into play at Wiley's Swamp. If The Headless Horseman is already in play, then he attacks each investigator at his location in player order.\nIf there is doom on 5 locations in play, (→<b>R1</b>). Otherwise, flip this agenda back to its \"a\" side.",
+   "real_back_flavor": "The sound of galloping hooves mixes with an indescribably ominous chant. The unnatural words speak of a world far older than the earliest settlers or native tribes, and far more potent than a simple ghost story. Wherever the horseman roams, the thick foliage tangles together and the desperate spirits cry out in fury and terror. The haunted rider is surely the focus of this terrible spell, and must be banished.",
+   "unofficial_zh": [
+    "name",
+    "text",
+    "flavor",
+    "back_name",
+    "back_text",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:003",
+   "name": "伊卡博德·克兰的故事",
+   "real_name": "The Tale of Ichabod Crane",
+   "type_code": "act",
+   "type_name": "场景",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Objective</b> - Only investigators at Derelict Schoolhouse may spend the requisite number of clues as a group to advance.",
+   "real_traits": "",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:003"
+   ],
+   "text": "<b>目标</b> - 只有位于[废弃的校舍]的调查员可以共同花费所需数量的线索来推进。",
+   "flavor": "你来到弗雷德里克·范布伦特的家族庄园，听他细说无头骑士的来历。据说独立战争时，那幽灵便已在山谷里出没。这些年栽在他手上的人不少，其中最有名的是个叫伊卡博德·克兰的教书先生。他失踪不久，附近的学校就荒废了。听说，如今那儿还闹着他的鬼魂。既然有一个幽灵，再有一个又有什么稀奇？说不定他还能给你指条路。",
+   "back_name": "教书先生的幽灵",
+   "back_text": "将放在一边的[伊卡博德·克兰]和[伊卡博德的书籍]支援放置入场，位于[废弃的校舍]。\n将放在一边的所有[离体的头骨]和[诡秘的老巫婆]混洗入遭遇牌库。",
+   "back_flavor": "讲台原来立着的地方，朽坏的地板底下藏着一只生了锈的小铁箱。你正试着撬开它，身后忽然飘来一个声音：“你以为那是<b>谁</b>的东西？”你抬头一看，伊卡博德·克兰的鬼魂正瞪着你，满脸不悦。他又高又瘦，做了鬼也没见轻灵多少。“我只剩下箱子里这几本书了。有讲占兆的，有讲星相的，还有些东西更见不得人。你真当这些邪书可以随便拿走，甚至——愿上帝宽恕——拿去用吗？”你向这瘦高个儿鬼魂解释，你想阻止无头骑士。他惊恐地睁大了眼睛：“这么说，你知道那些仪式了？！”你摇摇头，他顿时沉下了脸。“那我要告诉你的话就多了，时间却少得很。要是不想连自己的脑袋也丢了，我说的每一个字，你都得照办！”",
+   "real_flavor": "You meet with Frederic van Brunt at his family estate for the full story of the Headless Horseman. The ghost has reportedly haunted the valley since the Revolutionary War, and has claimed many victims over the years, most notably a schoolmaster by the name of Ichabod Crane. Ichabod's ghost purportedly haunts the nearby schoolhouse, which was abandoned shortly after his disappearance. If one phantom exists, then a second might as well, and perhaps could guide your mission.",
+   "real_back_name": "The Schoolmaster's Ghost",
+   "real_back_text": "Put the set-aside Ichabod Crane and Ichabod's Books assets into play at Derelict Schoolhouse.\nShuffle the set-aside copies of Disembodied Skull and Secretive Hag into the encounter deck.",
+   "real_back_flavor": "Underneath the rotted floorboards where the teacher's pulpit once stood, you find a small rusted strongbox. You attempt to pry it open, but don't make much progress before an ethereal voice calls out behind you. \"Just <b>who</b> do you think that belongs to?\" You lift your gaze to view the ghostly form of Ichabod Crane. He is tall and thin, lending little grace to his phantom state, and he glowers down at you with an offended expression. \"The books protected within that chest are my sole remaining possessions; works of augury, astrology, and much more unseemly topics. You assume that you can take, or Lord forbid, make use of such dark works?\" You explain to the gangly ghost that you seek to stop the Headless Horseman, and his expression widens in fear. \"You know of the rituals then?!\" he gasps. You shake your head and his expression sours in frustration. \"Then I have much to inform you of, and little time. You must follow my instructions to the letter if you do not wish to lose your head as well!\"",
+   "unofficial_zh": [
+    "name",
+    "text",
+    "flavor",
+    "back_name",
+    "back_text",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:004",
+   "name": "黑森骑士",
+   "real_name": "The Hessian Horseman",
+   "type_code": "act",
+   "type_name": "场景",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Objective</b> - At the end of the round, if at least 2[per_investigator] of the following are true, you may advance:\n- An investigator \"gazed into the Horseman's soul.\"\n- An investigator \"recovered the Horseman's skull.\"\n- An investigator \"learned the Horseman's name.\"\n- An investigator \"studied the Horseman's path.\"\n- An investigator \"interviewed Van Brunt's staff.\"\n- An investigator \"read the hollow's history.\"\n- An investigator \"interrogated an elder witch.\"\n- An investigator \"listened to a victim's story.\"\n- An investigator \"performed a divination spell.\"",
+   "real_traits": "",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:004"
+   ],
+   "text": "<b>目标</b> - 轮次结束时，如果下列条件中至少有2[per_investigator]项成立，你可以推进：\n- 有调查员“凝视过骑士的灵魂”。\n- 有调查员“找回了骑士的头骨”。\n- 有调查员“得知了骑士的名字”。\n- 有调查员“研究过骑士的路线”。\n- 有调查员“询问过范布伦特的雇员”。\n- 有调查员“查阅过睡谷的历史”。\n- 有调查员“审问过一位女巫长老”。\n- 有调查员“听过一名受害者的讲述”。\n- 有调查员“施展过占卜法术”。",
+   "flavor": "伊卡博德打开箱子，埋头翻检里面的书。“谷里住着一群女巫。几十年来，她们一直想利用骑士干些见不得人的勾当，如今只差一步就要得逞了。这些书里有个仪式，能破她们的法术。可我们得先弄清楚，那人成为无头骑士之前究竟是谁！”",
+   "back_name": "骑兵赶到",
+   "back_text": "选择一位调查员来控制[伊卡博德·克兰]。\n将[无头骑士]放置入场，位于[威利沼泽]；如果他已在场上，将他移动到[威利沼泽]。查找遭遇牌库和遭遇弃牌堆中的所有[滋长的邪恶]，将它们附属到[无头骑士]身上。",
+   "back_flavor": "骑士生前的种种往事，零星散落在谷中。有些出自乡野传说和迷信，有些是真正的史实，还有些是鬼神插手留下的痕迹。这些片段渐渐拼出了幽灵生前的模样。你刚凑够这些宝贵的线索，便听见蹄声由远而近，转眼就要到了。伊卡博德的鬼魂飘到你身边，食指紧按着一本旧书的书页，双眼不安地四下张望。“你查到的，全给我！快！错过这回，咱们恐怕再也赶不走这幽灵了——到时候你那颗脑袋也保不住！”",
+   "real_flavor": "Ichabod unlocks the chest and pores over the books within. \"A coven of witches dwells within the hollow. For decades they have sought to use the Horseman for their own dark purposes, and have nearly succeeded. There is a ritual in these books that can counteract theirs, but we must learn more about the man who became the Headless Horseman!\"",
+   "real_back_name": "The Cavalry Arrives",
+   "real_back_text": "Choose an investigator to take control of Ichabod Crane.\nPut The Headless Horseman into play at Wiley's Swamp, or move him to Wiley's Swamp if he is already in play. Search the encounter deck and discard pile for each copy of Burgeoning Evil and attach them to The Headless Horseman.",
+   "real_back_flavor": "Scattered pieces of the horseman's past lie hidden throughout the hollow. From folk tales and superstition to fragments of actual history to supernatural meddling, each piece helps you get a sense of the spectre's identity. By the time you have gathered enough precious information, you can hear the sound of galloping hooves drawing rapidly closer. The ghost of Ichabod hovers toward you, index finger pressing down on one page in a weathered book as his eyes dart nervously about. \"Give me everything, at once! If we do not banish the spectre now, we may lose this chance forever - and your head with it!\"",
+   "unofficial_zh": [
+    "name",
+    "text",
+    "flavor",
+    "back_name",
+    "back_text",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:005",
+   "name": "驱除幽灵",
+   "real_name": "Banishing the Spectre",
+   "type_code": "act",
+   "type_name": "场景",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "The Headless Horseman gets +4[per_investigator] health and cannot leave play except by being defeated. Ignore the forced effect on The Headless Horseman.\n[action] Spend 1-3 clues: <b>Fight</b>. This attack can only target The Headless Horseman and uses [intellect] instead of [combat]. You get +X [intellect] for this attack and deal +X damage, where X is the number of clues spent.\n<b>Objective</b> - If The Headless Horseman is defeated, advance.",
+   "real_traits": "",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:005"
+   ],
+   "text": "[无头骑士]得到+4[per_investigator]生命值，且只有被击败时才能离场。忽略[无头骑士]的强制效果。\n[action]花费1–3个线索：<b>攻击</b>。本次攻击只能以[无头骑士]为目标，并使用[intellect]代替[combat]。本次攻击中，你得到+X[intellect]并造成+X点伤害，X为花费的线索数量。\n<b>目标</b> - 如果[无头骑士]被击败，推进。",
+   "flavor": "伊卡博德也开始念咒。无头骑士猛催坐骑，直向你冲来，手里的南瓜灯燃着地狱之火般的光芒。骑士一路逼近，始终一言不发。清算的时候到了。",
+   "back_name": "坠入地狱",
+   "back_text": "(→<b>结局2</b>)",
+   "back_flavor": "教书先生的咒力贯穿骑士，你的攻击终于能伤到那高大的幽灵。一番恶战过后，他在鞍上向后瘫倒，浑身剧烈抽搐，火舌开始吞噬他的躯体。一声非人的惨叫响彻山谷。也许那正是骑士临死前的哀号。眼前的景象骇人至极，伊卡博德几乎尖叫出声，却还是强忍着把咒语念了下去。那是无头骑士发出的第一声，也是最后一声。不多时，干土上只剩几道焦黑的印子。",
+   "real_flavor": "As Ichabod begins to chant an incantation of his own, the Headless Horseman spurs his steed furiously toward you. The jack-o-lantern in his hand glows like hellfire but he speaks not a word in his approach. The time of reckoning has come.",
+   "real_back_name": "Hellbound",
+   "real_back_text": "(→<b>R2</b>)",
+   "real_back_flavor": "With the schoolmaster's spell channeling through the horseman, your attacks can finally penetrate the towering spirit. You fiercely combat the phantom until finally it slumps back in the saddle, convulsing terribly as fire begins to consume its body. An unearthly scream echoes across the hollow, possibly the horseman's own amid its death throes. Ichabod barely swallows a shriek and continues channeling the spell in spite of the terrible spectacle. The first and last sound from the Headless Horseman heralds its demise, and soon nothing remains but blackened scorch marks on the dry dirt.",
+   "unofficial_zh": [
+    "name",
+    "text",
+    "flavor",
+    "back_name",
+    "back_text",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:006",
+   "name": "范塔塞尔农场",
+   "real_name": "Van Tassel Farmstead",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "[action] If you have 2 or fewer cards and 2 or fewer resources: Draw a card and gain a resource (limit once per turn).\n[action]: <b>Parley</b>. Test [willpower] (7). You may spend any amount of resources to reduce this test's difficulty by 1 for every 2 resources spent. If you succeed, remember that you \"interviewed Van Brunt's staff.\"",
+   "real_traits": "Sleepy Hollow.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:006"
+   ],
+   "traits": "睡谷",
+   "text": "[action]如果你的手牌不超过2张且资源不超过2个：抽一张牌并获得一个资源（每回合仅限一次）。\n[action]：<b>谈判</b>。检定[willpower](7)。你可以花费任意数量的资源，每花费2个资源，本次检定难度降低1。如果你检定成功，记住你“询问过范布伦特的雇员”。",
+   "flavor": "弗雷德里克家财万贯，出手大方。只是他好客的名声传得远，对那些想借机占便宜的人，他也留着心眼。",
+   "back_name": "范塔塞尔农场",
+   "back_traits": "睡谷",
+   "back_flavor": "大约一百年前，弗雷德里克的先祖亚伯拉罕与范塔塞尔家联姻。从那时起，这座庄园便归了范布伦特家。农场虽不及往日兴旺，那份富庶却一点也不负盛名。",
+   "real_flavor": "Frederic is generous with his considerable wealth, but is wary of those who would take advantage of his famous hospitality.",
+   "real_back_name": "Van Tassel Farmstead",
+   "real_back_traits": "Sleepy Hollow.",
+   "real_back_flavor": "The Van Tassel estate has belonged to the Van Brunts since Frederic's ancestor Abraham married into the family some hundred years ago. The farmstead has seen better years, but is still every bit as rich as its reputation suggests.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:007",
+   "name": "安德烈少校的树",
+   "real_name": "Major Andre's Tree",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Haunted</b> - You get -1 to all skills until the start of your next turn.\n[action]: <b>Resign</b>. You flee the haunted hollow back to the safety of Tarry Town.",
+   "real_traits": "Sleepy Hollow.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:007"
+   ],
+   "traits": "睡谷",
+   "text": "<b>闹鬼</b> - 直到你的下个回合开始，你的所有技能值-1。\n[action]：<b>撤退</b>。你逃出闹鬼的睡谷，回到安全的塔雷镇。",
+   "flavor": "树干上留着雷击的伤痕。这棵树借了一名英军军官的名字，那军官当年就在树下被俘。睡谷原就叫人心里不安，这里又添了一桩不幸的旧事。",
+   "back_name": "安德烈少校的树",
+   "back_traits": "睡谷",
+   "back_flavor": "一棵枝干虬曲的鹅掌楸立在路当中。来往于睡谷和附近塔雷镇的旅人都认得这棵树，到了树下，便到了岔路口。",
+   "real_flavor": "The lightning-scarred tree is named after a British officer whose capture at this landmark only added another tale of misfortune to the hollow's unsettling atmosphere.",
+   "real_back_name": "Major Andre's Tree",
+   "real_back_traits": "Sleepy Hollow.",
+   "real_back_flavor": "A gnarled tulip-tree rises out of the road, acting as both a landmark and a crossroads for travelers between nearby Tarry Town and Sleepy Hollow itself.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:008",
+   "name": "威利沼泽",
+   "real_name": "Wiley's Swamp",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Haunted</b> - Lose 1 resource. If you failed by 2 or more, also take 1 horror.\n[action]: Test [intellect] or [willpower] (6). Reduce this test's difficulty by 1 for each doom on a location in play. If you succeed, remember that you \"studied the Horseman's path.\"",
+   "real_traits": "Sleepy Hollow.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:008"
+   ],
+   "traits": "睡谷",
+   "text": "<b>闹鬼</b> - 失去1资源。如果你检定失败且低于难度至少2点，再受到1点恐惧。\n[action]：检定[intellect]或[willpower](6)。场上所有地点合计每有一个毁灭标记，本次检定难度降低1。如果你检定成功，记住你“研究过骑士的路线”。",
+   "flavor": "刚过桥，一股压得人喘不过气的阴郁就笼罩了你。四周的树木越逼越近，你往前每迈一步，心就绷得更紧一分。",
+   "back_name": "威利沼泽",
+   "back_traits": "睡谷",
+   "back_flavor": "一座小小的人行桥划出一道分界。桥的一头是睡谷西边开阔的田野，另一头是密林深处的山坳，传说无头骑士就在那里游荡。",
+   "real_flavor": "An oppressive gloom immediately overtakes you as you cross the bridge. The trees close in around you, making each step forward more tense.",
+   "real_back_name": "Wiley's Swamp",
+   "real_back_traits": "Sleepy Hollow.",
+   "real_back_flavor": "A small foot bridge marks the boundary between the open fields west of the hollow and the densely wooded glen where the Headless Horseman is said to roam.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:009",
+   "name": "废弃的校舍",
+   "real_name": "Derelict Schoolhouse",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Haunted</b> - Choose and discard a card from your hand.\n[action] Spend 1[per_investigator] clues as a group: You search through the damaged books scattered about the old schoolhouse. Remember that you \"read the hollow's history.\"",
+   "real_traits": "Sleepy Hollow.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:009"
+   ],
+   "traits": "睡谷",
+   "text": "<b>闹鬼</b> - 选择并弃掉你的一张手牌。\n[action]共同花费1[per_investigator]个线索：你翻检着散落在旧校舍里的残破书籍。记住你“查阅过睡谷的历史”。",
+   "flavor": "你一踏进这间破败的校舍，那若有若无的歌声便停了。四下里一片死寂，纹丝不动，反倒更叫人心里发毛。",
+   "back_name": "废弃的校舍",
+   "back_traits": "睡谷",
+   "back_flavor": "校舍不过是一间简陋的木屋，早已年久失修。走近时，你隐约听到一阵歌声，听出唱的是一首古老的赞美诗。",
+   "real_flavor": "The faint song ceases as you enter the run-down schoolhouse, making the silence and stillness all the more noticeable.",
+   "real_back_name": "Derelict Schoolhouse",
+   "real_back_traits": "Sleepy Hollow.",
+   "real_back_flavor": "The schoolhouse is a simple log building, though it has long fallen into disrepair. As you approach the schoolhouse, you hear faint singing that you recognize as an old psalm.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:010",
+   "name": "老荷兰教堂",
+   "real_name": "Old Dutch Church",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "The Headless Horseman cannot move to Old Dutch Church.\n[action] Test [intellect] (2). This test gets +1 difficulty for each clue on Old Dutch Church. If you succeed, remember that you \"learned the horseman's name.\"",
+   "real_traits": "Sleepy Hollow. Blessed.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:010"
+   ],
+   "traits": "睡谷. 祝福",
+   "text": "[无头骑士]不能移动到[老荷兰教堂]。\n[action]检定[intellect](2)。[老荷兰教堂]上每有一个线索，本次检定难度+1。如果你检定成功，记住你“得知了骑士的名字”。",
+   "flavor": "据说骑士那具无头尸身就埋在教堂墓地的某个角落。可这里大半的墓碑早已风化，辨不清字迹了。",
+   "back_name": "老荷兰教堂",
+   "back_traits": "睡谷. 祝福",
+   "back_flavor": "传说无头骑士追人时，始终过不了通往教堂的那座桥。你暗自祈祷，但愿今晚传说里的这一节也能应验。",
+   "real_flavor": "The horseman's headless body was supposedly buried somewhere in the church's graveyard, but most of the graves are weathered and illegible.",
+   "real_back_name": "Old Dutch Church",
+   "real_back_traits": "Sleepy Hollow. Blessed.",
+   "real_back_flavor": "According to the myths, the Headless Horseman is unable to pursue his victims over the bridge leading up to the church. You pray that this part of the legend also proves true tonight.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:011",
+   "name": "白平原",
+   "real_name": "White Plains",
+   "type_code": "location",
+   "type_name": "地点",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": true,
+   "real_text": "<b>Haunted</b> - Take 1 damage.\n<b>Forced</b> - When you reveal White Plains: Search the encounter deck and discard pile for a [[Geist]] enemy and spawn it at White Plains (2 enemies instead if there are 3 or 4 players).\n[action]: Test [combat] or [agility] (4). This test gets +2 difficulty for each [[Geist]] enemy at White Plains. If you succeed, remember that you \"recovered the Horseman's skull.\"",
+   "real_traits": "Sleepy Hollow.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:011"
+   ],
+   "traits": "睡谷",
+   "text": "<b>闹鬼</b> - 受到1点伤害。\n<b>强制</b> - 当你揭示[白平原]时：从遭遇牌库和遭遇弃牌堆查找一个[[灵怪]]敌人，并将其生成在[白平原]（如果有3或4名玩家，改为查找并生成2个敌人）。\n[action]：检定[combat]或[agility](4)。[白平原]每有一个[[灵怪]]敌人，本次检定难度+2。如果你检定成功，记住你“找回了骑士的头骨”。",
+   "flavor": "雾中有影子在动，那动法，怎么也推不到风的头上。",
+   "back_name": "白平原",
+   "back_traits": "睡谷",
+   "back_flavor": "平原上散落着一簇簇白色的香脂冷杉，白平原便由此得名。独立战争时，这里曾是一处战场。有用的东西早给人搜刮尽了，可这片地并没有就此空下来。",
+   "real_flavor": "Shapes move within the mist in ways that you cannot blame on the wind.",
+   "real_back_name": "White Plains",
+   "real_back_traits": "Sleepy Hollow.",
+   "real_back_flavor": "The White Plains, so called because of the scattered groves of white balsam trees, was once the site of a battle during the Revolutionary War. The field has long since been scavenged of anything useful, but that does not mean that it is empty.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor",
+    "back_name",
+    "back_traits",
+    "back_flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:012",
+   "name": "无头骑士",
+   "real_name": "The Headless Horseman",
+   "subname": "睡谷的幽灵",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": true,
+   "double_sided": false,
+   "real_text": "Hunter. <b>Prey</b> - Lowest [agility].\n<b>Forced</b> - When The Headless Horseman would be defeated, heal all damage from him, discard all cards attached to him, and move him next to the agenda deck, out of play.\n[reaction] After you successfully evade The Headless Horseman, take 1 horror: Remember that you \"gazed into the Horseman's soul.\"",
+   "real_traits": "Monster. Geist. Elite.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:012"
+   ],
+   "real_subname": "The Spectre of Sleepy Hollow",
+   "traits": "怪物. 灵怪. 精英",
+   "text": "猎手。<b>猎物</b> - [agility]最低。\n<b>强制</b> - 当[无头骑士]将要被击败时，治愈他身上的所有伤害，弃掉附属在他身上的所有卡牌，并将他置于密谋牌库旁，处于场外。\n[reaction]你成功躲避[无头骑士]后，受到1点恐惧：记住你“凝视过骑士的灵魂”。",
+   "flavor": "“……那人身躯高大，裹在斗篷里。伊卡博德定睛一看，骇得魂飞魄散——那人竟没有脑袋！”\n——华盛顿·欧文，《睡谷传说》",
+   "real_flavor": "\"...gigantic in height, and muffled in a cloak, Ichabod was horror-struck on perceiving that he was headless!\"\n- Washington Irving, The Legend of Sleepy Hollow",
+   "unofficial_zh": [
+    "name",
+    "subname",
+    "traits",
+    "text",
+    "flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:013",
+   "name": "伊卡博德·克兰",
+   "real_name": "Ichabod Crane",
+   "subname": "迷信的人",
+   "type_code": "asset",
+   "type_name": "支援",
+   "faction_code": "neutral",
+   "faction_name": "neutral",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": true,
+   "double_sided": false,
+   "real_text": "You get +1 [willpower] and +1 [intellect].\n[reaction] After doom is added to a card at your location, exhaust Ichabod Crane: Draw 1 card or place 1 charge on an asset you control (choose one).",
+   "real_traits": "Ally. Geist.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:013"
+   ],
+   "real_subname": "A Man of Superstition",
+   "traits": "盟友. 灵怪",
+   "text": "你得到+1[willpower]和+1[intellect]。\n[reaction]在你所在地点的一张卡牌上放置毁灭标记后，横置[伊卡博德·克兰]：抽1张牌，或在你控制的一张支援上放置1个充能（选择一项）。",
+   "flavor": "“……看见他的人怕要以为是饥荒之神下了凡，又或是个从玉米田里溜出来的稻草人。”\n——华盛顿·欧文，《睡谷传说》",
+   "real_flavor": "\"...one might have mistaken him for the genius of famine descending upon the earth, or some scarecrow eloped from a cornfield.\"\n- Washington Irving, The Legend of Sleepy Hollow",
+   "unofficial_zh": [
+    "name",
+    "subname",
+    "traits",
+    "text",
+    "flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:014",
+   "name": "伊卡博德的书籍",
+   "real_name": "Ichabod's Books",
+   "type_code": "encounterasset",
+   "type_name": "遭遇支援",
+   "faction_code": "neutral",
+   "faction_name": "neutral",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": true,
+   "double_sided": false,
+   "real_text": "[action] Test [willpower] (6): You attempt to perform a spell to gain more information about the Horseman. You may choose and discard any amount of cards from your hand to get +2 [willpower] on this test for each card discarded. If you succeed, remember that you \"performed a divination spell.\" Any investigator at Derelict Schoolhouse may activate this ability.",
+   "real_traits": "Item. Tome.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:014"
+   ],
+   "traits": "道具. 书籍",
+   "text": "[action]检定[willpower](6)：你试图施法，探知更多有关骑士的事。你可以选择并弃掉任意数量的手牌，每以此法弃掉一张牌，本次检定就得到+2[willpower]。如果你检定成功，记住你“施展过占卜法术”。任何位于[废弃的校舍]的调查员都可以发动此能力。",
+   "flavor": "这些魔法典籍，是大名鼎鼎的科顿·马瑟亲手编目的。",
+   "real_flavor": "Works of magic catalogued by the famed Cotton Mather himself.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:015",
+   "name": "受诅咒的山谷",
+   "real_name": "Accursed Hollow",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - If there is a copy of Accursed Hollow attached to your location, Accursed Hollow gains surge. Otherwise, attach Accursed Hollow to your location.\nThe attached location gains \"<b>Haunted</b> - Place 1 doom on Accursed Hollow.\"\n[reaction] After you defeat a [[Geist]] enemy at the attached location: Discard Accursed Hollow.",
+   "real_traits": "Curse.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:015"
+   ],
+   "traits": "诅咒",
+   "text": "<b>显现</b> - 如果你所在地点已附属一张[受诅咒的山谷]，[受诅咒的山谷]获得涌动。否则，将[受诅咒的山谷]附属到你所在地点。\n所附属的地点获得“<b>闹鬼</b> - 在[受诅咒的山谷]上放置1个毁灭标记。”\n[reaction]你在所附属的地点击败一个[[灵怪]]敌人后：弃掉[受诅咒的山谷]。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:016",
+   "name": "中了邪",
+   "real_name": "Bewitched",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - If there is a copy of Bewitched in your threat area, Bewitched gains surge. Otherwise, put Bewitched into play in your threat area.\nIgnore the first skill icon committed to all skill tests you perform.\n[action]: Test [willpower] (3). If you succeed, discard Bewitched. If there is an exhausted [[Witch]] enemy at your location, you automatically succeed this test.",
+   "real_traits": "Hex. Curse.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:016"
+   ],
+   "traits": "巫术. 诅咒",
+   "text": "<b>显现</b> - 如果你的威胁区域已有一张[中了邪]，[中了邪]获得涌动。否则，将[中了邪]放置入场，位于你的威胁区域。\n你每次进行技能检定时，忽略投入该检定的第一个技能图标。\n[action]：检定[willpower](3)。如果你检定成功，弃掉[中了邪]。如果你所在地点有横置的[[女巫]]敌人，你自动成功通过本次检定。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:017",
+   "name": "滋长的邪恶",
+   "real_name": "Burgeoning Evil",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - Attach Burgeoning Evil to The Headless Horseman, even if he is out of play.\nIf there is 1 copy attached, The Headless Horseman gets +1 damage and +1 fight.\nIf there are 2 copies attached, The Headless Horseman gets +1 horror and +1 evade.\nIf there are 3 copies attached, The Headless Horseman gets retaliate and alert.",
+   "real_traits": "Power. Hex.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:017"
+   ],
+   "traits": "力量. 巫术",
+   "text": "<b>显现</b> - 将[滋长的邪恶]附属到[无头骑士]身上，即使他在场外。\n如果附属有1张[滋长的邪恶]，[无头骑士]得到+1伤害和+1攻击值。\n如果附属有2张[滋长的邪恶]，[无头骑士]得到+1恐惧和+1躲避值。\n如果附属有3张[滋长的邪恶]，[无头骑士]获得反击和警戒。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:018",
+   "name": "被斩首的受害者",
+   "real_name": "Decapitated Victim",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Hunter. Aloof.\nDecapitated Victim's location gains \"<b>Haunted</b> - Take 1 horror.\"\nIf there is doom on Decapitated Victim's location, it cannot be engaged.",
+   "real_traits": "Monster. Geist.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:018"
+   ],
+   "traits": "怪物. 灵怪",
+   "text": "猎手。冷漠。\n[被斩首的受害者]所在地点获得“<b>闹鬼</b> - 受到1点恐惧。”\n如果[被斩首的受害者]所在地点有毁灭标记，则不能与其交战。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:019",
+   "name": "离体的头骨",
+   "real_name": "Disembodied Skull",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Hunter. Aloof.\nWhile Disembodied Skull is at a location, that location is treated as if it had doom on it while resolving enemy and treachery effects. If there is already doom on Disembodied Skull's location, it looses aloof and gets +2 fight and alert.\n[action] If you are engaged with Disembodied Skull: <b>Parley</b>. Test [intellect] (3). If you succeed, remember that you \"listened to a victim's story.\" If you fail, Disembodied Skull attacks you.",
+   "real_traits": "Monster. Geist.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:019"
+   ],
+   "traits": "怪物. 灵怪",
+   "text": "猎手。冷漠。\n[离体的头骨]位于一个地点时，结算敌人和诡计效果期间，将该地点视为带有毁灭标记。如果[离体的头骨]所在地点原本就有毁灭标记，它失去冷漠，得到+2攻击值并获得警戒。\n[action]如果你与[离体的头骨]交战：<b>谈判</b>。检定[intellect](3)。如果你检定成功，记住你“听过一名受害者的讲述”。如果你检定失败，[离体的头骨]攻击你。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:020",
+   "name": "黑森幽灵",
+   "real_name": "Hessian Spectre",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Hunter. Alert.\nIf an investigator engaged with Hessian Spectre has 2 or fewer cards in his or her hand, Hessian Spectre gets +1 damage and retaliate.",
+   "real_traits": "Monster. Geist.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:020"
+   ],
+   "traits": "怪物. 灵怪",
+   "text": "猎手。警戒。\n如果有与[黑森幽灵]交战的调查员手牌不超过2张，[黑森幽灵]得到+1伤害并获得反击。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:021",
+   "name": "飞来的南瓜",
+   "real_name": "Hurled Pumpkin",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - Test [agility] (3). This test gets +1 difficulty and peril if your location has doom on it. If you fail, take 1 damage, shuffle all non-weakness cards in your hand back into your deck, then draw the same number of cards.",
+   "real_traits": "Scheme.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:021"
+   ],
+   "traits": "阴谋",
+   "text": "<b>显现</b> - 检定[agility](3)。如果你所在地点有毁灭标记，本次检定难度+1，并获得险境。如果你检定失败，受到1点伤害，将你所有的非弱点手牌混洗回你的牌库，然后抽取相同数量的牌。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:022",
+   "name": "迫近的幽魂",
+   "real_name": "Looming Spirit",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - If there are no haunted abilities on your location, Looming Spirit gains surge. Otherwise, for each haunted ability on your location, you must (choose one):\n- Resolve that haunted ability at 0 skill value.\n- Choose and discard a card from your hand.\nAfter you have resolved this effect, if you have 2 or fewer cards in your hand, take 1 horror.",
+   "real_traits": "Scheme. Curse.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:022"
+   ],
+   "traits": "阴谋. 诅咒",
+   "text": "<b>显现</b> - 如果你所在地点没有闹鬼能力，[迫近的幽魂]获得涌动。否则，你所在地点每有一个闹鬼能力，你都必须选择一项：\n- 以技能值0结算该闹鬼能力。\n- 选择并弃掉你的一张手牌。\n结算本效果后，如果你的手牌不超过2张，受到1点恐惧。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:023",
+   "name": "被骑士盯上",
+   "real_name": "Marked by the Horseman",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - If there is a copy of Marked by the Horseman in your threat area, Marked by the Horseman gains surge. Otherwise, put Marked by the Horseman into play in your threat area.\nYou cannot activate [action] or [reaction] abilities on locations or enemies.\n[action]: Test [agility] (3). If you fail, The Headless Horseman attacks you, even if he is at another location or out of play. Whether you succeed or fail, discard Marked by the Horseman.",
+   "real_traits": "Scheme.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:023"
+   ],
+   "traits": "阴谋",
+   "text": "<b>显现</b> - 如果你的威胁区域已有一张[被骑士盯上]，[被骑士盯上]获得涌动。否则，将[被骑士盯上]放置入场，位于你的威胁区域。\n你不能发动地点或敌人上的[action]或[reaction]能力。\n[action]：检定[agility](3)。如果你检定失败，[无头骑士]攻击你，即使他位于其他地点或在场外。无论检定成功或失败，弃掉[被骑士盯上]。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:024",
+   "name": "加速仪式",
+   "real_name": "Quickening Ritual",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - If there is a copy of Quickening Ritual in your threat area, Quickening Ritual gains surge. Otherwise, put Quickening Ritual into play in your threat area.\n<b>Forced</b> - When an encounter card that you have drawn gains surge: Take 1 damage or 1 horror.\n[action]: Test [willpower] (3). If you succeed, discard Quickening Ritual. If there is an exhausted [[Witch]] enemy at your location, you automatically succeed this test.",
+   "real_traits": "Hex. Curse.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:024"
+   ],
+   "traits": "巫术. 诅咒",
+   "text": "<b>显现</b> - 如果你的威胁区域已有一张[加速仪式]，[加速仪式]获得涌动。否则，将[加速仪式]放置入场，位于你的威胁区域。\n<b>强制</b> - 当你抽到的一张遭遇卡获得涌动时：受到1点伤害或1点恐惧。\n[action]：检定[willpower](3)。如果你检定成功，弃掉[加速仪式]。如果你所在地点有横置的[[女巫]]敌人，你自动成功通过本次检定。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:025",
+   "name": "诡秘的老巫婆",
+   "real_name": "Secretive Hag",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Hunter. Aloof. <b>Prey</b> - Lowest [willpower].\n<b>Forced</b> - While Secretive Hag is at your location, if you reveal a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token: Discard a card from your hand at random.\n[reaction] After Secretive Hag is defeated: Remember that you \"interrogated an elder witch.\"",
+   "real_traits": "Humanoid. Witch.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:025"
+   ],
+   "traits": "类人. 女巫",
+   "text": "猎手。冷漠。<b>猎物</b> - [willpower]最低。\n<b>强制</b> - 当[诡秘的老巫婆]位于你所在地点时，如果你揭示一个[skull]、[cultist]、[tablet]、[elder_thing]或[auto_fail]标记：随机弃掉你的一张手牌。\n[reaction][诡秘的老巫婆]被击败后：记住你“审问过一位女巫长老”。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:026",
+   "name": "风中的低语",
+   "real_name": "Whispers on the Wind",
+   "type_code": "treachery",
+   "type_name": "诡计",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "<b>Revelation</b> - Test [willpower] (3). Discard 1 card at random from your hand for each point you fail by. If there is doom on your location, discard 1 additional card regardless of whether you succeed or fail.",
+   "real_traits": "Hex. Terror.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:026"
+   ],
+   "traits": "巫术. 恐怖",
+   "text": "<b>显现</b> - 检定[willpower](3)。你检定失败且每低于难度1点，随机弃掉1张手牌。如果你所在地点有毁灭标记，无论检定成功或失败，都额外弃掉1张牌。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:027",
+   "name": "谷中女巫",
+   "real_name": "Witch of the Hollow",
+   "type_code": "enemy",
+   "type_name": "敌人",
+   "faction_code": "mythos",
+   "faction_name": "mythos",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Retaliate.\n<b>Forced</b> - At the end of the round, place 1 doom on Witch of the Hollow.\n<b>Forced</b> - After Witch of the Hollow attacks you, if there are no [[Curse]] treachery cards in your threat area: Search the encounter deck and discard pile for a [[Curse]] treachery and put it into play in your threat area.",
+   "real_traits": "Humanoid. Witch.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:027"
+   ],
+   "traits": "类人. 女巫",
+   "text": "反击。\n<b>强制</b> - 轮次结束时，在[谷中女巫]身上放置1个毁灭标记。\n<b>强制</b> - [谷中女巫]攻击你后，如果你的威胁区域没有[[诅咒]]诡计卡牌：从遭遇牌库和遭遇弃牌堆查找一张[[诅咒]]诡计，将其放置入场，位于你的威胁区域。",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text"
+   ]
+  },
+  {
+   "code": ":the-legend-of-sleepy-hollow:028",
+   "name": "范布伦特的奖赏",
+   "real_name": "Van Brunt's Reward",
+   "type_code": "asset",
+   "type_name": "支援",
+   "faction_code": "neutral",
+   "faction_name": "neutral",
+   "pack_code": "the-legend-of-sleepy-hollow",
+   "pack_name": "the-legend-of-sleepy-hollow",
+   "is_unique": false,
+   "double_sided": false,
+   "real_text": "Permanent.\n[reaction] When you would play a card with a cost of 4 or more, exhaust Van Brunt's Reward: Reduce the cost of that asset by 1.",
+   "real_traits": "Boon.",
+   "aliases": [
+    "c:the-legend-of-sleepy-hollow:028"
+   ],
+   "traits": "福祉",
+   "text": "永久。\n[reaction]当你将要打出一张费用为4或更高的卡牌时，横置[范布伦特的奖赏]：将该支援的费用降低1。",
+   "flavor": "有弗雷德里克·范布伦特出钱相助，那些平时会掏空你口袋的东西，也稍稍买得起了。",
+   "real_flavor": "Frederic Van Brunt's financial assistance makes it a little easier to afford the things that would normally empty your pockets.",
+   "unofficial_zh": [
+    "name",
+    "traits",
+    "text",
+    "flavor"
+   ]
+  }
+ ]
+}

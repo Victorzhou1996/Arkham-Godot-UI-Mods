@@ -44,7 +44,7 @@
 
 ### 本仓库
 - 新文档 [docs/json-cards.md](docs/json-cards.md)、[docs/wasm.md](docs/wasm.md)；manifest 说明和 schema 补上接口 2 的字段。
-- 睡谷传说 mod 更新到 0.4.2（冒险参考卡）；新增幻梦之力规则源码。
+- 睡谷传说 mod 更新到 0.4.2（冒险参考卡），`gen.py` 不依赖游戏仓库也能跑；新增幻梦之力完整包（manifest、文字、卡图、生成器）。
 
 ## 12-15（首次发布）
 

@@ -110,7 +110,7 @@
 ### 6.1 先读
 
 1. [docs/json-cards.md](docs/json-cards.md)：卡面 `def`、规则 `meta`、能力、步骤、表达式、`$名字`、入梦、剧本。
-2. 两个例子：[`mods/cards/pod-power-of-the-dreamlands/rules.json`](mods/cards/pod-power-of-the-dreamlands/rules.json)（27 张玩家卡）、
+2. 两个例子：[`mods/cards/pod-power-of-the-dreamlands/manifest.json`](mods/cards/pod-power-of-the-dreamlands/manifest.json)（27 张玩家卡，规则源码在同目录 `logic*.py`）、
    [`mods/scenarios/slh-the-legend-of-sleepy-hollow/manifest.json`](mods/scenarios/slh-the-legend-of-sleepy-hollow/manifest.json)（整个剧本）。
    **先在例子里找一张效果相近的卡照着改**，比从零写可靠得多。
 3. [docs/manifest.md](docs/manifest.md) §2.1b、§6：JSON 卡的字段和包的指纹。
