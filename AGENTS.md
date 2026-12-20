@@ -1,6 +1,6 @@
 # 给 AI 助手：怎样帮用户写一个诡镇奇谈 mod
 
-你在帮用户给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）写 mod（卡牌或剧本）。照下面做，不要凭印象补接口。本说明对应游戏 1.0.0。
+你在帮用户给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）写 mod（卡牌或剧本）。照下面做，不要凭印象补接口。本说明对应游戏 1.0.1。
 
 ## 先选写法
 
@@ -10,7 +10,7 @@
 | 遭遇卡、地点、敌人、整个剧本 | JSON 卡语言 |
 | JSON 说不出来的支援卡效果 | C → wasm（接口 2）：[docs/wasm.md](docs/wasm.md) |
 | 只加值、加槽位、发起攻击的简单支援卡 | JavaScript（接口 1）：下面 §0–§5 |
-| 调查员卡 | **这一版做不到**，直接告诉用户 |
+| 调查员卡 | JSON 卡语言，要游戏 1.0.1：[docs/json-cards.md](docs/json-cards.md) §11，从 [`examples/investigator-pack/`](examples/investigator-pack/) 复制起步 |
 
 用 JSON 时，照 [§6](#6-json-卡接口-2) 做；§0–§5 是 JavaScript 卡的规矩。
 
@@ -118,7 +118,7 @@
 
 ### 6.2 硬规矩
 
-- manifest 写 `"api": 2`；卡写 `"kind": "json"` 和 `type`（`asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`）。
+- manifest 写 `"api": 2`；卡写 `"kind": "json"` 和 `type`（`asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset` `investigator`）。
 - **所有 `{"tag": …}` 都必须是引擎里真有的构造器名**（匹配器、消息、修正、费用、时机）。在例子里找不到、又拿不准的，
   告诉用户「这个写法要去引擎源码（ArkhamHorror 的 `Arkham.Matcher` / `Arkham.Message` / `Arkham.Modifier`）里确认」，不要编一个看起来像的名字。
   写错的步骤**不报错、只是什么都不做**，用户很难发现。
@@ -145,6 +145,7 @@
 - [ ] 每个 `tag` 都在例子或引擎源码里见过；每个步骤键都在 json-cards.md 里。
 - [ ] 卡号引用带 `c`；`$iid` / `$id` / 绑定名拼写一致。
 - [ ] `text.json` 里有每个 `$mod.<包名>.…` 用到的键，中英文都有。
+- [ ] 调查员：`front` 和 `catalog` 的 `deck_options`、`deck_requirements` 一模一样；`catalog` 有 `"parallel": false`；签名卡两处都有 `restrictions`；能力的 `criteria` 用 `Self`。
 - [ ] 剧本：`chaosBag` 四个难度都有；`resolutions` 每个结局都有；`setup.encounterDeck` 的卡号都在 `cards` 里。
 - [ ] 提醒用户：改了规则再发新版，用旧版存的档会打不开，除非把旧版指纹写进 `compatSha256`（[docs/manifest.md](docs/manifest.md) §6）。
 

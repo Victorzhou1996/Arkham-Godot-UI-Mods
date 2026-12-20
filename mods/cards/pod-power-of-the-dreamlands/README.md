@@ -1,7 +1,7 @@
 # 幻梦之力 · mod 包 `pod`（0.3.2）
 
 《幻梦之力》（Power of the Dreamlands）27 张玩家卡，用规则核心的 **JSON 卡语言**写成的完整 mod 包（[docs/json-cards.md](../../../docs/json-cards.md)）。
-游戏 1.0.0 自带的就是这个包（设置 → Mod 里显示「自带，不能卸载」，可以关掉）；这里的 `manifest.json`、`text.json` 和游戏里的一模一样。
+游戏 1.0.1 自带的就是这个包（设置 → Mod 里显示「自带，不能卸载」，可以关掉）；这里的 `manifest.json`、`text.json` 和游戏里的一模一样。
 
 给做 mod 的人当例子：玩家卡（支援、事件、技能）的能力、反应、修正、搜索、技能检定、入梦，基本都能在这 27 张里找到写法。
 
@@ -30,6 +30,12 @@
 「梦境X」的规则（入梦、回合开始移除梦境标记、移光翻开、每人最多 3 张）在规则核心里，任何 mod 都能用：
 卡的 `meta` 写 `"dreaming": X` 就行。卡只写自己特别的地方，用 6 个入梦步骤：`dream` `removeDream` `moveDream` `placeDream` `flipFacedown` `playDreaming`（[json-cards.md](../../../docs/json-cards.md) §5.3、§9）。
 入梦中的卡牌在核心里是一张代理支援，卡号 `c:dreaming:001`（`common.py` 的 `DREAMING_CARD`）。
+
+1.0.1 起的算法：
+
+- **入梦使用时算「打出」**：会触发「你打出一张卡牌后」，也受「不能打出」的限制。
+- **翻开时**支援算「进场」，事件直接结算，都不算再次打出。
+- 可以「如同在手牌中」打出的卡牌（比如牌库顶的牌）也可以入梦。
 
 ## 版权
 

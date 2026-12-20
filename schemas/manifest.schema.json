@@ -134,7 +134,8 @@
             "act",
             "agenda",
             "story",
-            "encounterasset"
+            "encounterasset",
+            "investigator"
           ]
         },
         "def": {
@@ -230,6 +231,10 @@
           "description": "Back face image inside the pack (double-sided cards only).",
           "type": "string"
         },
+        "portrait": {
+          "description": "Investigators only (game 1.0.1): upright mini-card portrait inside the pack. Left out = cropped from the art.",
+          "type": "string"
+        },
         "fx": {
           "$ref": "#/definitions/fx"
         },
@@ -278,7 +283,8 @@
           "enum": [
             "asset",
             "event",
-            "skill"
+            "skill",
+            "investigator"
           ]
         },
         "faction_code": {
@@ -331,7 +337,7 @@
           ]
         },
         "encounter_code": {
-          "description": "Write null: marks a player card. The 1.0.0 rules core only counts catalog entries with \"encounter_code\": null towards deck size.",
+          "description": "Write null: marks a player card. The 1.0.0 rules core only counts catalog entries with \"encounter_code\": null towards deck size; 1.0.1 counts them either way.",
           "type": "null"
         }
       }

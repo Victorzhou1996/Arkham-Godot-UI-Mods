@@ -1,0 +1,290 @@
+{
+ "id": "myinv",
+ "version": "1",
+ "api": 2,
+ "name": {
+  "zh": "示例调查员（自制）",
+  "en": "Sample investigator"
+ },
+ "about": {
+  "zh": "示例包：一名调查员和一张签名支援，给做 mod 的人照着改。",
+  "en": "Sample pack: one investigator and a signature asset, to copy and change."
+ },
+ "cards": [
+  {
+   "code": ":myinv:001",
+   "kind": "json",
+   "type": "investigator",
+   "name": "Sample Investigator",
+   "def": {
+    "classSymbols": [
+     "Seeker"
+    ],
+    "cardTraits": [
+     "Miskatonic"
+    ],
+    "unique": true
+   },
+   "meta": {
+    "health": 7,
+    "sanity": 7,
+    "willpower": 3,
+    "intellect": 4,
+    "combat": 2,
+    "agility": 3,
+    "_elderSign": 1,
+    "_elderSignSuccessSteps": [
+     {
+      "push": {
+       "tag": "TakeResources",
+       "contents": [
+        "$iid",
+        1,
+        {
+         "tag": "InvestigatorSource",
+         "contents": "$iid"
+        },
+        false
+       ]
+      }
+     }
+    ],
+    "_abilities": [
+     {
+      "type": {
+       "tag": "FastAbility'",
+       "cost": {
+        "tag": "Free"
+       },
+       "actions": []
+      },
+      "limit": {
+       "tag": "PlayerLimit",
+       "contents": [
+        {
+         "tag": "PerRound"
+        },
+        1
+       ]
+      },
+      "criteria": {
+       "tag": "Criteria",
+       "contents": [
+        {
+         "tag": "Self"
+        }
+       ]
+      },
+      "tooltip": "$mod.myinv.tooltips.gain",
+      "steps": [
+       {
+        "push": {
+         "tag": "TakeResources",
+         "contents": [
+          "$iid",
+          1,
+          {
+           "tag": "InvestigatorSource",
+           "contents": "$iid"
+          },
+          false
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "front": {
+    "code": ":myinv:001",
+    "name": "示例调查员",
+    "real_name": "Sample Investigator",
+    "subname": "Mod 示例",
+    "real_subname": "Mod Example",
+    "type_code": "investigator",
+    "faction_code": "seeker",
+    "pack_code": "myinv",
+    "is_unique": true,
+    "deck_limit": 1,
+    "quantity": 1,
+    "health": 7,
+    "sanity": 7,
+    "skill_willpower": 3,
+    "skill_intellect": 4,
+    "skill_combat": 2,
+    "skill_agility": 3,
+    "traits": "米斯卡塔尼克",
+    "real_traits": "Miskatonic.",
+    "text": "[fast] 每轮限一次：获得1资源。\n[elder_sign]效果：+1。如果你检定成功，获得1资源。",
+    "real_text": "[fast] Limit once per round: Gain 1 resource.\n[elder_sign] effect: +1. If you succeed, gain 1 resource.",
+    "back_text": "<b>牌库卡牌张数：</b>30。\n<b>牌库构建选项：</b>探求者卡牌([seeker])等级0-5，守卫者卡牌([guardian])等级0-2，中立卡牌等级0-5。\n<b>牌库构建需求</b>(不计入卡牌张数)：示例透镜、1张随机基础弱点。",
+    "real_back_text": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Seeker cards ([seeker]) level 0-5, Guardian cards ([guardian]) level 0-2, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Sample Lens, 1 random basic weakness.",
+    "deck_options": [
+     {
+      "level": {
+       "max": 5,
+       "min": 0
+      },
+      "faction": [
+       "seeker",
+       "neutral"
+      ]
+     },
+     {
+      "level": {
+       "max": 2,
+       "min": 0
+      },
+      "faction": [
+       "guardian"
+      ]
+     }
+    ],
+    "deck_requirements": {
+     "size": 30,
+     "card": {
+      ":myinv:002": {
+       ":myinv:002": ":myinv:002"
+      }
+     },
+     "random": [
+      {
+       "target": "subtype",
+       "value": "basicweakness"
+      }
+     ]
+    },
+    "double_sided": true,
+    "aliases": [
+     "c:myinv:001"
+    ]
+   },
+   "catalog": {
+    "code": ":myinv:001",
+    "name": "Sample Investigator",
+    "type_code": "investigator",
+    "faction_code": "seeker",
+    "pack_code": "myinv",
+    "official": false,
+    "deck_limit": 1,
+    "quantity": 1,
+    "health": 7,
+    "sanity": 7,
+    "traits": "Miskatonic.",
+    "real_subname": "Mod Example",
+    "parallel": false,
+    "deck_options": [
+     {
+      "level": {
+       "max": 5,
+       "min": 0
+      },
+      "faction": [
+       "seeker",
+       "neutral"
+      ]
+     },
+     {
+      "level": {
+       "max": 2,
+       "min": 0
+      },
+      "faction": [
+       "guardian"
+      ]
+     }
+    ],
+    "deck_requirements": {
+     "size": 30,
+     "card": {
+      ":myinv:002": {
+       ":myinv:002": ":myinv:002"
+      }
+     },
+     "random": [
+      {
+       "target": "subtype",
+       "value": "basicweakness"
+      }
+     ]
+    },
+    "text": "[fast] Limit once per round: Gain 1 resource.\n[elder_sign] effect: +1. If you succeed, gain 1 resource.",
+    "back_text": "<b>Deck Size</b>: 30."
+   }
+  },
+  {
+   "code": ":myinv:002",
+   "kind": "json",
+   "type": "asset",
+   "name": "Sample Lens",
+   "def": {
+    "classSymbols": [
+     "Neutral"
+    ],
+    "cardTraits": [
+     "Item"
+    ],
+    "cost": {
+     "tag": "StaticCost",
+     "contents": 1
+    },
+    "unique": true,
+    "skills": [
+     {
+      "tag": "SkillIcon",
+      "contents": "SkillIntellect"
+     },
+     {
+      "tag": "WildIcon"
+     }
+    ]
+   },
+   "meta": {},
+   "front": {
+    "code": ":myinv:002",
+    "name": "示例透镜",
+    "real_name": "Sample Lens",
+    "type_code": "asset",
+    "faction_code": "neutral",
+    "pack_code": "myinv",
+    "is_unique": true,
+    "cost": 1,
+    "deck_limit": 1,
+    "quantity": 1,
+    "skill_intellect": 1,
+    "skill_wild": 1,
+    "traits": "道具",
+    "real_traits": "Item.",
+    "text": "示例调查员牌库专用。",
+    "real_text": "Sample Investigator deck only.",
+    "restrictions": {
+     "investigator": {
+      ":myinv:001": ":myinv:001"
+     }
+    },
+    "aliases": [
+     "c:myinv:002"
+    ]
+   },
+   "catalog": {
+    "code": ":myinv:002",
+    "name": "Sample Lens",
+    "type_code": "asset",
+    "faction_code": "neutral",
+    "pack_code": "myinv",
+    "official": false,
+    "deck_limit": 1,
+    "quantity": 1,
+    "cost": 1,
+    "traits": "Item.",
+    "restrictions": {
+     "investigator": {
+      ":myinv:001": ":myinv:001"
+     }
+    },
+    "encounter_code": null,
+    "text": "Sample Investigator deck only."
+   }
+  }
+ ]
+}

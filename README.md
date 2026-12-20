@@ -6,7 +6,7 @@
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
 
-**本说明对应游戏 1.0.0。** 1.0.0 有哪些新东西见 [§6](#6-100-更新了什么)。
+**本说明对应游戏 1.0.1。** 最近更新了什么见 [§6](#6-最近更新)。
 
 ---
 
@@ -36,6 +36,7 @@
 ### 能做的
 
 - **玩家卡**：支援、事件、技能，含「梦境X」（入梦）。卡面写在 manifest 里，组牌工坊能搜到、能放进牌组、能验证。
+- **调查员**（1.0.1 起）：属性、能力、远古印记、牌库构建规则、签名卡、头像小卡。见 [docs/json-cards.md](docs/json-cards.md) §11。
 - **剧本**：地点、敌人、诡计、场景、密谋、混沌标记、开局、结局（可以带自己的结局图和冒险参考卡）。
 - **前端动效**：从游戏现成的几种效果和音效里选，在卡入场、离场、横置、重置、用能力时播放（`fx`，[docs/fx.md](docs/fx.md)）。
 - **AI 提示**（`ai.json`，[docs/ai-hints.md](docs/ai-hints.md)）。
@@ -43,7 +44,6 @@
 ### 不能做的
 
 - 不能带任何前端代码（C#、GDScript、场景、着色器），不能改界面。
-- **调查员卡这一版还不支持**。
 - 规则只能用文档里写的写法；没有的，这一版做不到，不要硬凑。
 - 不能用随机数（要随机用 JSON 的 `random` 步骤，由核心来抽）、时间、文件、网络。
 
@@ -53,6 +53,7 @@
 
 1. **选写法、找例子复制**：
    - JSON 玩家卡：[`mods/cards/pod-power-of-the-dreamlands/`](mods/cards/pod-power-of-the-dreamlands/) 的 `manifest.json` 里找一张效果相近的卡（规则源码在同目录 `logic*.py`）；
+   - 调查员：[`examples/investigator-pack/`](examples/investigator-pack/)；
    - JSON 剧本：[`mods/scenarios/slh-the-legend-of-sleepy-hollow/`](mods/scenarios/slh-the-legend-of-sleepy-hollow/)；
    - JavaScript 支援卡：[`examples/minimal-pack/`](examples/minimal-pack/)。
 2. **改 manifest.json**：换包名 `id`、卡号（`:你的前缀:001`）、卡面数据。字段见 [docs/manifest.md](docs/manifest.md)，写完用 [schemas/manifest.schema.json](schemas/manifest.schema.json) 校验。
@@ -85,6 +86,7 @@
 | [睡谷传说 `slh`](mods/scenarios/slh-the-legend-of-sleepy-hollow/) | JSON 剧本 | 整个剧本，含结局图、冒险参考卡 |
 | [幻梦之力 `pod`](mods/cards/pod-power-of-the-dreamlands/) | JSON 玩家卡 | 27 张入梦卡的完整包（游戏自带的就是这个包） |
 | [咏春棍 5 级 `yc5`](mods/cards/yc5-dragon-pole-lv5/) | C → wasm | 自制支援卡 |
+| [示例调查员 `myinv`](examples/investigator-pack/) | JSON 调查员 | 一名调查员和一张签名支援，要游戏 1.0.1 |
 | [示例 `my-first-mod`](examples/minimal-pack/) | JavaScript | 最小的能装上的包 |
 
 ---
@@ -93,7 +95,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| [docs/json-cards.md](docs/json-cards.md) | **JSON 卡语言**：卡面、能力、步骤、表达式、入梦、剧本 |
+| [docs/json-cards.md](docs/json-cards.md) | **JSON 卡语言**：卡面、能力、步骤、表达式、入梦、剧本、调查员 |
 | [docs/wasm.md](docs/wasm.md) | 用 C 写卡、编成 wasm |
 | [docs/manifest.md](docs/manifest.md) | `manifest.json` 每个字段：必填、类型、限制；包的指纹 |
 | [docs/script-api.md](docs/script-api.md) | JavaScript 脚本接口（接口 1）：事件、事实、指令、公用函数库 `lib` |
@@ -120,7 +122,16 @@
 
 ---
 
-## 6. 1.0.0 更新了什么
+## 6. 最近更新
+
+### 1.0.1
+
+- **可以做自己的调查员**：`"type": "investigator"`，例子见 [`examples/investigator-pack/`](examples/investigator-pack/)。
+- `catalog` 里没写 `"encounter_code": null` 的玩家卡，也照常算进牌组张数。
+- **入梦**使用时算「打出」，翻开时算「进场」；「如同在手牌中」的卡牌也可以入梦。
+- 幻梦之力卡面文字里的卡名去掉了方括号，1.0.0 的存档照常能读。
+
+### 1.0.0
 
 - **接口 2 正式可用**：JSON 卡语言（玩家卡、遭遇卡、剧本）和 C → wasm。以前这些只在开发版有。
 - **六个平台都能装 mod**：Windows、Linux、Mac、安卓、iOS。

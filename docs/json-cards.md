@@ -46,7 +46,7 @@
 |---|---|
 | `code` | 卡号 `:前缀:编号`，同接口 1。**在规则 JSON 里引用卡号时前面加 `c`**：`"c:pod:14013"` |
 | `kind` | 写 `"json"` |
-| `type` | `asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`（剧本里的故事支援）。**调查员这一版还不支持** |
+| `type` | `asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`（剧本里的故事支援）、`investigator`（1.0.1 起，§11） |
 | `name` | 英文卡名（字符串）。有副标题、或者名字要写成对象时，在 `def.name` 里写 `{"title": …, "subtitle": …}` |
 | `def` | 卡面上印的东西：特性、职阶、等级、费用、图标、槽位、使用次数、关键词、敌人数值、地点连接……（§2） |
 | `meta` | 卡的规则：能力、打出效果、修正、监听的消息……（§3） |
@@ -252,6 +252,8 @@ JSON 写在卡出现之前，不知道自己的实体编号，所以用 `$名字
 
 卡的 `meta` 写 `"dreaming": X`，这张卡就是「梦境X」：不能付资源打出，手牌里会多一个「入梦」按钮
 （按钮文字取 `text.json` 的 `dreamAction`）。入梦、每回合移除梦境标记、移光后翻开（支援入场、事件结算）、每人最多 3 张入梦中的卡牌，
+1.0.1 起：入梦使用时算「打出」（会触发「你打出一张卡牌后」，受「不能打出」限制）；翻开时支援算「进场」、事件直接结算，不算再次打出；可以「如同在手牌中」打出的卡牌也可以入梦。
+
 这些规则核心都做好了；卡只需要写自己特别的地方（加速、移动梦境、把支援翻面……），用 §5.3 的步骤。
 入梦中的卡牌在核心里是一张代理支援，卡号 `c:dreaming:001`，匹配器写 `{"tag": "AssetIs", "contents": "c:dreaming:001"}`。
 
@@ -277,7 +279,31 @@ JSON 写在卡出现之前，不知道自己的实体编号，所以用 `$名字
 
 剧本里卡表没写 `encounter_code` 的卡，界面按「神话」阵营认作遭遇卡；自制剧本的弱点不会被抽成随机基础弱点。
 
-## 11. 出错时
+## 11. 调查员（1.0.1 起）
+
+调查员也是一张 JSON 卡：`"kind": "json"`、`"type": "investigator"`。能直接装的例子：[`examples/investigator-pack/`](../examples/investigator-pack/)。
+
+| 放哪 | 写什么 |
+|---|---|
+| `def` | `classSymbols`、`cardTraits`、`"unique": true` |
+| `meta` 的数值 | `health` `sanity` `willpower` `intellect` `combat` `agility`（不写各为 5 / 5 / 3 / 3 / 3 / 3） |
+| `meta._abilities` | 能力，写法同 §4；`criteria` 用 `{"tag": "Self"}`，表示只有这名调查员自己能用 |
+| `meta._elderSign` | 远古印记的数值：数字或表达式 |
+| `meta._elderSignSuccessSteps` / `_elderSignFailureSteps` / `_elderSignSteps` / `_elderSignRevealSteps` | 远古印记的效果：检定成功后 / 失败后 / 结算时 / 揭示时 |
+| `meta._onSetup` | 这名调查员的额外准备 |
+| `meta._handlers`、`meta._modifiers` | 同 §3 |
+| `front` | 界面：中英文名、`subname`、`text`、`back_text`、四项属性（`skill_willpower`…）、`health`、`sanity`、`"type_code": "investigator"`，以及 **`deck_options`、`deck_requirements`**（组牌工坊按它们列卡、验证） |
+| `catalog` | 规则核心的组牌校验：**同样的** `deck_options`、`deck_requirements`，加 `"parallel": false`、`real_subname` |
+| `portrait` | 和 `art` 同级：竖版头像小卡的图片，牌桌上用；不写就从卡图上裁。不算指纹 |
+
+- `deck_options`、`deck_requirements` 用 ArkhamDB 的格式，两处要写得一模一样；不一样会出现工坊说能用、开局却被拦。
+- 签名卡写在 `deck_requirements.card` 里；签名卡自己的 `front` 和 `catalog` 都写 `"restrictions": {"investigator": {"<调查员卡号>": "<调查员卡号>"}}`。
+- 随机基础弱点写在 `deck_requirements.random`。
+- 步骤里的「你」照样写 `$iid`；来源写 `{"tag": "InvestigatorSource", "contents": "$iid"}`。
+- 已经试过的：组牌校验、开局、能力、远古印记、存读档、局域网联机、战役升级、交易卡牌。
+- 游戏内 AI 不懂自制调查员的能力，需要的话用 `ai.json` 给提示（[ai-hints.md](ai-hints.md)）。
+
+## 12. 出错时
 
 - 写错的步骤（JSON 读不成引擎认得的消息、匹配器）**不会让游戏崩**，这一步什么都不做，界面上也不提示。
   所以每个分支（成功、失败、没有目标、上限……）都要在游戏里实际打到一次。

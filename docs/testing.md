@@ -83,7 +83,7 @@ MOD :myfirst:001 event=3 facts=[1,1,0,0,0,0,0,0] -> [[3,3,1],[4,1,0]] 0.42ms
 | 卡号“…”不合规 | 写成 `:前缀:编号` |
 | 卡号“…”和已有的卡重复 | 换前缀 |
 | 卡牌缺少卡号或名称 | 每张卡都要有 `code` 和 `name` |
-| 规则核心不支持卡牌“…”的类型（…） | JSON 卡的 `type` 不在支持的列表里（调查员还不支持）；或非 JSON 卡的 `kind` 不是 `asset` / `proxy` |
+| 规则核心不支持卡牌“…”的类型（…） | JSON 卡的 `type` 不在支持的列表里（`investigator` 要游戏 1.0.1）；或非 JSON 卡的 `kind` 不是 `asset` / `proxy` |
 | 卡牌“…”的格式不对 | JSON 卡的 `def` / `meta` 不是对象；或 `classes` `skills` `slots` 拼错 |
 | 剧本缺少编号 | `scenarios` 里每个剧本都要有 `code` |
 

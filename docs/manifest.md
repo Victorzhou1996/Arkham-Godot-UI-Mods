@@ -55,7 +55,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `kind` | 字符串 | 是 | `"json"` |
-| `type` | 字符串 | 是 | `asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`（调查员还不支持） |
+| `type` | 字符串 | 是 | `asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset`；`investigator`（1.0.1 起，见 [json-cards.md](json-cards.md) §11） |
 | `def` | 对象 | 否 | 卡面数据（特性、职阶、费用、图标、槽位、敌人数值……） |
 | `meta` | 对象 | 否 | 卡的规则（能力、打出效果、修正……） |
 
@@ -68,6 +68,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 | `front` | 对象 | 建议写 | 卡牌显示用的数据：中英文名、卡文、特性文字、技能图标数…… 见 §3。没有它，界面上没有中文名和卡文 |
 | `art` | 字符串 | 否 | 卡图文件（包内相对路径），整张卡的正面，png / jpg / webp。不写 = 空白卡面，卡文显示在旁边 |
 | `artBack` | 字符串 | 否 | 卡背面的图（双面卡才要） |
+| `portrait` | 字符串 | 否 | 1.0.1 起，只给调查员：竖版头像小卡的图片，牌桌上用。不写就从卡图上裁 |
 | `fx` | 对象 | 否 | 动效和音效，见 [fx.md](fx.md)。只给前端，不进规则 |
 | `build` | 对象 | 否 | 高级：组牌工坊的条目由 `front` 自动推出来；这里写的字段覆盖推出来的同名字段。一般不用写 |
 
@@ -106,7 +107,7 @@ JSON Schema 见 [schemas/manifest.schema.json](../schemas/manifest.schema.json)�
 
 ## 4. `catalog`（组牌目录）
 
-给规则核心的组牌校验用（ArkhamDB 格式）。**规则相关的文字用英文**（`name`、`traits`）。
+给规则核心的组牌校验用（ArkhamDB 格式）。调查员还要写 `deck_options`、`deck_requirements`、`"parallel": false`，见 [json-cards.md](json-cards.md) §11。**规则相关的文字用英文**（`name`、`traits`）。
 
 | 字段 | 必填 | 说明 |
 |---|---|---|

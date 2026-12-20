@@ -2,7 +2,27 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
-## 1.0.0 已知问题（1.0.1 修）
+## 1.0.1
+
+### 调查员
+- JSON 卡的 `type` 可以写 `"investigator"`：属性、能力、远古印记、额外准备、牌库构建规则、签名卡。写法见 [docs/json-cards.md](docs/json-cards.md) §11，例子见 [`examples/investigator-pack/`](examples/investigator-pack/)。
+- 新字段 `portrait`：调查员的竖版头像小卡，不算指纹。
+- 带调查员的包在 1.0.0 上会被停用，需要先更新游戏。
+
+### 修复
+- `catalog` 里没写 `"encounter_code": null` 的玩家卡，现在也算进牌组张数。要让 1.0.0 的玩家也能用，仍然建议写上。
+- mod 调查员漏写 `"parallel"` 时按 `false` 算，不会再让所有牌组校验失败。
+
+### 入梦
+- 入梦使用时算「打出」：会触发「你打出一张卡牌后」，受「不能打出」的限制。
+- 翻开时支援算「进场」，事件直接结算，都不算再次打出。
+- 可以「如同在手牌中」打出的卡牌（比如牌库顶的牌）也可以入梦。
+
+### 本仓库
+- 新增示例调查员包 `examples/investigator-pack/`。
+- 幻梦之力同步成 1.0.1 自带的那份：卡面文字里的卡名去掉方括号；旧指纹写进 `compatSha256`，1.0.0 的存档照常能读。
+
+## 1.0.0 已知问题（1.0.1 已修）
 
 - 规则核心只把 `catalog` 里写了 `"encounter_code": null` 的卡算进牌组张数。没写的 mod 玩家卡，工坊显示 30/30，开局却被算成 29 张、开不了局。**现在请在每张能进牌组的卡的 `catalog` 里写上 `"encounter_code": null`**（[docs/manifest.md](docs/manifest.md) §4）；1.0.1 起不写也照常计数。
 

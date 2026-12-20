@@ -3,7 +3,7 @@
 入梦规则在核心（Arkham/Dreaming.hs）；卡面 meta 写 "dreaming": X，核心登记时自动给它加「入梦」手牌能力。
 
 python -I gen.py  →  这里的 manifest.json、text.json（卡图用 art/ 里的；POD_ART=<目录> 可以换别处的卡图拷进来）
-游戏 1.0.0 自带的幻梦之力就是用这个生成器出的，manifest.json 和这里的一样。
+游戏 1.0.1 自带的幻梦之力就是用这个生成器出的，manifest.json 和这里的一样。
 """
 import json, os, re, shutil, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -113,10 +113,12 @@ manifest = {
                      # 0.3.2 第一版（只修了 F2/F3、还没修 F4 安宁之梦）的规则指纹：12-18 上午开发版存档
                      "rules-20264d295c1c17444bd4d1f502ac64b2632b407eeba04391b1b0118f16a887aa",
                      # 修完 F4、梦中顿悟还能找到无费用支援的那版（12-18 L2 之前）
-                     "rules-c1398d4bfe63fbbdea4b8e5f721263fd6f63182cf51a6ba9a91e65438a6302d9"],
+                     "rules-c1398d4bfe63fbbdea4b8e5f721263fd6f63182cf51a6ba9a91e65438a6302d9",
+                     # 1.0.0 自带版：卡名去掉方括号之前（只改了卡面文字，规则没变）
+                     "rules-a6631983c9d38dea92ab846c37c07103a11923c4f946124bbc72345e48a802fb"],
     "name": {"zh": "幻梦之力（入梦卡）", "en": "Power of the Dreamlands (dreaming cards)"},
-    "about": {"zh": "幻梦之力 27 张玩家卡，卡名和卡面文字用官方中文；用核心的 JSON 自定义卡语言写，入梦规则在核心里。",
-              "en": "The 27 player cards of Power of the Dreamlands, written in the core's JSON card language; the dreaming rules live in the core. Card names and text use the official Chinese translation."},
+    "about": {"zh": "幻梦之力 27 张玩家卡，卡名和卡面文字用官方中文；用核心的 JSON 自定义卡语言写，入梦规则在核心里。入梦时算作打出，受“不能打出”的限制。可以如同在手牌中打出的卡牌也可以入梦。翻开时，支援进场，事件结算，都不算再次打出。",
+              "en": "The 27 player cards of Power of the Dreamlands, written in the core's JSON card language; the dreaming rules live in the core. Card names and text use the official Chinese translation. A card is played when it begins dreaming, so play restrictions apply. Cards you may play as if they were in your hand can also begin dreaming. When revealed, an asset enters play or an event resolves without being played again."},
     "cards": cards,
 }
 os.makedirs(out, exist_ok=True)
