@@ -6,7 +6,9 @@
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
 
-**本说明对应游戏 1.0.1。** 最近更新了什么见 [§6](#6-最近更新)。
+**开发版 dev-20261222.1** 的作者请从[开发版入口](docs/dev/README.md)开始，内含[调查员完整示例](examples/hooks-v3/manifest.json)、[同卡 JSON 与 Wasm](docs/dev/MOD-JSON-WASM.md)、[组牌与规则钩子](docs/dev/MOD-RULES-V1.md)及[本地检查工具](tools/check-dev.py)。开发版需要配套的客户端和核心。
+
+以下为游戏 1.0.1 的原有说明。开发版与正式版独立编号，差异见[更新记录](CHANGELOG.md)。
 
 ---
 

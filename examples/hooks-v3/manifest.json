@@ -1,0 +1,330 @@
+{
+  "id": "tinv",
+  "version": "dev-20261222.1",
+  "api": 2,
+  "dev": true,
+  "name": {
+    "zh": "独处与直觉牌库示例",
+    "en": "Solitude and hunch deck example"
+  },
+  "about": {
+    "zh": "开发版演示独处、诡计战斗、额外牌库与代检定。",
+    "en": "Development example for the four hooks-v3 features."
+  },
+  "cards": [
+    {
+      "code": ":tinv:001",
+      "kind": "json",
+      "type": "investigator",
+      "name": "Test Investigator",
+      "def": {
+        "classSymbols": [
+          "Seeker"
+        ],
+        "cardTraits": [
+          "Miskatonic"
+        ],
+        "unique": true
+      },
+      "meta": {
+        "health": 7,
+        "sanity": 7,
+        "willpower": 3,
+        "intellect": 4,
+        "combat": 2,
+        "agility": 3,
+        "_elderSign": 1,
+        "_elderSignSuccessSteps": [
+          {
+            "push": {
+              "tag": "TakeResources",
+              "contents": [
+                "$iid",
+                1,
+                {
+                  "tag": "InvestigatorSource",
+                  "contents": "$iid"
+                },
+                false
+              ]
+            }
+          }
+        ],
+        "_abilities": [
+          {
+            "type": {
+              "tag": "FastAbility'",
+              "cost": {
+                "tag": "Free"
+              },
+              "actions": []
+            },
+            "limit": {
+              "tag": "PlayerLimit",
+              "contents": [
+                {
+                  "tag": "PerRound"
+                },
+                1
+              ]
+            },
+            "criteria": {
+              "tag": "Criteria",
+              "contents": [
+                {
+                  "tag": "Self"
+                }
+              ]
+            },
+            "tooltip": "$mod.tinv.tooltips.gain",
+            "steps": [
+              {
+                "push": {
+                  "tag": "TakeResources",
+                  "contents": [
+                    "$iid",
+                    1,
+                    {
+                      "tag": "InvestigatorSource",
+                      "contents": "$iid"
+                    },
+                    false
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "_hooks": [
+          {
+            "hook": "onResolvePlayerCard",
+            "kind": "investigator",
+            "matcher": {
+              "tag": "InvestigatorWithId",
+              "contents": "$id"
+            },
+            "alone": true
+          },
+          {
+            "hook": "onFightTreachery",
+            "kind": "treachery",
+            "matcher": {
+              "tag": "TreacheryIs",
+              "contents": "01164"
+            },
+            "difficulty": 2
+          },
+          {
+            "hook": "onEncounterTest",
+            "kind": "investigator",
+            "matcher": {
+              "tag": "InvestigatorWithId",
+              "contents": "$id"
+            },
+            "takeForOthers": true
+          }
+        ],
+        "extraDeck": {
+          "size": 2,
+          "type": "event",
+          "trait": "Insight",
+          "discount": 1
+        }
+      },
+      "front": {
+        "code": ":tinv:001",
+        "name": "测试调查员",
+        "real_name": "Test Investigator",
+        "subname": "接口测试",
+        "real_subname": "Interface Test",
+        "type_code": "investigator",
+        "faction_code": "seeker",
+        "pack_code": "tinv",
+        "is_unique": true,
+        "deck_limit": 1,
+        "quantity": 1,
+        "health": 7,
+        "sanity": 7,
+        "skill_willpower": 3,
+        "skill_intellect": 4,
+        "skill_combat": 2,
+        "skill_agility": 3,
+        "traits": "米斯卡塔尼克",
+        "real_traits": "Miskatonic.",
+        "text": "[fast] 每轮限一次：获得1资源。\n[elder_sign]效果：+1。如果你检定成功，获得1资源。\\n玩家卡结算时视为独处。同地点调查员可战斗对抗场上的01164，难度2，成功则弃置该诡计。你可以代替其他调查员进行遭遇诡计的非行动检定。",
+        "real_text": "[fast] Limit once per round: Gain 1 resource.\n[elder_sign] effect: +1. If you succeed, gain 1 resource.\\nTreat yourself as alone for player card effects. Investigators here can fight treachery 01164 at difficulty 2 and discard it on success. You may take non-action encounter treachery tests for other investigators.",
+        "back_text": "<b>牌库卡牌张数：</b>30。\n<b>牌库构建选项：</b>探求者卡牌([seeker])等级0-5，守卫者卡牌([guardian])等级0-2，中立卡牌等级0-5。\n<b>牌库构建需求</b>(不计入卡牌张数)：测试透镜、1张随机基础弱点。\\n直觉牌库：从主牌组中选择2张带有洞察特性的事件。调查阶段揭示顶牌，从这里打出时费用-1。",
+        "real_back_text": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Seeker cards ([seeker]) level 0-5, Guardian cards ([guardian]) level 0-2, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Test Lens, 1 random basic weakness.\\nHunch deck: Select 2 Insight events from your main deck. Reveal the top card during the investigation phase. It costs 1 less to play from here.",
+        "deck_options": [
+          {
+            "level": {
+              "max": 5,
+              "min": 0
+            },
+            "faction": [
+              "seeker",
+              "neutral"
+            ]
+          },
+          {
+            "level": {
+              "max": 2,
+              "min": 0
+            },
+            "faction": [
+              "guardian"
+            ]
+          }
+        ],
+        "deck_requirements": {
+          "size": 30,
+          "card": {
+            ":tinv:002": {
+              ":tinv:002": ":tinv:002"
+            }
+          },
+          "random": [
+            {
+              "target": "subtype",
+              "value": "basicweakness"
+            }
+          ]
+        },
+        "double_sided": true,
+        "aliases": [
+          "c:tinv:001"
+        ]
+      },
+      "catalog": {
+        "code": ":tinv:001",
+        "name": "Test Investigator",
+        "type_code": "investigator",
+        "faction_code": "seeker",
+        "pack_code": "tinv",
+        "official": false,
+        "deck_limit": 1,
+        "quantity": 1,
+        "health": 7,
+        "sanity": 7,
+        "traits": "Miskatonic.",
+        "real_subname": "Interface Test",
+        "parallel": false,
+        "deck_options": [
+          {
+            "level": {
+              "max": 5,
+              "min": 0
+            },
+            "faction": [
+              "seeker",
+              "neutral"
+            ]
+          },
+          {
+            "level": {
+              "max": 2,
+              "min": 0
+            },
+            "faction": [
+              "guardian"
+            ]
+          }
+        ],
+        "deck_requirements": {
+          "size": 30,
+          "card": {
+            ":tinv:002": {
+              ":tinv:002": ":tinv:002"
+            }
+          },
+          "random": [
+            {
+              "target": "subtype",
+              "value": "basicweakness"
+            }
+          ]
+        },
+        "text": "[fast] Limit once per round: Gain 1 resource.\n[elder_sign] effect: +1. If you succeed, gain 1 resource.\\nTreat yourself as alone for player card effects. Investigators here can fight treachery 01164 at difficulty 2 and discard it on success. You may take non-action encounter treachery tests for other investigators.",
+        "back_text": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Seeker cards ([seeker]) level 0-5, Guardian cards ([guardian]) level 0-2, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Test Lens, 1 random basic weakness.\\nHunch deck: Select 2 Insight events from your main deck. Reveal the top card during the investigation phase. It costs 1 less to play from here."
+      }
+    },
+    {
+      "code": ":tinv:002",
+      "kind": "json",
+      "type": "asset",
+      "name": "Test Lens",
+      "def": {
+        "classSymbols": [
+          "Neutral"
+        ],
+        "cardTraits": [
+          "Item"
+        ],
+        "cost": {
+          "tag": "StaticCost",
+          "contents": 1
+        },
+        "unique": true,
+        "skills": [
+          {
+            "tag": "SkillIcon",
+            "contents": "SkillIntellect"
+          },
+          {
+            "tag": "WildIcon"
+          }
+        ]
+      },
+      "meta": {},
+      "front": {
+        "code": ":tinv:002",
+        "name": "测试透镜",
+        "real_name": "Test Lens",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "tinv",
+        "is_unique": true,
+        "cost": 1,
+        "deck_limit": 1,
+        "quantity": 1,
+        "skill_intellect": 1,
+        "skill_wild": 1,
+        "traits": "道具",
+        "real_traits": "Item.",
+        "text": "测试调查员牌库专用。",
+        "real_text": "Test Investigator deck only.",
+        "restrictions": {
+          "investigator": {
+            ":tinv:001": ":tinv:001"
+          }
+        },
+        "aliases": [
+          "c:tinv:002"
+        ]
+      },
+      "catalog": {
+        "code": ":tinv:002",
+        "name": "Test Lens",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "tinv",
+        "official": false,
+        "deck_limit": 1,
+        "quantity": 1,
+        "cost": 1,
+        "traits": "Item.",
+        "restrictions": {
+          "investigator": {
+            ":tinv:001": ":tinv:001"
+          }
+        },
+        "encounter_code": null,
+        "text": "Test Investigator deck only."
+      }
+    }
+  ],
+  "requiresFeatures": [
+    "hooks-v1",
+    "hooks-v3"
+  ]
+}

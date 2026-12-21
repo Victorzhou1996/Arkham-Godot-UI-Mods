@@ -2,6 +2,23 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## dev-20261222.1（开发版）
+
+保持接口 2。请使用配套开发版客户端与规则核心。旧包可继续使用，依赖下面功能的新包请保留 `dev:true`。正式版 1.0.2 不含这些扩展。
+
+- [调查员新能力](docs/dev/MOD-RULES-V3.md)支持玩家卡独处判定、战斗成功弃置匹配的场上诡计、从主牌组选择直觉牌库，以及代替他人进行遭遇诡计的非行动检定。
+- [额外牌库](examples/hooks-v3/manifest.json)可按类型、印刷特性筛牌，设置数量和折扣。工坊保留副本及原始卡号，选中的牌仍计入原牌组。
+- [作者工具](docs/dev/README.md)新增功能依赖、清单自检、同包 Wasm SDK 和[构造器索引](docs/dev/MOD-CONSTRUCTORS.md)。
+
+### 同步收录的开发版改动
+
+| 开发版本 | 已增加的能力 |
+| --- | --- |
+| dev-20261221.4 | [特性、关键词、换槽及能力费用豁免](docs/dev/MOD-RULES-V2.md) |
+| dev-20261221.3 | [BuildQL 组牌、伤害和恐惧、费用、特性、关键词、槽位](docs/dev/MOD-RULES-V1.md) |
+| dev-20261221.2 | [同一张 JSON 卡可调用同包 Wasm](docs/dev/MOD-JSON-WASM.md)，可定位到包、卡号、槽位、模式和错误项 |
+| dev-20261221.1 | [翻面与同名牌张数](docs/dev/MOD-FLIP-COPIES.md)、[独立创伤与结局免疫、卡文筛选、使魔、载具、声明卡牌](docs/dev/MOD-INVESTIGATOR-EXTENSIONS.md) |
+
 ## 1.0.1
 
 ### 调查员

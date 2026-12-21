@@ -1,0 +1,29 @@
+{
+  "id": "hybrid",
+  "version": "1.0.0",
+  "name": "AHJ1 Test",
+  "dev": true,
+  "api": 2,
+  "wasm": "hybrid.wasm",
+  "cards": [{
+    "code": ":hybrid:001",
+    "kind": "json",
+    "type": "asset",
+    "name": "AHJ1 Test",
+    "def": {
+      "classSymbols": ["Neutral"],
+      "cost": {"tag": "StaticCost", "contents": 0}
+    },
+    "meta": {
+      "_abilities": [{
+        "type": {"tag": "FastAbility'", "cost": {"tag": "Free"}, "actions": []},
+        "steps": [{"wasmCall": {"slot": 1, "args": {"amount": 2}}}]
+      }],
+      "_modifiers": [{
+        "kind": "investigator",
+        "matcher": {"tag": "InvestigatorWithId", "contents": "$controller"},
+        "wasmCall": {"slot": 2}
+      }]
+    }
+  }]
+}

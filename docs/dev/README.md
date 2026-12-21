@@ -1,0 +1,37 @@
+# dev-20261222.1 作者指南
+
+开发版与正式版独立编号。这里提供 Mod 文档、示例、SDK 源码和自检工具，不含游戏本体。模式仍为 `api: 2`。使用前请核对[devkit 目录](../../devkit/)中的开发版本说明及本机 `runtime/core.json`。搭配相同版本的前端、卡表和规则核心。旧前端可能跳过新字段，单独替换规则 DLL 无法验证工坊、加载器和牌桌。
+
+## 从一个可读的示例开始
+
+1. 复制 [hooks-v3 示例文件夹](../../examples/hooks-v3/)，保留 manifest.json 和 text.json。游戏中按[安装与测试说明](../testing.md)启用测试包。修改包 ID 时同步更新 `:tinv:` 卡号、专属限制和文字引用，不要与原例一起使用相同标识。
+2. 选择示例调查员，按卡背组牌，加入两张 01037。在「额外」页选中这两张，保存并重开。原有 30 张组牌要求不变。
+3. 调查阶段检查直觉牌库是否揭示顶牌，示例设置减费 1。双人同地点时，检查玩家卡的独处判定，场上 01164 的战斗行动，以及另一人抽到 01163 时的代检定选择。用例及边界见[四项接口说明](MOD-RULES-V3.md)。
+4. 普通 JSON 卡无需编译。想用 C 计算动态效果时按[混合卡说明](MOD-JSON-WASM.md)编译示例。规则变化会改变包指纹，联机双方使用同版本包，先用新局测试。
+
+## 接口索引
+
+| 我要做什么 | 入口 |
+| --- | --- |
+| 写 JSON 步骤、条件、匹配器、调查员和剧本 | [JSON 卡语言基础](../json-cards.md)和[消息、修正构造器速查](MOD-CONSTRUCTORS.md) |
+| 支援翻面、放宽单卡张数 | [flipAsset 和 unlimitedCopies](MOD-FLIP-COPIES.md) |
+| 四种免疫、按印刷卡文匹配、使魔、载具、声明 | [调查员扩展](MOD-INVESTIGATOR-EXTENSIONS.md) |
+| 同卡调用 Wasm 和定位错误 | [AHJ1 与编译方法](MOD-JSON-WASM.md) |
+| 卡背筛牌、伤害与恐惧、减费、换槽 | [BuildQL 与 hooks-v1](MOD-RULES-V1.md) |
+| 跨区特性、隐私、免除横置或弃置自身 | [hooks-v2](MOD-RULES-V2.md) |
+| 独处、诡计战斗、额外牌库、代检定 | [hooks-v3](MOD-RULES-V3.md) |
+| 新增通用能力或提交兼容性测试 | [社区贡献规范](COMMUNITY-CONTRIBUTING.md) |
+
+## 离线检查
+
+在仓库根目录使用 Python 3.9 或更新版本和 jsonschema 4.10 或更新版本。工具不启动游戏，也不会执行 Mod 脚本。
+
+```sh
+python3 -m pip install "jsonschema>=4.10"
+python3 tools/check-dev.py examples/hooks-v3/manifest.json
+python3 tools/check-dev.py examples/hooks-v3/manifest.json --core-json /path/to/runtime/core.json
+```
+
+第一条检查命令应显示 PASS。第二条需将路径替换为本机的开发版描述文件，可发现功能声明缺失。校验范围包括[清单结构](../../schemas/manifest.schema.json)、同包模块文件、卡号重复和部分新字段。工具不执行 BuildQL，不判断所有匹配器和 JSON 消息的合法性。最终以配套客户端的安装预览、组牌校验和实际对局为准。
+
+开发版能力使用 `requiresFeatures` 声明。只依赖分库的调查员可仅声明 `hooks-v3`，用到 `_hooks` 时还依赖 `hooks-v1`。直接使用底层修正和动态 Wasm 输出时要主动声明相应依赖，离线工具无法从任意程序推断它们。
