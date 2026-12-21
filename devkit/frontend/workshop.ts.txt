@@ -1,0 +1,46 @@
+// A Mod investigator's additional deck is a selection of copies already in slots.
+// Keep the original printing IDs and use the same printed card data for editing and validation.
+type ExtraDeckConfig = { size: number; type?: string; trait?: string };
+function modExtraConfig(s: BuildState, code: unknown) {
+  if (typeof code !== "string" || !code.startsWith(":")) return;
+  const owner = selectMetadata(s).cards[code] as (Card & { extra_deck_config?: ExtraDeckConfig }) | undefined;
+  return owner?.extra_deck_config;
+}
+function modExtraDeck(s: BuildState, deck: ResolvedDeck) {
+  const owner = deck.investigator_code;
+  const config = modExtraConfig(s, owner);
+  if (!config) return;
+  const cards = selectMetadata(s).cards;
+  const trait = config.trait?.toLowerCase();
+  const key = "attachments_" + owner;
+  const value = (deck.metaParsed as Record<string, unknown>)[key];
+  const selected = typeof value === "string" && value ? value.split(",") : [];
+  const quantities = new Map<string, number>();
+  for (const code of selected) quantities.set(code, (quantities.get(code) ?? 0) + 1);
+  const rows = [];
+  for (const code of new Set([...Object.keys(deck.slots), ...quantities.keys()])) {
+    const c = cards[code];
+    const eligible = c && !c.permanent && c.subtype_code !== "weakness" && c.subtype_code !== "basicweakness"
+      && (!config.type || c.type_code === config.type)
+      && (!trait || splitMultiValue(c.real_traits).some(t => t.toLowerCase() === trait));
+    const available = eligible ? deck.slots[code] ?? 0 : 0;
+    const quantity = quantities.get(code) ?? 0;
+    // Leave stale picks visible for removal when a card is upgraded or removed.
+    if (available > 0 || quantity > 0) rows.push({ code, available, quantity });
+  }
+  return { key, selected, rows, size: config.size, type: config.type, trait: config.trait };
+}
+
+function validateExtras(s: BuildState, deck: ResolvedDeck, result: DeckValidationResult, extra = modExtraDeck(s, deck)) {
+  const checked = validateSignatureVersions(s, deck, validateCustomizationChoices(s, deck, result));
+  if (!extra) return checked;
+  const errors = [...checked.errors];
+  const count = extra.selected.length;
+  if (count !== extra.size) errors.push({
+    type: count < extra.size ? "TOO_FEW_CARDS" : "TOO_MANY_CARDS",
+    details: { target: "extraSlots", count, countRequired: extra.size },
+  });
+  const invalid = extra.rows.filter(r => r.quantity > r.available);
+  if (invalid.length) errors.push({ type: "INVALID_MOD_EXTRA_DECK", details: invalid } as never);
+  return { valid: errors.length === 0, errors };
+}

@@ -1,0 +1,15 @@
+string hk = "hand:" + hunch[0].Id, hcode = hunch[0].Code;
+                var config = J.Get(S.Card(CoreCatalog.Normalize(me.Code)), "extra_deck_config");
+                var tip = Lang.T("直觉牌库顶的牌（已揭示）：{0}，本阶段可以如同在手牌中一样打出，费用-2", S.Name(hcode));
+                if (config.ValueKind == JsonValueKind.Object)
+                {
+                    int discount = J.Int(config, "discount");
+                    tip = Lang.T("直觉牌库顶的牌（已揭示）：{0}", S.Name(hcode));
+                    if (discount > 0 && J.String(S.Card(CoreCatalog.Normalize(hcode)), "type_code") != "skill")
+                        tip += Lang.T("，费用-{0}", discount);
+                }
+                var top = new CardView { Code = hcode, Key = hk, CustomMinimumSize = new Vector2(pileW, pileH), Size = new Vector2(pileW, pileH), ShowName = false, HoverZoom = true,
+                    Actionable = byAnchor.ContainsKey(hk), TooltipText = tip };
+                top.OnClick = () => ActOn(hk, top, hcode);
+                hp.AddChild(top); top.Position = new Vector2(0, 14);
+                Anchor(hk, top);
