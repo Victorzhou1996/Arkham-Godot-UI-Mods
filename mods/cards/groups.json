@@ -1,0 +1,15 @@
+{
+  "groups": [
+    {
+      "code": "zcu",
+      "name": "玩家自制卡牌",
+      "source_pack_codes": [
+        "diy-test",
+        "pride",
+        "yc5",
+        "zbt",
+        "zcu"
+      ]
+    }
+  ]
+}

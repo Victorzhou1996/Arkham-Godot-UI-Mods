@@ -87,7 +87,7 @@
 |---|---|---|
 | [睡谷传说 `slh`](mods/scenarios/slh-the-legend-of-sleepy-hollow/) | JSON 剧本 | 整个剧本，含结局图、冒险参考卡 |
 | [幻梦之力 `pod`](mods/cards/pod-power-of-the-dreamlands/) | JSON 玩家卡 | 27 张入梦卡的完整包（游戏自带的就是这个包） |
-| [咏春棍 5 级 `yc5`](mods/cards/yc5-dragon-pole-lv5/) | C → wasm | 自制支援卡 |
+| [咏春棍 5 级 `yc5`](mods/cards/yc5-dragon-pole-lv5/) | C → wasm | [玩家自制卡牌](mods/README.md#玩家自制卡牌)中的支援卡 |
 | [示例调查员 `myinv`](examples/investigator-pack/) | JSON 调查员 | 一名调查员和一张签名支援，要游戏 1.0.1 |
 | [示例 `my-first-mod`](examples/minimal-pack/) | JavaScript | 最小的能装上的包 |
 
