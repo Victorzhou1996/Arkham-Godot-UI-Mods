@@ -34,4 +34,12 @@ python3 tools/check-dev.py examples/hooks-v3/manifest.json --core-json /path/to/
 
 第一条检查命令应显示 PASS。第二条需将路径替换为本机的开发版描述文件，可发现功能声明缺失。校验范围包括[清单结构](../../schemas/manifest.schema.json)、同包模块文件、卡号重复和部分新字段。工具不执行 BuildQL，不判断所有匹配器和 JSON 消息的合法性。最终以配套客户端的安装预览、组牌校验和实际对局为准。
 
+同时启用多个包前，可把各自的清单传给同一条命令。例如检查独立包和合集是否收录了相同卡号：
+
+```sh
+python3 tools/check-dev.py examples/hooks-v3/manifest.json examples/investigator-pack/manifest.json
+```
+
+工具逐包检查，随后比对通过单包检查的清单。包 ID 或卡号重复时返回非零退出码，并列出两个文件和字段路径。只比较命令行列出的清单，不读取游戏卡表、已安装目录或启用状态。可同时指定 `--core-json`。
+
 开发版能力使用 `requiresFeatures` 声明。只依赖分库的调查员可仅声明 `hooks-v3`，用到 `_hooks` 时还依赖 `hooks-v1`。直接使用底层修正和动态 Wasm 输出时要主动声明相应依赖，离线工具无法从任意程序推断它们。
