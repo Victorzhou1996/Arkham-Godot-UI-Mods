@@ -1,8 +1,12 @@
-# dev-20261222.1 作者指南
+# 游戏 1.0.4 Mod 作者指南
 
 开发版与正式版独立编号。这里提供 Mod 文档、示例、SDK 源码和自检工具，不含游戏本体。模式仍为 `api: 2`。使用前请核对[devkit 目录](../../devkit/)中的开发版本说明及本机 `runtime/core.json`。搭配相同版本的前端、卡表和规则核心。旧前端可能跳过新字段，单独替换规则 DLL 无法验证工坊、加载器和牌桌。
 
+1.0.3 支持 BuildQL、hooks-v1 至 v3 和 JSON 调用 Wasm。1.0.4 增加 hooks-v4 和 v5。新包在 manifest 顶层声明所用功能，例如调查优势示例的 `"requiresFeatures":["hooks-v1","hooks-v4"]`。使用新规则前先确认整套客户端支持这些功能。
+
 ## 从一个可读的示例开始
+
+先试 [调查优势](../../examples/hooks-v4/) 或 [免于击败](../../examples/hooks-v5/)，两个都是单卡示例。要写调查员可按以下步骤操作。
 
 1. 复制 [hooks-v3 示例文件夹](../../examples/hooks-v3/)，保留 manifest.json 和 text.json。游戏中按[安装与测试说明](../testing.md)启用测试包。修改包 ID 时同步更新 `:tinv:` 卡号、专属限制和文字引用，不要与原例一起使用相同标识。
 2. 选择示例调查员，按卡背组牌，加入两张 01037。在「额外」页选中这两张，保存并重开。原有 30 张组牌要求不变。
@@ -20,6 +24,8 @@
 | 卡背筛牌、伤害与恐惧、减费、换槽 | [BuildQL 与 hooks-v1](MOD-RULES-V1.md) |
 | 跨区特性、隐私、免除横置或弃置自身 | [hooks-v2](MOD-RULES-V2.md) |
 | 独处、诡计战斗、额外牌库、代检定 | [hooks-v3](MOD-RULES-V3.md) |
+| 优势、劣势、专注、经验等级、牌库时机及不计入张数 | [hooks-v4](MOD-RULES-V4.md) |
+| 免于击败、改变生成地点、幕间、跨局效果、单独牌组和平行调查员 | [hooks-v5](MOD-RULES-V5.md) |
 | 新增通用能力或提交兼容性测试 | [社区贡献规范](COMMUNITY-CONTRIBUTING.md) |
 
 ## 离线检查
@@ -29,10 +35,10 @@
 ```sh
 python3 -m pip install "jsonschema>=4.10"
 python3 tools/check-dev.py examples/hooks-v3/manifest.json
-python3 tools/check-dev.py examples/hooks-v3/manifest.json --core-json /path/to/runtime/core.json
+python3 tools/check-dev.py examples/hooks-v3/manifest.json examples/hooks-v4/manifest.json examples/hooks-v5/manifest.json --core-json devkit/runtime/core.json
 ```
 
-第一条检查命令应显示 PASS。第二条需将路径替换为本机的开发版描述文件，可发现功能声明缺失。校验范围包括[清单结构](../../schemas/manifest.schema.json)、同包模块文件、卡号重复和部分新字段。工具不执行 BuildQL，不判断所有匹配器和 JSON 消息的合法性。最终以配套客户端的安装预览、组牌校验和实际对局为准。
+第一条检查命令应显示 PASS。第二条联查示例及工具附带的功能清单。验证旧核心时换成其描述文件。校验范围包括[清单结构](../../schemas/manifest.schema.json)、同包 JS 和 Wasm 文件是否存在且非空、卡号重复和部分新字段。源码仓不带编译后的 Wasm，请先按 SDK 说明编译。工具不执行 BuildQL，不判断所有匹配器和 JSON 消息的合法性。最终以配套客户端的安装预览、组牌校验和实际对局为准。
 
 同时启用多个包前，可把各自的清单传给同一条命令。例如检查独立包和合集是否收录了相同卡号：
 
@@ -42,4 +48,4 @@ python3 tools/check-dev.py examples/hooks-v3/manifest.json examples/investigator
 
 工具逐包检查，随后比对通过单包检查的清单。包 ID 或卡号重复时返回非零退出码，并列出两个文件和字段路径。只比较命令行列出的清单，不读取游戏卡表、已安装目录或启用状态。可同时指定 `--core-json`。
 
-开发版能力使用 `requiresFeatures` 声明。只依赖分库的调查员可仅声明 `hooks-v3`，用到 `_hooks` 时还依赖 `hooks-v1`。直接使用底层修正和动态 Wasm 输出时要主动声明相应依赖，离线工具无法从任意程序推断它们。
+扩展能力使用 `requiresFeatures` 声明。只依赖分库的调查员可仅声明 `hooks-v3`，用到 `_hooks` 时还依赖 `hooks-v1`。直接使用底层修正和动态 Wasm 输出时要主动声明相应依赖，离线工具无法从任意程序推断它们。

@@ -1,6 +1,6 @@
 # 给 AI 助手：怎样帮用户写一个诡镇奇谈 mod
 
-你在帮用户给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）写 mod（卡牌或剧本）。照下面做，不要凭印象补接口。本说明对应游戏 1.0.1。
+你在帮用户给「诡镇奇谈」（非官方的《诡镇奇谈卡牌版》客户端）写 mod（卡牌或剧本）。照下面做，不要凭印象补接口。先确认目标游戏版本，再查[作者指南](docs/dev/README.md)和[版本记录](CHANGELOG.md)。1.0.3 支持同卡 JSON + Wasm、BuildQL 和 hooks-v1 至 v3。1.0.4 还支持 [hooks-v4](docs/dev/MOD-RULES-V4.md) 和 [hooks-v5](docs/dev/MOD-RULES-V5.md)。利用这些扩展时写 api 2，并在 requiresFeatures 中声明实际依赖，勿把 hooks 版本号写进 api。
 
 ## 先选写法
 
@@ -121,8 +121,8 @@
 - manifest 写 `"api": 2`；卡写 `"kind": "json"` 和 `type`（`asset` `event` `skill` `enemy` `treachery` `location` `act` `agenda` `story` `encounterasset` `investigator`）。
 - **所有 `{"tag": …}` 都必须是引擎里真有的构造器名**（匹配器、消息、修正、费用、时机）。在例子里找不到、又拿不准的，
   告诉用户「这个写法要去引擎源码（ArkhamHorror 的 `Arkham.Matcher` / `Arkham.Message` / `Arkham.Modifier`）里确认」，不要编一个看起来像的名字。
-  写错的步骤**不报错、只是什么都不做**，用户很难发现。
-- 只用 json-cards.md 里列出的步骤键（`query` `let` `if` `choose` `chooseFrom` `fight` `push` `dream` ……），不要发明新键。
+  部分错误会在安装或执行时报出，部分写法可能不会生效。先查字段路径，再验证实际效果。
+- 只用 json-cards.md 和对应版本 docs/dev 接口说明里列出的步骤键（`query` `let` `if` `choose` `chooseFrom` `fight` `push` `dream` ……），不要发明新键。
 - 规则里引用卡号要加 `c`：`"c:前缀:001"`。步骤里的「你」写 `{"tag": "InvestigatorWithId", "contents": "$iid"}`，不要写 `{"tag": "You"}`（那是「当前行动的调查员」）。
 - 要显示给玩家的字写成 `"$mod.<包名>.<键>"`，中英文放 `text.json`；卡面文字放 `front`。
 - 随机用 `random` 步骤或 `query` 的 `"mode": "random"`，不要自己算。
@@ -137,7 +137,7 @@
   ai.json          可选
 ```
 
-再给用户：每张卡「卡文的每一句 → 哪个能力 / 步骤」的对照，和一份「在游戏里要打到的情况」清单（成功、失败、没有目标、到上限……），因为 JSON 卡没有不开游戏的自查工具。
+再给用户：每张卡「卡文的每一句 → 哪个能力 / 步骤」的对照，和一份「在游戏里要打到的情况」清单（成功、失败、没有目标、到上限……），先用 tools/check-dev.py 联查，再用 [devkit](devkit/README.md) 验证登记。未实际测试的场景写明未测。
 
 ### 6.4 检查清单
 

@@ -1,0 +1,70 @@
+{
+  "id": "demoedge",
+  "version": "1",
+  "api": 2,
+  "requiresFeatures": ["hooks-v1", "hooks-v4"],
+  "name": {"zh": "调查优势示例", "en": "Investigation Advantage"},
+  "about": {"zh": "你进行调查检定时获得优势。", "en": "You have advantage on skill tests while investigating."},
+  "cards": [
+    {
+      "code": ":demoedge:001",
+      "name": "Calibrated Lens",
+      "kind": "json",
+      "type": "asset",
+      "def": {
+        "classSymbols": ["Neutral"],
+        "cardTraits": ["Item"],
+        "level": 0,
+        "cost": {"tag": "StaticCost", "contents": 1}
+      },
+      "meta": {
+        "_modifiers": [
+          {
+            "kind": "investigator",
+            "matcher": {"tag": "InvestigatorWithId", "contents": "$controller"},
+            "if": {"tag": "DuringSkillTest", "contents": {"tag": "WhileInvestigating", "contents": {"tag": "Anywhere"}}},
+            "modifiers": [{"tag": "SkillTestAdvantage"}]
+          }
+        ]
+      },
+      "front": {
+        "code": ":demoedge:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demoedge",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "校准透镜",
+        "real_name": "Calibrated Lens",
+        "type_name": "支援",
+        "faction_name": "中立",
+        "pack_name": "调查优势示例",
+        "traits": "道具",
+        "real_traits": "Item.",
+        "text": "你进行调查检定时获得优势。",
+        "real_text": "You have advantage on skill tests while investigating.",
+        "aliases": ["c:demoedge:001"]
+      },
+      "catalog": {
+        "code": ":demoedge:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demoedge",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "Calibrated Lens",
+        "real_name": "Calibrated Lens",
+        "traits": "Item.",
+        "text": "You have advantage on skill tests while investigating.",
+        "official": false,
+        "encounter_code": null
+      }
+    }
+  ]
+}

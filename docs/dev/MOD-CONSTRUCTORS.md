@@ -1,6 +1,6 @@
 # 开发版 Mod 构造器速查
 
-从规则核心 `authorSchema` v1 生成，收录 652 个 [Message](#message)、474 个 [ModifierType](#modifiertype)，另附 19 类子消息共 233 项。
+从规则核心 `authorSchema` v1 生成，收录 655 个 [Message](#message)、485 个 [ModifierType](#modifiertype)，另附 19 类子消息共 233 项。
 
 按 Ctrl+F 搜索英文构造器名。表中列的是静态声明，包含内部流程、旁白及兼容旧档的类型。实际可用性取决于当前核心的解码、卡种、时机、目标和绑定变量。即使能解码，也可能没有对应处理者或需要额外上下文。请在开发版实测。
 
@@ -19,7 +19,7 @@
 {"tag":"SkillModifier","skillType":"SkillCombat","value":1}
 ```
 
-此表依据 dev-20261222.1 的 authorSchema 生成。具体规则由对应版本的核心执行。
+此表依据 1.0.4 核心 f7f8304f 的 authorSchema 生成。具体规则由对应版本的核心执行。
 
 ## Message
 
@@ -103,11 +103,13 @@
 | `CancelCost` | contents | `ActiveCostId` |
 | `CancelCostPayment` | contents | `ActiveCostId` |
 | `CancelDamage` | contents 数组 | `InvestigatorId`，`Int` |
+| `CancelDefeat` | contents | `Target` |
 | `CancelEachNext` | contents 数组 | `Maybe CardId`，`Source`，`[MessageType]` |
 | `CancelSkillEffects` | 仅 tag | — |
 | `CancelSurge` | contents | `Source` |
 | `CardEnteredPlay` | contents 数组 | `InvestigatorId`，`Card` |
 | `CardIsEnteringPlay` | contents 数组 | `InvestigatorId`，`Card` |
+| `ChangeSpawnTo` | contents 数组 | `EnemyId`，`LocationId` |
 | `ChaosBagMessage` | contents | `ChaosBagMessage` |
 | `ChatMessage` | contents 数组 | `InvestigatorId`，`Maybe Text`，`Text` |
 | `CheckAdditionalActionCosts` | contents 数组 | `InvestigatorId`，`Target`，`Action`，`[Message]` |
@@ -532,6 +534,7 @@
 | `RevertAgenda` | contents | `AgendaId` |
 | `RotateTarot` | contents | `TarotCard` |
 | `Run` | contents | `[Message]` |
+| `RunCardSteps` | contents 数组 | `CardCode`，`Value`，`[Value]` |
 | `RunCosmos` | contents 数组 | `InvestigatorId`，`LocationId`，`[Message]` |
 | `RunCustomSteps` | contents 数组 | `Target`，`Value`，`Value` |
 | `RunDestiny` | 仅 tag | — |
@@ -901,6 +904,7 @@
 | `CannotTakeKeys` | 仅 tag | — |
 | `CannotTriggerAbilityMatching` | contents | `AbilityMatcher` |
 | `CannotTriggerFastAbilities` | 仅 tag | — |
+| `CardSkillModifiersApplyToSkill` | contents 数组 | `CardId`，`SkillType`，`SkillType` |
 | `CardsCannotLeaveYourDiscardPile` | 仅 tag | — |
 | `ChangeChaosTokenModifier` | contents | `ChaosTokenModifier` |
 | `ChangeRevealStrategy` | contents | `RevealStrategy` |
@@ -911,6 +915,8 @@
 | `CheckHandSizeAfterDraw` | 仅 tag | — |
 | `ChuckFergus2Modifier` | contents 数组 | `CardMatcher`，`Int` |
 | `CommitCost` | contents | `Cost` |
+| `ConcentrationLimit` | contents | `Int` |
+| `ConcentrationNoDoubleNegative` | 仅 tag | — |
 | `ConnectedToWhen` | contents 数组 | `LocationMatcher`，`LocationMatcher` |
 | `ControlledAssetsCannotReady` | 仅 tag | — |
 | `ControlledCardsCannotReady` | 仅 tag | — |
@@ -991,6 +997,7 @@
 | `HealingTaken` | contents | `Int` |
 | `HealthModifier` | contents | `Int` |
 | `HealthModifierWithMin` | contents 数组 | `Int`，`Min Int` |
+| `HealthNotReducedBelow` | contents | `Int` |
 | `Hollow` | contents | `CardId` |
 | `HorrorDealt` | contents | `Int` |
 | `HorrorTaken` | contents | `Int` |
@@ -1084,6 +1091,7 @@
 | `RemainingHealthCannotBeReducedBelow` | contents | `Int` |
 | `RemoveConcealed` | 仅 tag | — |
 | `RemoveFromGameInsteadOfDiscard` | 仅 tag | — |
+| `RemoveFromGameInsteadOfExile` | 仅 tag | — |
 | `RemoveKeyword` | contents | `Keyword` |
 | `RemoveSkillIcons` | contents | `[SkillIcon]` |
 | `RemoveTrait` | contents | `Trait` |
@@ -1101,6 +1109,7 @@
 | `RevealChaosTokensBeforeCommittingCards` | 仅 tag | — |
 | `RevelationModifier` | contents 数组 | `Source`，`ModifierType` |
 | `SanityModifier` | contents | `Int` |
+| `SanityNotReducedBelow` | contents | `Int` |
 | `ScenarioModifier` | contents | `Text` |
 | `ScenarioModifierValue` | contents 数组 | `Text`，`Value` |
 | `SearchAllInvestigators` | 仅 tag | — |
@@ -1117,15 +1126,20 @@
 | `SharesSlotWith` | contents 数组 | `Int`，`CardMatcher` |
 | `ShroudCannotBeReduced` | 仅 tag | — |
 | `ShroudModifier` | contents | `Int` |
+| `ShuffleDiscardOnlyAbove` | contents | `CardId` |
 | `ShuffleIntoAnyDeckInsteadOfDiscard` | 仅 tag | — |
 | `ShuffleIntoDeckInsteadOfDiscard` | 仅 tag | — |
 | `SkillCannotBeIncreased` | contents | `SkillType` |
 | `SkillIconsSubtract` | 仅 tag | — |
 | `SkillModifier` | 同级字段 | `skillType :: SkillType`，`value :: Int` |
 | `SkillModifiersAffectOtherSkill` | contents 数组 | `SkillType`，`SkillType` |
+| `SkillTestAdvantage` | contents 数组 | `Int`，`Bool` |
 | `SkillTestAutomaticallyFails` | 仅 tag | — |
 | `SkillTestAutomaticallySucceeds` | 仅 tag | — |
+| `SkillTestDisadvantage` | 仅 tag | — |
 | `SkillTestResultValueModifier` | contents | `Int` |
+| `SkillValueNotReducedBelow` | contents | `Int` |
+| `SkipConcentrationTest` | 仅 tag | — |
 | `SkipMythosPhaseStep` | contents | `MythosPhaseStep` |
 | `SlotCanBe` | contents 数组 | `SlotType`，`SlotType` |
 | `SlotCanBeFor` | contents 数组 | `SlotType`，`SlotType`，`CardMatcher` |

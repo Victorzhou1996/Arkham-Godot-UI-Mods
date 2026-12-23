@@ -1,6 +1,7 @@
 """Run with python -B -m unittest discover -s tools."""
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -54,3 +55,52 @@ class ManifestChecks(unittest.TestCase):
         result = self.run_check(dup)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("duplicate code", result.stderr)
+
+    def checked(self, card, features=None, **fields):
+        pack = dict(id="sample", api=2, cards=[dict(code=":sample:001", name="Test", **card)], **fields)
+        self.a.write_text(json.dumps(pack), encoding="utf8")
+        check = runpy.run_path(str(Path(__file__).with_name("check-dev.py")))["check_manifests"]
+        return check([self.a], features)
+
+    def test_script_references(self):
+        (self.root / "valid.js").write_text("function run() { return []; }", encoding="utf8")
+        self.assertFalse(self.checked(dict(script="./valid.js")))
+        for name in ("missing.js", "../valid.js", "D:/mods/file.js", "", "inside/../valid.js"):
+            self.assertIn(".script", str(self.checked(dict(script=name))))
+        self.assertIn("$.wasm", str(self.checked({}, wasm="absent.wasm")))
+
+    def test_portrait(self):
+        self.assertFalse(self.checked(dict(portraitFocus=[0, 1])))
+        for value in ([-1, 0], [0.5], [0, 1.1], ["x", 0]):
+            self.assertIn("portraitFocus", str(self.checked(dict(portraitFocus=value))))
+
+    def test_feature_levels(self):
+        old = {"hooks-v1", "hooks-v2", "hooks-v3"}
+        for version, meta in [
+                ("hooks-v4", {"concentration": {"test": ["health"]}}),
+                ("hooks-v4", {"_modifiers": [{"modifiers": [{"tag": "SkillTestAdvantage"}]}]}),
+                ("hooks-v5", {"noBasicWeakness": True}),
+                ("hooks-v5", {"_interlude": [{"spendXp": {"amount": 1}}]}),
+                ("hooks-v5", {"_onSetup": [{"changeSpawnLocation": {}}]})]:
+            card = dict(kind="json", type="asset", meta=meta)
+            self.assertIn(version, str(self.checked(card, old)))
+            self.assertFalse(self.checked(card, old | {version}, requiresFeatures=[version]))
+        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v6"]))
+
+    def test_invalid_rules(self):
+        for tests in ([], ["health", "health"], ["invalid"]):
+            self.assertTrue(self.checked(dict(kind="json", type="asset", meta={"concentration": {"test": tests}})))
+        face = dict(code=":sample:001", name="Test", real_name="Test", type_code="investigator")
+        for value in (0, 51, True, "1"):
+            card = dict(front={**face, "deck_options": [{"levelPerXp": value, "level": {"max": 2}}]})
+            self.assertIn("levelPerXp", str(self.checked(card)))
+        for value in ({}, {"trait": []}, {"wrong": ["Relic"]}):
+            card = dict(front={**face, "deck_requirements": {"uncounted": value}})
+            self.assertIn("uncounted", str(self.checked(card)))
+
+    def test_new_examples(self):
+        root = Path(__file__).resolve().parents[1]
+        samples = sorted((root / "examples").glob("*/manifest.json"))
+        self.assertTrue({"hooks-v4", "hooks-v5"} <= {p.parent.name for p in samples})
+        result = self.run_check(*samples, "--core-json", root / "devkit/runtime/core.json")
+        self.assertEqual(result.returncode, 0, result.stderr)

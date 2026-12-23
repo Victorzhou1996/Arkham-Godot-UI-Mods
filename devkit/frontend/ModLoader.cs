@@ -155,6 +155,8 @@ public static class ModLoader
 
     public sealed record ModFx(string Effect, string Color, string Text, string? Cue, string? SoundFile);
     public static readonly Dictionary<string, Dictionary<string, ModFx>> Fx = new(StringComparer.Ordinal);
+    /// <summary>调查员头像里脸的中心（占图宽、图高的比例）：牌桌左下角的横条按它裁。作者写 portraitFocus: [x, y]，不写按竖版半身像的常见位置。</summary>
+    public static readonly Dictionary<string, (float X, float Y)> PortraitFocus = new(StringComparer.Ordinal);
     public static readonly string[] FxTriggers = { "enter", "leave", "exhaust", "ready", "ability" };
     public static readonly string[] FxEffects = { "pulse", "ripple", "motes", "caption", "none" };
     const long FxSoundMax = 1 << 20;   // 一个音效文件最多 1 MB
@@ -272,7 +274,7 @@ public static class ModLoader
         if (host is null)
         {
             Error("this rules host has no mod support; mod cards are off");
-            cards.Clear(); Fronts.Clear(); Arts.Clear(); Fx.Clear(); Builds.Clear(); Costs.Clear(); AiHints.Clear(); CardPacks.Clear(); Endings.Clear();
+            cards.Clear(); Fronts.Clear(); Arts.Clear(); Fx.Clear(); PortraitFocus.Clear(); Builds.Clear(); Costs.Clear(); AiHints.Clear(); CardPacks.Clear(); Endings.Clear();
             for (int i = 0; i < Packs.Count; i++) if (Packs[i].State == "on") Packs[i] = Packs[i] with { State = "error", Error = "this rules host has no mod support" };
             return;
         }
@@ -319,7 +321,7 @@ public static class ModLoader
                     or "location" or "act" or "agenda" or "story" or "encounterasset" or "investigator"))
                     return Lang.T("规则核心不支持卡牌“{0}”的类型（{1}）", code, type);
                 if (type.Equals("investigator", StringComparison.OrdinalIgnoreCase) && card["meta"] is JsonObject inv)
-                    foreach (var key in new[] { "immunePhysicalTrauma", "immuneMentalTrauma", "immuneDeath", "immuneInsanity" })
+                    foreach (var key in new[] { "immunePhysicalTrauma", "immuneMentalTrauma", "immuneDeath", "immuneInsanity", "noBasicWeakness" })
                         if (inv.TryGetPropertyValue(key, out var immune) &&
                             (immune is not JsonValue b || !b.TryGetValue<bool>(out _)))
                             return Lang.T("卡牌“{0}”的格式不对", code);
@@ -495,6 +497,7 @@ public static class ModLoader
         var fronts = new List<JsonNode>();
         var arts = new List<(string Code, string File)>();
         var fxs = new List<(string Code, Dictionary<string, ModFx> Fx)>();
+        var faces = new List<(string Code, float X, float Y)>();
         var builds = new List<string>();
         var costs = new List<(string Code, int? Cost, string[] Skills)>();
         var hints = new List<(string Code, JsonObject Hint)>();
@@ -545,9 +548,14 @@ public static class ModLoader
             // 双面卡的背面（地点未揭示面、场景 / 密谋 B 面）：卡图键是「卡号 + b」，同官方自制卡
             if ((string?)card["artBack"] is { } artBack) arts.Add((code + "b", Path.GetFullPath(Path.Combine(dir, artBack))));
             // 调查员的整张头像小卡（同 assets/ui/mini 的竖版小卡）：卡图键「portrait:卡号」；不写就从卡图上裁
-            if ((string?)card["portrait"] is { } portrait) arts.Add(("portrait:" + code, Path.GetFullPath(Path.Combine(dir, portrait))));
+            if ((string?)card["portrait"] is { } portrait)
+            {
+                arts.Add(("portrait:" + code, Path.GetFullPath(Path.Combine(dir, portrait))));
+                float At(int i, float usual) => card["portraitFocus"] is JsonArray { Count: 2 } at && at[i] is JsonValue v && v.TryGetValue(out double d) ? (float)Math.Clamp(d, 0, 1) : usual;
+                faces.Add((code, At(0, 0.5f), At(1, 0.25f)));
+            }
             var forCore = card.DeepClone().AsObject();
-            forCore.Remove("front");
+            forCore.Remove("front"); forCore.Remove("portraitFocus");
             forCore.Remove("build");
             if (card["fx"] is JsonObject fxNode) { fxs.Add((code, ParseFx(fxNode, dir, code))); forCore.Remove("fx"); }   // 只给前端，不交核心
             coreCards.Add(forCore);
@@ -623,6 +631,7 @@ public static class ModLoader
         }
         foreach (var (code, file) in arts) Arts[code] = file;
         foreach (var (code, fx) in fxs) if (fx.Count > 0) Fx[code] = fx;
+        foreach (var (code, x, y) in faces) PortraitFocus[code] = (x, y);
         Builds.AddRange(builds);
         Scenarios.AddRange(scenarios);
         foreach (var (k, f) in endings) Endings[k] = f;

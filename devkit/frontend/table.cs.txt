@@ -13,3 +13,22 @@ string hk = "hand:" + hunch[0].Id, hcode = hunch[0].Code;
                 top.OnClick = () => ActOn(hk, top, hcode);
                 hp.AddChild(top); top.Position = new Vector2(0, 14);
                 Anchor(hk, top);
+
+// hooks-v5
+        var named = m.NamedDecks(me).ToList();
+        if (named.Count > 0)
+        {
+            var row = new Control { MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2((pileW + 26) * (named.Count + (hunchPile is null ? 0 : 1)) - 26, 120) };
+            for (int i = 0; i < named.Count; i++)
+            {
+                string label = named[i].Name.StartsWith('$') ? S.Locale.Text(named[i].Name) : named[i].Name;
+                var np = new Control { MouseFilter = MouseFilterEnum.Pass, TooltipText = $"{label} {named[i].Count}", CustomMinimumSize = new Vector2(pileW, 120), Size = new Vector2(pileW, 120) };
+                for (int k = Math.Min(2, named[i].Count / 4); k >= 0 && named[i].Count > 0; k--)
+                { var back = RoundedBack(new Vector2(pileW, pileH)); back.Position = new Vector2(k * 3, 14 - k * 3); np.AddChild(back); }
+                np.AddChild(PileEdge(new Rect2(0, 14, pileW, pileH)));
+                np.AddChild(PileLabel($"{label} {named[i].Count}", 112));
+                row.AddChild(np); np.Position = new Vector2(i * (pileW + 26), 0);
+            }
+            if (hunchPile is not null) { zone.RemoveChild(hunchPile); row.AddChild(hunchPile); hunchPile.Position = new Vector2(named.Count * (pileW + 26), 0); }
+            zone.AddChild(row); row.Position = deck.Position - new Vector2(row.CustomMinimumSize.X + 26, 0); hunchPile = row;
+        }

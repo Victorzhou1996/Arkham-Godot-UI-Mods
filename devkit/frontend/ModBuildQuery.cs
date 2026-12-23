@@ -10,6 +10,30 @@ internal static class ModBuildQuery
 {
     public static Func<JsonObject, bool> Compile(string query) => new Parser(query).Parse();
 
+    // Customizable cards (hooks-v5): which upgrade boxes make the card match once every mark of the box is filled.
+    // The box's wording counts as text on the card from then on, never before. Empty when the unmarked card matches already.
+    public static int[] CustomizedMatches(Func<JsonObject, bool> matches, JsonObject card)
+    {
+        if (card["customization_options"] is not JsonArray { Count: > 0 } options) return [];
+        // Lines go by box number. A translation that dropped a line would name the wrong box, so it is left out.
+        string[] Lines(string key) => (Str(card[key]) ?? "").Split('\n') is var lines && lines.Length == options.Count ? lines : [];
+        var sources = new[]
+        {
+            (Face: "text", Change: Lines("customization_change"), Sheet: Lines("customization_text")),
+            (Face: "real_text", Change: Lines("real_customization_change"), Sheet: Lines("real_customization_text"))
+        };
+        var found = new List<int>();
+        for (int i = 0; i < options.Count; i++)
+        {
+            var filled = card.DeepClone().AsObject();
+            foreach (var (face, change, sheet) in sources)
+                filled[face] = string.Join('\n', new[] { Str(card[face]), change.ElementAtOrDefault(i), sheet.ElementAtOrDefault(i) }
+                    .Where(s => !string.IsNullOrWhiteSpace(s)));
+            if (matches(filled)) found.Add(i);
+        }
+        return [.. found];
+    }
+
     enum Kind { String, Multi, Text, Number, Icons, Boolean }
     sealed record Field(Kind Kind, params string[] Keys);
 

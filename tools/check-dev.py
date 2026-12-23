@@ -1,7 +1,7 @@
 """Offline manifest checks for development packs. Needs Python 3 and jsonschema."""
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
 
 from jsonschema import Draft7Validator
@@ -12,6 +12,68 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+# Keep these names aligned with devkit/frontend/ModRulesV1.cs. Explicit
+# requiresFeatures is still needed for dynamic results and changed semantics.
+V4_TAGS = {
+    "SkillTestAdvantage", "SkillTestDisadvantage", "SkillTestHasAdvantage",
+    "SkillTestHasDisadvantage", "ConcentrationLimit", "ConcentrationNoDoubleNegative",
+    "SkipConcentrationTest", "ConcentrationTest", "ConcentrationCard", "CardsEnterDeck",
+    "ShufflesDiscardIntoDeck", "AddsChaosTokens", "ShuffleDiscardOnlyAbove",
+    "SkillValueNotReducedBelow", "CardSkillModifiersApplyToSkill",
+}
+V4_READS = {
+    "event": ("EventOwner", "EventController", "EventCard"),
+    "card": ("liveIcons", "fight", "evade", "health"),
+    "treachery": ("TreacheryCardsUnderneath", "TreacheryOwner", "TreacheryCard"),
+    "chaosToken": ("tokenValue",),
+}
+V5_TAGS = {"RemoveFromGameInsteadOfExile", "HealthNotReducedBelow",
+           "SanityNotReducedBelow", "CardIsRemovedFromGame"}
+V5_KEYS = {"cancelInvestigatorDefeat", "changeSpawnLocation", "_interlude", "later",
+           "again", "buildDeck", "namedDeck", "giveCards", "gainXp", "spendXp",
+           "remember", "remembered", "noBasicWeakness"}
+
+
+def rule_features(node):
+    if isinstance(node, list):
+        for item in node:
+            yield from rule_features(item)
+    elif isinstance(node, dict):
+        tag, kind, field = node.get("tag"), node.get("kind"), node.get("get")
+        if isinstance(tag, str) and tag in V4_TAGS:
+            yield "hooks-v4"
+        if isinstance(kind, str) and isinstance(field, str) and (
+                field in V4_READS.get(kind, ()) or
+                kind in ("enemy", "event", "investigator", "location", "treachery") and field.startswith("token:")):
+            yield "hooks-v4"
+        if (node.get("skillTest") == "sourceCard" or node.get("completedScenarios") is True
+                or node.get("encounterDeck") is True or ("each" in node and "eachLet" in node)
+                or (tag == "ScenarioModifierValue" and isinstance(node.get("contents"), list)
+                    and node["contents"][:1] == ["advantageMayResolve"])):
+            yield "hooks-v4"
+        draw, choose = node.get("draw"), node.get("chooseFrom")
+        if (V5_KEYS.intersection(node) or field == "availableXp"
+                or isinstance(draw, dict) and "from" in draw
+                or isinstance(choose, dict) and ("show" in choose or "amount" in choose)):
+            yield "hooks-v5"
+        for child in node.values():
+            yield from rule_features(child)
+    elif isinstance(node, str) and node in V5_TAGS:
+        yield "hooks-v5"
+
+
+def local_file(root, name):
+    # Interpret Windows separators and drive paths consistently on every host.
+    name = name.replace("\\", "/")
+    if not name or PureWindowsPath(name).anchor or ":" in name or ".." in name.split("/"):
+        return False
+    try:
+        file = (root / name).resolve()
+        return root in file.parents and file.is_file() and file.stat().st_size > 0
+    except (OSError, RuntimeError, ValueError):
+        return False
 
 
 def check(path, pack, features, schema):
@@ -26,11 +88,9 @@ def check(path, pack, features, schema):
         return errors
     required = set(pack.get("requiresFeatures", []))
     module = pack.get("wasm")
-    if module:
-        parent = path.parent.resolve()
-        file = (parent / module).resolve()
-        if parent not in file.parents or not file.is_file():
-            errors.append("$.wasm expected an existing module in the pack")
+    parent = path.parent.resolve()
+    if "wasm" in pack and not local_file(parent, module):
+        errors.append("$.wasm expected an existing module in the pack")
 
     def visit(value, at, card):
         if isinstance(value, list):
@@ -59,6 +119,32 @@ def check(path, pack, features, schema):
             errors.append(at + " duplicate code")
         seen.add(code)
         meta = card.get("meta", {})
+        if "script" in card and not local_file(parent, card["script"]):
+            errors.append(at + ".script expected a nonempty file inside the pack")
+        required.update(rule_features(meta))
+        if "concentration" in meta:
+            required.add("hooks-v4")
+            if card.get("kind") != "json" or card.get("type") not in ("asset", "event"):
+                errors.append(at + ".meta.concentration needs a JSON asset or event")
+        for side in ("front", "catalog", "build"):
+            face = card.get(side)
+            if not isinstance(face, dict):
+                continue
+            req = face.get("deck_requirements")
+            if isinstance(req, dict) and "uncounted" in req:
+                required.add("hooks-v4")
+                validate(req["uncounted"], schema["definitions"]["uncounted"], at + "." + side + ".deck_requirements.uncounted")
+            rows = face.get("deck_options")
+            if isinstance(rows, list):
+                for j, row in enumerate(rows):
+                    if isinstance(row, dict) and "levelPerXp" in row:
+                        required.add("hooks-v4")
+                        key = f"{at}.{side}.deck_options[{j}].levelPerXp"
+                        level = row.get("level")
+                        if (type(row["levelPerXp"]) is not int or not 1 <= row["levelPerXp"] <= 50
+                                or not isinstance(level, dict) or type(level.get("max")) is not int
+                                or "base_level" in row):
+                            errors.append(key + " needs 1..50 and level.max without base_level")
         if "extraDeck" in meta:
             required.add("hooks-v3")
             if card.get("kind") != "json" or card.get("type") != "investigator" or not all(

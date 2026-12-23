@@ -44,3 +44,37 @@ function validateExtras(s: BuildState, deck: ResolvedDeck, result: DeckValidatio
   if (invalid.length) errors.push({ type: "INVALID_MOD_EXTRA_DECK", details: invalid } as never);
   return { valid: errors.length === 0, errors };
 }
+
+// hooks-v4
+// A Mod investigator's access that grows with the campaign (hooks-v4): a deck option with levelPerXp raises its
+// level.max by one for every that much experience earned so far, never past 5 — the same row the rules core rewrites
+// (Native/DeckBuild/Validate.hs applyEarnedXp). The investigator's card itself is rewritten, so the card list, the
+// upgrade versions and the validation all read one range. 0 = as printed.
+type GrowingOption = { level?: { min: number; max: number } | null; levelPerXp?: number; printedMaxLevel?: number };
+function setEarnedXp(xp: number, only?: string) {
+  const { metadata } = useStore.getState();
+  const changed: Record<string, Card> = {};
+  for (const [code, card] of only ? [[only, metadata.cards[only]] as const] : Object.entries(metadata.cards)) {
+    const rows = card?.deck_options as GrowingOption[] | null | undefined;
+    if (!rows?.some((o) => o.levelPerXp && o.level)) continue;
+    const next = rows.map((o) => {
+      if (!o.levelPerXp || !o.level) return o;
+      const printed = o.printedMaxLevel ?? o.level.max;
+      const max = Math.max(printed, Math.min(5, printed + Math.floor(Math.max(0, xp) / o.levelPerXp)));
+      return { ...o, printedMaxLevel: printed, level: { ...o.level, max } };
+    });
+    if (next.some((o, i) => o.level?.max !== rows[i].level?.max)) changed[code] = { ...card, deck_options: next } as Card;
+  }
+  if (Object.keys(changed).length)
+    useStore.setState((prev) => ({ metadata: { ...prev.metadata, cards: { ...prev.metadata.cards, ...changed } } }) as never);
+}
+
+// The experience a deck holds counts as earned: a standalone deck, or one a campaign is started with, has no campaign to
+// read it from. In an upgrade session the campaign's own total counts when it is more. The rules core takes the same
+// maximum (Validate.hs validateCampaignWith). Called before anything that reads the investigator's access.
+let campaignEarned = 0;
+function useDeckXp(r: ResolvedDeck | undefined) {
+  const card = r?.investigatorBack.card;
+  if ((card?.deck_options as GrowingOption[] | null | undefined)?.some((o) => o.levelPerXp))
+    setEarnedXp(Math.max(campaignEarned, r!.stats?.xpRequired ?? 0), card!.code);
+}

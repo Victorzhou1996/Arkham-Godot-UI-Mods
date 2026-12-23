@@ -1,0 +1,86 @@
+{
+  "id": "demostay",
+  "version": "1",
+  "api": 2,
+  "requiresFeatures": ["hooks-v1", "hooks-v5"],
+  "name": {"zh": "取消击败示例", "en": "Cancel Defeat"},
+  "about": {"zh": "[reaction]当你将被击败时：取消这次击败。承受1点肉体创伤。直到本轮结束，你的剩余生命和神智都不会因伤害和恐惧降至1点以下。", "en": "[reaction] When you would be defeated: Cancel that defeat. Suffer 1 physical trauma. Until the end of the round, damage and horror cannot reduce your remaining health or sanity below 1."},
+  "cards": [
+    {
+      "code": ":demostay:001",
+      "name": "Fractured Talisman",
+      "kind": "json",
+      "type": "asset",
+      "def": {
+        "classSymbols": ["Neutral"],
+        "cardTraits": ["Item"],
+        "level": 0,
+        "cost": {"tag": "StaticCost", "contents": 1}
+      },
+      "meta": {
+        "_abilities": [
+          {
+            "type": {
+              "tag": "ReactionAbility",
+              "window": {"tag": "InvestigatorWouldBeDefeated", "contents": ["When", {"tag": "ByAny"}, {"tag": "You"}]},
+              "cost": {"tag": "Free"}
+            },
+            "criteria": {"tag": "Criteria", "contents": [{"tag": "ControlsThis"}]},
+            "steps": [
+              {"cancelInvestigatorDefeat": "$iid"},
+              {"push": {"tag": "SufferTrauma", "contents": ["$iid", 1, 0]}},
+              {
+                "windowModifier": {
+                  "window": {"tag": "EffectRoundWindow"},
+                  "target": {"tag": "InvestigatorTarget", "contents": "$iid"},
+                  "modifiers": [
+                    {"tag": "HealthNotReducedBelow", "contents": 1},
+                    {"tag": "SanityNotReducedBelow", "contents": 1}
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "front": {
+        "code": ":demostay:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demostay",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "断裂护符",
+        "real_name": "Fractured Talisman",
+        "type_name": "支援",
+        "faction_name": "中立",
+        "pack_name": "取消击败示例",
+        "traits": "道具",
+        "real_traits": "Item.",
+        "text": "[reaction]当你将被击败时：取消这次击败。承受1点肉体创伤。直到本轮结束，你的剩余生命和神智都不会因伤害和恐惧降至1点以下。",
+        "real_text": "[reaction] When you would be defeated: Cancel that defeat. Suffer 1 physical trauma. Until the end of the round, damage and horror cannot reduce your remaining health or sanity below 1.",
+        "aliases": ["c:demostay:001"]
+      },
+      "catalog": {
+        "code": ":demostay:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demostay",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "Fractured Talisman",
+        "real_name": "Fractured Talisman",
+        "traits": "Item.",
+        "text": "[reaction] When you would be defeated: Cancel that defeat. Suffer 1 physical trauma. Until the end of the round, damage and horror cannot reduce your remaining health or sanity below 1.",
+        "official": false,
+        "encounter_code": null
+      }
+    }
+  ]
+}

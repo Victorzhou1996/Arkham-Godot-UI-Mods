@@ -2,6 +2,23 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## 1.0.4 · Mod 开发工具（2026-12-24）
+
+[下载 Windows x64 规则核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-1.0.4/arkham_core.dll) · [获取同版工具源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4) · [作者指南](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/blob/devkit-1.0.4/docs/dev/README.md)
+
+本次提供与游戏 1.0.4 配套的开发工具。使用 `api: 2`，按需声明 `requiresFeatures`。原有包不必为这次更新改写。请将 DLL 放到**同版工具**的 `devkit/runtime/`，不要覆盖游戏文件。使用 .NET 8 SDK 和 64 位 Python 3.10+ 在仓库根目录运行 `python -B devkit/verify.py examples`。
+
+- **hooks-v4** 支持优势与劣势、专注、随经验提高可选等级、不占牌组张数、入牌库和混乱袋时机等。[调查优势示例](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4/examples/hooks-v4)
+- **hooks-v5** 支持取消击败、生命和神智保底、改变敌人生成地点、放逐改移除、禁止基础弱点、幕间花费经验、独立牌组、跨局记录、限定经验、本局交换卡牌，以及按定制和禁卡表文字筛卡。[免于击败示例](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4/examples/hooks-v5)
+- **前端** 支持自制调查员平行正背面及头像裁切焦点 `portraitFocus`。构造器速查更新到 655 个消息、485 个修正。
+- **离线检查** 合入 [PR #1](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/pull/1) 的多包 ID 和卡号查重。新增脚本文件、头像及新版功能检查。静态检查通过后仍要验证真实加载和局内结算。
+
+核心标识为 `f7f8304f`。附件大小为 484,326,400 字节，SHA-256 为 `cfa9a8493ae6237e5756273d94d65227562919a5752feb4f48ebe3bb1ef374b5`。
+
+## 1.0.3 · 正式版
+
+正式版已支持同卡 JSON 与 Wasm、BuildQL、hooks-v1 至 v3 的组牌和调查员规则。原 dev-20261222.1 的版本号和下载保留供复现。开发工具版本与游戏版本请按对应说明配套使用。
+
 ## dev-20261222.1（开发版）
 
 保持接口 2。请使用配套开发版客户端与规则核心。旧包可继续使用，依赖下面功能的新包请保留 `dev:true`。正式版 1.0.2 不含这些扩展。

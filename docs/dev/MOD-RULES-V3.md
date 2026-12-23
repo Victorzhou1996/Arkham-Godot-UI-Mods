@@ -19,7 +19,7 @@
 | --- | --- |
 | `onResolvePlayerCard` | `alone:true` 为匹配的调查员添加 `AsIfAloneForPlayerCards`。玩家卡检查 `InvestigatorIsAlone` 时视为独处，玩家卡结算中按自己所在地点寻找调查员时只选到自己。实际位置不变，其他调查员的视角、遭遇卡和任意全局查询不因此隔离。 |
 | `onFightTreachery` | 为匹配的场上诡计添加 `FightableEncounterTreachery`。同地点调查员可使用基础战斗行动，成功弃置该诡计，失败保留。难度为 0 至 100 的整数，多项取最小值。范围限诡计，不能套到整副遭遇牌或随意使用武器能力。 |
-| `onEncounterTest` | `takeForOthers:true` 为匹配的调查员添加 `CanTakeEncounterTestForOthers`。遭遇诡计引发的非行动检定开始前，原检定者选自己照常检定，选他人则由对方检定。按检定失败者分配的后果随检定转移。打诡计的战斗检定仍由行动者执行。 |
+| `onEncounterTest` | `takeForOthers:true` 为匹配的调查员添加 `CanTakeEncounterTestForOthers`。遭遇诡计引发的非行动检定开始前，原检定者选自己照常检定，选他人则由对方检定。按检定失败者分配的后果随检定转移。要让失败后果仍归原调查员，在检定开始时给原调查员加本次检定的 `ResolvesFailedEffects` 修正。打诡计的战斗检定仍由行动者执行。 |
 | `extraDeck` | 仅用于带 front 和 catalog 的 JSON 调查员，声明一个额外牌库。与前三项并列写在 meta 中，不占用钩子或模块槽位。 |
 
 前三项可以使用原有的 `if`、`each`、`let` 和同包 `wasmCall`。调查员来源用 `$id` 指向自身。支援来源要按实际控制者选人。诡计匹配的是能被攻击的目标，授予范围会影响其他玩家。

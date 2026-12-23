@@ -6,9 +6,15 @@
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
 
-**开发版 dev-20261222.1** 的作者请从[开发版入口](docs/dev/README.md)开始，内含[调查员完整示例](examples/hooks-v3/manifest.json)、[同卡 JSON 与 Wasm](docs/dev/MOD-JSON-WASM.md)、[组牌与规则钩子](docs/dev/MOD-RULES-V1.md)及[本地检查工具](tools/check-dev.py)。开发版需要配套的客户端和核心。
+**面向游戏 1.0.4 的作者**，请从[作者指南](docs/dev/README.md)开始。[开发工具和 DLL 下载说明](devkit/README.md)包含从清单到核心登记的验证步骤。只安装玩家自制包时，使用游戏内的 ZIP 安装功能即可。
 
-以下为游戏 1.0.1 的原有说明。开发版与正式版独立编号，差异见[更新记录](CHANGELOG.md)。
+| 游戏版本 | 新增能力 | 示例 |
+| --- | --- | --- |
+| 1.0.3 | [同卡 JSON + Wasm](docs/dev/MOD-JSON-WASM.md)、BuildQL、hooks-v1 至 v3 | [额外牌库调查员](examples/hooks-v3/) |
+| 1.0.4 | [hooks-v4](docs/dev/MOD-RULES-V4.md) 的优势、专注和动态组牌等级 | [校准透镜](examples/hooks-v4/) |
+| 1.0.4 | [hooks-v5](docs/dev/MOD-RULES-V5.md) 的免于击败、幕间、独立牌组和跨局记录 | [断裂护符](examples/hooks-v5/) |
+
+新写法继续使用 `api: 2`。按包实际需要声明功能，详见[版本记录](CHANGELOG.md)。
 
 ---
 
@@ -125,6 +131,10 @@
 ---
 
 ## 6. 最近更新
+
+### 1.0.3 与 1.0.4
+
+[完整更新说明](CHANGELOG.md)列出版本差异。可先用 [check-dev.py](tools/check-dev.py) 把计划同时启用的包一起检查，再用配套的开发工具验证核心登记。
 
 ### 1.0.1
 
