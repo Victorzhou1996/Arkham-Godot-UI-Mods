@@ -14,10 +14,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def check(path, features):
-    pack = read(path)
-    schema = read(ROOT / "schemas/manifest.schema.json")
-    Draft7Validator.check_schema(schema)
+def check(path, pack, features, schema):
     errors = []
 
     def validate(obj, spec, at):
@@ -90,19 +87,49 @@ def check(path, features):
     return errors
 
 
+def check_manifests(paths, features):
+    schema = read(ROOT / "schemas/manifest.schema.json")
+    Draft7Validator.check_schema(schema)
+    errors = []
+    ids, codes = {}, {}
+    for path in paths:
+        prefix = f"{path}: " if len(paths) > 1 else ""
+        try:
+            pack = read(path)
+            local = check(path, pack, features, schema)
+        except (ValueError, OSError, RecursionError) as exc:
+            errors.append(prefix + str(exc))
+            continue
+        if local:
+            errors.extend(prefix + error for error in local)
+            continue
+
+        def record(index, key, field):
+            here = f"{path}: {field}"
+            if key in index:
+                errors.append(f"{here} duplicate {key!r}; first declared at {index[key]}")
+            else:
+                index[key] = here
+
+        record(ids, pack["id"], "$.id")
+        for i, card in enumerate(pack["cards"]):
+            record(codes, card["code"], f"$.cards[{i}].code")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path)
+    parser.add_argument("manifest", type=Path, nargs="+", help="Manifests to check together")
     parser.add_argument("--core-json", type=Path, help="Check detected feature names against this core.json")
     args = parser.parse_args()
     try:
         features = set(read(args.core_json).get("modFeatures", [])) if args.core_json else None
-        errors = check(args.manifest, features)
+        errors = check_manifests(args.manifest, features)
     except (ValueError, OSError, RecursionError) as exc:
         sys.exit(str(exc))
     if errors:
         sys.exit("\n".join(errors))
-    print("PASS manifest structure and local references", args.manifest)
+    print("PASS manifest structure and local references", *args.manifest)
 
 
 if __name__ == "__main__":
