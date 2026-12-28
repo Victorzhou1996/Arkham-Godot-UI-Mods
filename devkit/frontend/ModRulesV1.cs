@@ -217,7 +217,7 @@ internal static class ModRulesV1
         void Require(string feature, string path)
         {
             if (feature == Options) feature = "hooks-v6";
-            if (feature is not ("buildql-v1" or "hooks-v1" or "hooks-v2" or "hooks-v3" or "hooks-v4" or "hooks-v5" or "hooks-v6" or "hooks-v7" or "hooks-v8" or "hooks-v9" or "hooks-v10" or "hooks-v11" or "hooks-v12" or "hooks-v13" or "hooks-v14" or "hooks-v15" or "hooks-v16" or "hooks-v17" or "hooks-v18" or "hooks-v19" or "hooks-v20" or "hooks-v21" or "hooks-v22" or "hooks-v23" or "hooks-v24" or "hooks-v25" or "hooks-v26" or "hooks-v27" or "hooks-v28" or "hooks-v29" or "hooks-v30" or "hooks-v31" or "hooks-v32" or "hooks-v33" or "hooks-v34" or "hooks-v35" or "hooks-v36" or "hooks-v37" or "hooks-v38" or "hooks-v39" or "hooks-v40" or "hooks-v41" or "hooks-v42" or "hooks-v43") || !features.Contains(feature))
+            if (feature is not ("buildql-v1" or "hooks-v1" or "hooks-v2" or "hooks-v3" or "hooks-v4" or "hooks-v5" or "hooks-v6" or "hooks-v7" or "hooks-v8" or "hooks-v9" or "hooks-v10" or "hooks-v11" or "hooks-v12" or "hooks-v13" or "hooks-v14" or "hooks-v15" or "hooks-v16" or "hooks-v17" or "hooks-v18" or "hooks-v19" or "hooks-v20" or "hooks-v21" or "hooks-v22" or "hooks-v23" or "hooks-v24" or "hooks-v25" or "hooks-v26" or "hooks-v27" or "hooks-v28" or "hooks-v29" or "hooks-v30" or "hooks-v31" or "hooks-v32" or "hooks-v33" or "hooks-v34" or "hooks-v35" or "hooks-v36" or "hooks-v37" or "hooks-v38" or "hooks-v39" or "hooks-v40" or "hooks-v41" or "hooks-v42" or "hooks-v43" or "hooks-v44") || !features.Contains(feature))
                 throw new InvalidDataException($"{path} 需要 {feature}，请使用支持此功能的开发版客户端和规则核心");
             if (manifest["api"] is not JsonValue v || !v.TryGetValue<int>(out int api) || api != 2)
                 throw new InvalidDataException($"{path} 使用 {feature} 需要在 manifest.json 中设置 api=2");
@@ -395,6 +395,15 @@ internal static class ModRulesV1
                 for (int i = 0; i < list41.Count; i++)
                     if (list41[i] is not JsonObject cost || string.IsNullOrWhiteSpace(Text(cost["tag"])))
                         throw new InvalidDataException($"{at}[{i}] 需要含 tag 的 Cost 对象");
+            }
+            if (Text(fields["tag"]) == "ScenarioModifierValue" && fields["contents"] is JsonArray { Count: > 0 } link &&
+                Text(link[0]) is "assignDirectDamageToInvestigator" or "assignDirectHorrorToInvestigator")
+            {
+                Require("hooks-v44", path);
+                if (requirements is not JsonArray flags44 || !flags44.Any(f => Text(f) == "hooks-v44"))
+                    throw new InvalidDataException($"{path} 请在 requiresFeatures 中声明 hooks-v44");
+                if (link.Count != 2 || string.IsNullOrWhiteSpace(Text(link[1])))
+                    throw new InvalidDataException($"{path} 直接伤害或恐惧的分配对象需要调查员 ID");
             }
             if (Text(fields["tag"]) == "ScenarioModifier" && Text(fields["contents"]) == "batchEnemyDiscard")
                 Require43(path);

@@ -122,6 +122,11 @@ def check(path, pack, features, schema):
             if card.get("type") != "asset":
                 errors.append(at + " needs an asset as the provider")
         contents = value.get("contents")
+        if (tag == "ScenarioModifierValue" and isinstance(contents, list) and contents
+                and contents[0] in ("assignDirectDamageToInvestigator", "assignDirectHorrorToInvestigator")):
+            need("hooks-v44")
+            if len(contents) != 2 or not isinstance(contents[1], str) or not contents[1].strip():
+                errors.append(at + ".contents expected a nonempty investigator ID or binding")
         if tag == "ScenarioModifier" and contents == "batchEnemyDiscard":
             need("hooks-v43")
         if tag == "ScenarioModifierValue" and isinstance(contents, list) and contents[:1] == ["printedAbilityUses"]:

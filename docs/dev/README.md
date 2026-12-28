@@ -1,4 +1,4 @@
-# Mod 作者指南 · devkit-20261228.2
+# Mod 作者指南 · devkit-20261228.3
 
 开发版与正式版独立编号。这里提供 Mod 文档、示例、SDK 源码和自检工具，不含游戏本体。模式仍为 `api: 2`。使用前请核对[devkit 目录](../../devkit/)中的开发版本说明及本机 `runtime/core.json`。搭配相同版本的前端、卡表和规则核心。旧前端可能跳过新字段，单独替换规则 DLL 无法验证工坊、加载器和牌桌。
 
@@ -6,12 +6,13 @@
 
 ## 新增写法
 
+- [直接伤害和直接恐惧](MOD-DIRECT-ASSIGNMENT.md)介绍 hooks-v44。[安全绳示例](../../examples/hooks-v44/)演示如何让同地的其他调查员承担直接伤害或直接恐惧。
 - [共享使用标记与敌人弃置替代](MOD-PRINTED-ABILITY-USES.md)介绍 hooks-v43。[两张支援示例](../../examples/hooks-v43/)演示怎样让一张支援支付另一张支援的充能费用。
 - [按密谋读取毁灭](MOD-AGENDA-TOTALS.md)和[支援动态计数](MOD-DISPLAY-COUNTER.md)说明怎么区分实际总数、非密谋贡献和卡面显示值。
 - [组牌职阶复用](MOD-FACTION-REF.md)演示如何用 hooks-v42 让多个等级范围共用一次选择并分别限张。
 - [打出条件](MOD-PLAY-CRITERIA.md)和[同地人数测试包](../../examples/hooks-v41/)演示如何在卡牌自己的 `def.criteria` 中写“同地至少三人”。新写法需要 hooks-v41。
 - [视为已支付](MOD-TREAT-COSTS-AS-PAID.md)说明调查员的每轮次数、旧印追加和支付记录。调查员入口使用 hooks-v40，每条能力的 `additionalCosts` 使用 hooks-v41。
-- 这个工具的功能清单从 hooks-v1 到 hooks-v43。旧文档及构造器表保留原版本范围，未列出所有中间版本的字段。按[更新记录](../../CHANGELOG.md)核对新旧版本，离线脚本仅做部分静态检查。
+- 这个工具的功能清单从 hooks-v1 到 hooks-v44。旧文档及构造器表保留原版本范围，未列出所有中间版本的字段。按[更新记录](../../CHANGELOG.md)核对新旧版本，离线脚本仅做部分静态检查。
 
 ## 可以从原版玩家卡导出能力吗？
 
@@ -48,7 +49,7 @@
 ```sh
 python3 -m pip install "jsonschema>=4.10"
 python3 tools/check-dev.py examples/hooks-v3/manifest.json
-python3 tools/check-dev.py examples/hooks-v3/manifest.json examples/hooks-v4/manifest.json examples/hooks-v5/manifest.json examples/hooks-v41/manifest.json examples/hooks-v43/manifest.json --core-json devkit/runtime/core.json
+python3 tools/check-dev.py examples/hooks-v3/manifest.json examples/hooks-v4/manifest.json examples/hooks-v5/manifest.json examples/hooks-v41/manifest.json examples/hooks-v43/manifest.json examples/hooks-v44/manifest.json --core-json devkit/runtime/core.json
 ```
 
 第一条检查命令应显示 PASS。第二条联查示例及工具附带的功能清单。验证旧核心时换成其描述文件。校验范围包括[清单结构](../../schemas/manifest.schema.json)、同包 JS 和 Wasm 文件是否存在且非空、卡号重复和部分新字段。源码仓不带编译后的 Wasm，请先按 SDK 说明编译。工具不执行 BuildQL，不判断所有匹配器和 JSON 消息的合法性。最终以配套客户端的安装预览、组牌校验和实际对局为准。

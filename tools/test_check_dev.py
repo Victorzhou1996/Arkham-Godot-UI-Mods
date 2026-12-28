@@ -85,7 +85,7 @@ class ManifestChecks(unittest.TestCase):
             card = dict(kind="json", type="asset", meta=meta)
             self.assertIn(version, str(self.checked(card, old)))
             self.assertFalse(self.checked(card, old | {version}, requiresFeatures=[version]))
-        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v44"]))
+        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v45"]))
 
     def test_share_printed_uses(self):
         hook = dict(hook="onSharePrintedUses", kind="asset", matcher=dict(tag="AnyAsset"), useType="Charge")
@@ -112,6 +112,18 @@ class ManifestChecks(unittest.TestCase):
             self.assertFalse(self.checked(card, requiresFeatures=["hooks-v43"]))
         mod["contents"][1] = "Damage"
         self.assertTrue(self.checked(card, requiresFeatures=["hooks-v43"]))
+
+    def test_v44_direct_assignment(self):
+        for key in ("assignDirectDamageToInvestigator", "assignDirectHorrorToInvestigator"):
+            mod = dict(tag="ScenarioModifierValue", contents=[key, "$each"])
+            card = dict(kind="json", type="asset", meta={"_modifiers": [dict(modifiers=[mod])]})
+            flags = ["hooks-v1", "hooks-v44"]
+            self.assertIn("hooks-v44", str(self.checked(card)))
+            self.assertIn("hooks-v44", str(self.checked(card, {"hooks-v1"}, requiresFeatures=flags)))
+            self.assertFalse(self.checked(card, set(flags), requiresFeatures=flags))
+            for tail in ([], [""], [" "], [None], [7], [False], [{}], ["$each", 2]):
+                mod["contents"] = [key, *tail]
+                self.assertTrue(self.checked(card, set(flags), requiresFeatures=flags), tail)
 
     def test_faction_reference(self):
         rows = [dict(faction_ref="faction_selected", level=dict(min=3, max=5), limit=5),
@@ -158,6 +170,6 @@ class ManifestChecks(unittest.TestCase):
     def test_new_examples(self):
         root = Path(__file__).resolve().parents[1]
         samples = sorted((root / "examples").glob("*/manifest.json"))
-        self.assertTrue({"hooks-v4", "hooks-v5", "hooks-v43"} <= {p.parent.name for p in samples})
+        self.assertTrue({"hooks-v4", "hooks-v5", "hooks-v43", "hooks-v44"} <= {p.parent.name for p in samples})
         result = self.run_check(*samples, "--core-json", root / "devkit/runtime/core.json")
         self.assertEqual(result.returncode, 0, result.stderr)

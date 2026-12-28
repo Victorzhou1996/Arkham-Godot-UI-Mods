@@ -1,0 +1,125 @@
+{
+  "id": "demorelay",
+  "version": "1",
+  "api": 2,
+  "dev": true,
+  "requiresFeatures": [
+    "hooks-v1",
+    "hooks-v44"
+  ],
+  "name": {
+    "zh": "直接伤害与恐惧分配示例",
+    "en": "Direct Assignment"
+  },
+  "cards": [
+    {
+      "code": ":demorelay:001",
+      "name": "Safety Line",
+      "kind": "json",
+      "type": "asset",
+      "def": {
+        "classSymbols": [
+          "Neutral"
+        ],
+        "cardTraits": [
+          "Item"
+        ],
+        "cost": {
+          "tag": "StaticCost",
+          "contents": 1
+        },
+        "level": 0,
+        "deckLimit": 1
+      },
+      "meta": {
+        "_modifiers": [
+          {
+            "kind": "investigator",
+            "matcher": {
+              "tag": "InvestigatorWithId",
+              "contents": "$controller"
+            },
+            "each": {
+              "kind": "investigator",
+              "matcher": {
+                "tag": "InvestigatorMatches",
+                "contents": [
+                  {
+                    "tag": "NotInvestigator",
+                    "contents": {
+                      "tag": "InvestigatorWithId",
+                      "contents": "$controller"
+                    }
+                  },
+                  {
+                    "tag": "InvestigatorAt",
+                    "contents": {
+                      "tag": "LocationWithInvestigator",
+                      "contents": {
+                        "tag": "InvestigatorWithId",
+                        "contents": "$controller"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": [
+              {
+                "tag": "ScenarioModifierValue",
+                "contents": [
+                  "assignDirectDamageToInvestigator",
+                  "$each"
+                ]
+              },
+              {
+                "tag": "ScenarioModifierValue",
+                "contents": [
+                  "assignDirectHorrorToInvestigator",
+                  "$each"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "front": {
+        "code": ":demorelay:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demorelay",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Safety Line",
+        "name": "安全绳",
+        "text": "你可以将直接伤害或直接恐惧分配给你所在地点的其他调查员。",
+        "real_text": "You may assign direct damage or direct horror to another investigator at your location.",
+        "traits": "道具",
+        "real_traits": "Item.",
+        "aliases": [
+          "c:demorelay:001"
+        ]
+      },
+      "catalog": {
+        "code": ":demorelay:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "demorelay",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Safety Line",
+        "name": "Safety Line",
+        "text": "You may assign direct damage or direct horror to another investigator at your location.",
+        "traits": "Item.",
+        "official": false,
+        "encounter_code": null
+      }
+    }
+  ]
+}

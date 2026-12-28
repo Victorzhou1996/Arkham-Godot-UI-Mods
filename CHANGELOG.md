@@ -2,6 +2,18 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## devkit-20261228.3 · 直接伤害与直接恐惧的分配
+
+[Windows x64 核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.3/arkham_core.dll) · [同版源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-20261228.3) · [验证方法](devkit/README.md)
+
+本次开发工具预发布新增 **hooks-v44**，继续使用 `api: 2`。请将加载器、规则核心和 `core.json` 配套使用，并保留正式游戏的安装目录。
+
+- 新增 `assignDirectDamageToInvestigator` 和 `assignDirectHorrorToInvestigator`。作者可以分别指定哪些调查员能承受直接伤害或直接恐惧。普通分配与创伤规则保持不变。
+- [作者说明](docs/dev/MOD-DIRECT-ASSIGNMENT.md)和[安全绳示例](examples/hooks-v44/manifest.json)演示同地限制、目标绑定和两类修正的独立使用。
+- 清单校验和加载器会检查显式声明、兼容性及接收者参数。项目仍可使用 [hooks-v43 共享使用标记与敌人弃置替代](docs/dev/MOD-PRINTED-ABILITY-USES.md)。
+
+核心标识为 `b73f0b66`。唯一附件是 Windows x64 的 `arkham_core.dll`，487,319,040 字节，SHA-256 为 `d430d4d26792778aa8b9a399975880280f0adc5de1f949fbfd8628f86bc64f5f`。
+
 ## devkit-20261228.2 · 支援共享标记与敌人弃置替代
 
 [Windows x64 核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.2/arkham_core.dll) · [同版源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-20261228.2) · [验证方法](devkit/README.md)

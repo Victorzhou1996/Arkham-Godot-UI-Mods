@@ -32,7 +32,7 @@
       "description": "Use api 2. Features beyond hooks-v5 require a matching newer client and core.json.",
       "type": "array",
       "items": { "enum": ["buildql-v1", "hooks-v1", "hooks-v2", "hooks-v3", "hooks-v4", "hooks-v5",
-        "hooks-v6", "hooks-v7", "hooks-v8", "hooks-v9", "hooks-v10", "hooks-v11", "hooks-v12", "hooks-v13", "hooks-v14", "hooks-v15", "hooks-v16", "hooks-v17", "hooks-v18", "hooks-v19", "hooks-v20", "hooks-v21", "hooks-v22", "hooks-v23", "hooks-v24", "hooks-v25", "hooks-v26", "hooks-v27", "hooks-v28", "hooks-v29", "hooks-v30", "hooks-v31", "hooks-v32", "hooks-v33", "hooks-v34", "hooks-v35", "hooks-v36", "hooks-v37", "hooks-v38", "hooks-v39", "hooks-v40", "hooks-v41", "hooks-v42", "hooks-v43"] }
+        "hooks-v6", "hooks-v7", "hooks-v8", "hooks-v9", "hooks-v10", "hooks-v11", "hooks-v12", "hooks-v13", "hooks-v14", "hooks-v15", "hooks-v16", "hooks-v17", "hooks-v18", "hooks-v19", "hooks-v20", "hooks-v21", "hooks-v22", "hooks-v23", "hooks-v24", "hooks-v25", "hooks-v26", "hooks-v27", "hooks-v28", "hooks-v29", "hooks-v30", "hooks-v31", "hooks-v32", "hooks-v33", "hooks-v34", "hooks-v35", "hooks-v36", "hooks-v37", "hooks-v38", "hooks-v39", "hooks-v40", "hooks-v41", "hooks-v42", "hooks-v43", "hooks-v44"] }
     },
     "name": {
       "description": "Display name of the pack (Mod page, card filter).",
