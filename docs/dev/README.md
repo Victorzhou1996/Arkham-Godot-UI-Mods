@@ -9,7 +9,11 @@
 - [组牌职阶复用](MOD-FACTION-REF.md)演示如何用 hooks-v42 让多个等级范围共用一次选择并分别限张。
 - [打出条件](MOD-PLAY-CRITERIA.md)和[同地人数测试包](../../examples/hooks-v41/)演示如何在卡牌自己的 `def.criteria` 中写“同地至少三人”。新写法需要 hooks-v41。
 - [视为已支付](MOD-TREAT-COSTS-AS-PAID.md)说明调查员的每轮次数、旧印追加和支付记录。调查员入口使用 hooks-v40，每条能力的 `additionalCosts` 使用 hooks-v41。
-- 这个工具的功能清单从 hooks-v1 到 hooks-v41。旧文档及构造器表保留原版本范围，未列出所有中间版本的字段。按[更新记录](../../CHANGELOG.md)核对新旧版本，离线脚本仅做部分静态检查。
+- 这个工具的功能清单从 hooks-v1 到 hooks-v42。旧文档及构造器表保留原版本范围，未列出所有中间版本的字段。按[更新记录](../../CHANGELOG.md)核对新旧版本，离线脚本仅做部分静态检查。
+
+## 可以从原版玩家卡导出能力吗？
+
+原版玩家卡的能力由规则核心中的原生脚本实现，没有可直接导出的 JSON `meta._abilities`。制作类似效果时，请参考[调查员示例](../../examples/hooks-v3/manifest.json)，在自制卡的 `meta._abilities` 中写出能力的时机、条件、费用和效果。复制卡名、卡文或编号不会自动带入原卡的脚本。
 
 ## 从一个可读的示例开始
 

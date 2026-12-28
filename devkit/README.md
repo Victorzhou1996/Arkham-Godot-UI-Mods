@@ -2,7 +2,7 @@
 
 这里提供与本次接口匹配的前端 Mod 加载器、工坊选牌与桌面展示代码片段、Windows x64 规则核心及独立验证程序。可以在本地检查作者包从加载到核心登记的过程。开发工具没有游戏画面、卡图、完整卡表或玩家存档。请勿覆盖正式版安装目录。
 
-[更新说明](../CHANGELOG.md) · [同地人数事件](../examples/hooks-v41/) · [打出条件](../docs/dev/MOD-PLAY-CRITERIA.md) · [视为已支付](../docs/dev/MOD-TREAT-COSTS-AS-PAID.md)
+[更新说明](../CHANGELOG.md) · [组牌职阶复用](../docs/dev/MOD-FACTION-REF.md) · [同地人数事件](../examples/hooks-v41/) · [打出条件](../docs/dev/MOD-PLAY-CRITERIA.md) · [视为已支付](../docs/dev/MOD-TREAT-COSTS-AS-PAID.md)
 
 核心 `880ccf8a` 的 DLL SHA-256 为 `f8ed57b3398b827a35eb30c34edaf5e36ae99869bae2b395dde9161ffe91b8e6`。历史项目可使用 [1.0.4 对应工具](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4)，请勿混用不同版本的校验清单和核心。
 
