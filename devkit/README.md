@@ -1,17 +1,17 @@
-# Mod 开发工具 devkit-20261228.1
+# Mod 开发工具 devkit-20261228.2
 
 这里提供与本次接口匹配的前端 Mod 加载器、工坊选牌与桌面展示代码片段、Windows x64 规则核心及独立验证程序。可以在本地检查作者包从加载到核心登记的过程。开发工具没有游戏画面、卡图、完整卡表或玩家存档。请勿覆盖正式版安装目录。
 
-[更新说明](../CHANGELOG.md) · [组牌职阶复用](../docs/dev/MOD-FACTION-REF.md) · [同地人数事件](../examples/hooks-v41/) · [打出条件](../docs/dev/MOD-PLAY-CRITERIA.md) · [视为已支付](../docs/dev/MOD-TREAT-COSTS-AS-PAID.md)
+[更新说明](../CHANGELOG.md) · [共享标记和敌人弃置](../docs/dev/MOD-PRINTED-ABILITY-USES.md) · [示例包](../examples/hooks-v43/) · [组牌职阶复用](../docs/dev/MOD-FACTION-REF.md) · [同地人数事件](../examples/hooks-v41/) · [打出条件](../docs/dev/MOD-PLAY-CRITERIA.md) · [视为已支付](../docs/dev/MOD-TREAT-COSTS-AS-PAID.md)
 
-核心 `880ccf8a` 的 DLL SHA-256 为 `f8ed57b3398b827a35eb30c34edaf5e36ae99869bae2b395dde9161ffe91b8e6`。历史项目可使用 [1.0.4 对应工具](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4)，请勿混用不同版本的校验清单和核心。
+核心 `9f5d39f5` 的 DLL SHA-256 为 `4252817e8b6955270f4b2cf59c37b483415eaf80650027c286acc41e21dc0a61`。历史项目可使用 [1.0.4 对应工具](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4)，请勿混用不同版本的校验清单和核心。
 
 ## 试跑示例
 
 需要 .NET 8 SDK、Python 3.10 或更新版本。原生验证使用 Windows x64 与 64 位 Python。首次编译从 NuGet 获取 Jint 及 Acornima。请先检查源码，只加载可信的本地示例。下列命令从本仓库根目录运行。
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.1/arkham_core.dll" -OutFile "devkit/runtime/arkham_core.dll"
+Invoke-WebRequest -Uri "https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.2/arkham_core.dll" -OutFile "devkit/runtime/arkham_core.dll"
 python -B devkit/verify.py examples
 ```
 
@@ -23,5 +23,5 @@ python -B devkit/verify.py examples
 
 - frontend 中的 C# 文件取自配套客户端，包含加载、规则展开、组牌查询、导出和安装校验逻辑。命令行入口读解压后的目录，不执行安装或联网。用独立的 DeveloperHost 接收登记请求，语言格式化固定为中文。没有载入客户端原始卡表做重号检查，也没有提供卡面文本展开所需的完整数据。
 - [工坊选牌](frontend/workshop.ts.txt) 和 [牌桌显示](frontend/table.cs.txt) 保留 1.0.4 的源代码摘录，便于核对候选卡、牌库大小、费用和技能牌提示。它们依赖客户端的状态和控件，不参与命令行构建。
-- [核心描述](runtime/core.json) 使用 modApi 2，支持 buildql-v1、hooks-v1 至 hooks-v42。原生核心单独放在[开发工具附件](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/tag/devkit-20261228.1)，487,276,032 字节。校验脚本会核对 SHA256 并调用 registerModPacks。登记通过后，组牌、效果、存读档和多包兼容性仍需在对应开发版客户端复验。
+- [核心描述](runtime/core.json) 使用 modApi 2，支持 buildql-v1、hooks-v1 至 hooks-v43。原生核心单独放在[开发工具附件](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/tag/devkit-20261228.2)，487,303,168 字节。校验脚本会核对 SHA256 并调用 registerModPacks。登记通过后，组牌、效果、存读档和多包兼容性仍需在对应开发版客户端复验。
 - [说明和示例](../docs/dev/README.md) · [版本记录](../CHANGELOG.md)

@@ -85,7 +85,33 @@ class ManifestChecks(unittest.TestCase):
             card = dict(kind="json", type="asset", meta=meta)
             self.assertIn(version, str(self.checked(card, old)))
             self.assertFalse(self.checked(card, old | {version}, requiresFeatures=[version]))
-        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v43"]))
+        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v44"]))
+
+    def test_share_printed_uses(self):
+        hook = dict(hook="onSharePrintedUses", kind="asset", matcher=dict(tag="AnyAsset"), useType="Charge")
+        card = dict(kind="json", type="asset", meta={"_hooks": [hook]})
+        flags = ["hooks-v1", "hooks-v43"]
+        self.assertIn("hooks-v43", str(self.checked(card)))
+        self.assertIn("hooks-v43", str(self.checked(card, {"hooks-v1"}, requiresFeatures=flags)))
+        for token in ("Charge", "Ammo", "Secret", "Supply", "Evidence"):
+            hook["useType"] = token
+            self.assertFalse(self.checked(card, set(flags), requiresFeatures=flags))
+        self.assertTrue(self.checked(dict(card, type="event"), requiresFeatures=flags))
+        hook["kind"] = "enemy"
+        self.assertTrue(self.checked(card, requiresFeatures=flags))
+        hook.update(kind="asset", useType="Damage")
+        self.assertTrue(self.checked(card, requiresFeatures=flags))
+        del hook["useType"]
+        self.assertTrue(self.checked(card, requiresFeatures=flags))
+
+    def test_v43_modifiers(self):
+        for mod in [dict(tag="ScenarioModifier", contents="batchEnemyDiscard"),
+                    dict(tag="ScenarioModifierValue", contents=["printedAbilityUses", "Charge"])]:
+            card = dict(kind="json", type="enemy", meta={"_modifiers": [dict(modifiers=[mod])]})
+            self.assertIn("hooks-v43", str(self.checked(card)))
+            self.assertFalse(self.checked(card, requiresFeatures=["hooks-v43"]))
+        mod["contents"][1] = "Damage"
+        self.assertTrue(self.checked(card, requiresFeatures=["hooks-v43"]))
 
     def test_faction_reference(self):
         rows = [dict(faction_ref="faction_selected", level=dict(min=3, max=5), limit=5),
@@ -132,6 +158,6 @@ class ManifestChecks(unittest.TestCase):
     def test_new_examples(self):
         root = Path(__file__).resolve().parents[1]
         samples = sorted((root / "examples").glob("*/manifest.json"))
-        self.assertTrue({"hooks-v4", "hooks-v5"} <= {p.parent.name for p in samples})
+        self.assertTrue({"hooks-v4", "hooks-v5", "hooks-v43"} <= {p.parent.name for p in samples})
         result = self.run_check(*samples, "--core-json", root / "devkit/runtime/core.json")
         self.assertEqual(result.returncode, 0, result.stderr)

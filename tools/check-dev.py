@@ -117,6 +117,17 @@ def check(path, pack, features, schema):
             costs = value["additionalCosts"]
             if not isinstance(costs, list) or any(not isinstance(x, dict) or not x.get("tag") for x in costs):
                 errors.append(at + ".additionalCosts expected a list of costs")
+        if value.get("hook") == "onSharePrintedUses":
+            need("hooks-v43")
+            if card.get("type") != "asset":
+                errors.append(at + " needs an asset as the provider")
+        contents = value.get("contents")
+        if tag == "ScenarioModifier" and contents == "batchEnemyDiscard":
+            need("hooks-v43")
+        if tag == "ScenarioModifierValue" and isinstance(contents, list) and contents[:1] == ["printedAbilityUses"]:
+            need("hooks-v43")
+            if len(contents) != 2 or contents[1] not in ("Charge", "Ammo", "Secret", "Supply", "Evidence"):
+                errors.append(at + ".contents expected a valid use type for printedAbilityUses")
         if value.get("hook") == "onTreatCostsAsPaid":
             need("hooks-v40")
             if card.get("type") != "investigator":

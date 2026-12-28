@@ -1,0 +1,219 @@
+{
+  "id": "democell",
+  "version": "1",
+  "api": 2,
+  "dev": true,
+  "requiresFeatures": [
+    "hooks-v1",
+    "hooks-v43"
+  ],
+  "name": {
+    "zh": "共享充能示例",
+    "en": "Shared Charges"
+  },
+  "cards": [
+    {
+      "code": ":democell:001",
+      "name": "Spare Cell",
+      "kind": "json",
+      "type": "asset",
+      "def": {
+        "classSymbols": [
+          "Neutral"
+        ],
+        "cardTraits": [
+          "Item"
+        ],
+        "cost": {
+          "tag": "StaticCost",
+          "contents": 1
+        },
+        "level": 0,
+        "deckLimit": 1,
+        "uses": {
+          "type": "Charge",
+          "amount": {
+            "tag": "Fixed",
+            "contents": 2
+          }
+        }
+      },
+      "meta": {
+        "_hooks": [
+          {
+            "kind": "asset",
+            "matcher": {
+              "tag": "AssetMatches",
+              "contents": [
+                {
+                  "tag": "NotAsset",
+                  "contents": {
+                    "tag": "AssetWithId",
+                    "contents": "$id"
+                  }
+                },
+                {
+                  "tag": "AssetControlledBy",
+                  "contents": {
+                    "tag": "InvestigatorWithId",
+                    "contents": "$controller"
+                  }
+                }
+              ]
+            },
+            "if": [
+              {
+                "kind": "asset",
+                "matcher": {
+                  "tag": "AssetMatches",
+                  "contents": [
+                    {
+                      "tag": "AssetWithId",
+                      "contents": "$id"
+                    },
+                    {
+                      "tag": "AssetReady"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hook": "onSharePrintedUses",
+            "useType": "Charge"
+          }
+        ]
+      },
+      "front": {
+        "code": ":democell:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "democell",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Spare Cell",
+        "name": "备用电池",
+        "text": "使用（2充能）。本牌重整时，你可以花费这里的充能来支付你控制的其他支援的牌面启动能力费用。",
+        "real_text": "Uses (2 charges). While ready, this asset can pay charge costs of printed triggered abilities on other assets you control.",
+        "traits": "道具",
+        "real_traits": "Item.",
+        "aliases": [
+          "c:democell:001"
+        ]
+      },
+      "catalog": {
+        "code": ":democell:001",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "democell",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Spare Cell",
+        "name": "Spare Cell",
+        "text": "Uses (2 charges). While ready, this asset can pay charge costs of printed triggered abilities on other assets you control.",
+        "traits": "Item.",
+        "official": false,
+        "encounter_code": null
+      }
+    },
+    {
+      "code": ":democell:002",
+      "name": "Portable Generator",
+      "kind": "json",
+      "type": "asset",
+      "def": {
+        "classSymbols": [
+          "Neutral"
+        ],
+        "cardTraits": [
+          "Item"
+        ],
+        "cost": {
+          "tag": "StaticCost",
+          "contents": 1
+        },
+        "level": 0,
+        "deckLimit": 1
+      },
+      "meta": {
+        "_abilities": [
+          {
+            "type": {
+              "tag": "FastAbility'",
+              "cost": {
+                "tag": "UseCost",
+                "contents": [
+                  {
+                    "tag": "AssetWithId",
+                    "contents": "$id"
+                  },
+                  "Charge",
+                  1
+                ]
+              },
+              "actions": []
+            },
+            "criteria": {
+              "tag": "ControlsThis"
+            },
+            "steps": [
+              {
+                "push": {
+                  "tag": "TakeResources",
+                  "contents": [
+                    "$iid",
+                    1,
+                    "$source",
+                    false
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "front": {
+        "code": ":democell:002",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "democell",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Portable Generator",
+        "name": "便携发电机",
+        "text": "快速能力。花费本牌上的1充能，获得1资源。",
+        "real_text": "Fast ability. Spend 1 charge from this asset to gain 1 resource.",
+        "traits": "道具",
+        "real_traits": "Item.",
+        "aliases": [
+          "c:democell:002"
+        ]
+      },
+      "catalog": {
+        "code": ":democell:002",
+        "type_code": "asset",
+        "faction_code": "neutral",
+        "pack_code": "democell",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 1,
+        "quantity": 1,
+        "is_unique": false,
+        "real_name": "Portable Generator",
+        "name": "Portable Generator",
+        "text": "Fast ability. Spend 1 charge from this asset to gain 1 resource.",
+        "traits": "Item.",
+        "official": false,
+        "encounter_code": null
+      }
+    }
+  ]
+}

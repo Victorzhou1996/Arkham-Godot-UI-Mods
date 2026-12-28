@@ -2,6 +2,19 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## devkit-20261228.2 · 支援共享标记与敌人弃置替代
+
+[Windows x64 核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.2/arkham_core.dll) · [同版源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-20261228.2) · [验证方法](devkit/README.md)
+
+本次预发布供 Mod 作者开发和测试，沿用 `api: 2`，支持 BuildQL v1 和 hooks-v1 至 hooks-v43。请搭配同版加载器和 `core.json` 使用，保留正式游戏的安装目录。
+
+- **共享使用标记**。支援可以为其他支援的牌面启动能力支付指定类型的标记。行动、资源和横置等费用仍要支付。[规则与限制](docs/dev/MOD-PRINTED-ABILITY-USES.md) · [备用电池与便携发电机](examples/hooks-v43/manifest.json)
+- **敌人弃置替代**。需要替代弃置的敌人可单独启用 `batchEnemyDiscard`，在弃置前取消当前批次并执行替代效果。未启用的敌人保持原结算顺序。
+- **社区反馈**。补充[只读动态计数](docs/dev/MOD-DISPLAY-COUNTER.md)和[按密谋读取毁灭](docs/dev/MOD-AGENDA-TOTALS.md)的示例，覆盖 #3 和 #4。本版也包含 #5 的修复，对敌人、地点、诡计及场上事件逐项应用 `IgnoreDoomOnThis`，保留牌面标记数量。
+- **本地验证**。将附件保存为 `devkit/runtime/arkham_core.dll`，在同版源码根目录运行 `python -B devkit/verify.py examples`。牌桌显示和交互需要配套客户端。
+
+核心标识为 `9f5d39f5`。附件大小为 487,303,168 字节，SHA-256 为 `4252817e8b6955270f4b2cf59c37b483415eaf80650027c286acc41e21dc0a61`。
+
 ## devkit-20261228.1 · 独立开发核心与作者工具
 
 [Windows x64 核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.1/arkham_core.dll) · [同版源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-20261228.1) · [验证方法](devkit/README.md)

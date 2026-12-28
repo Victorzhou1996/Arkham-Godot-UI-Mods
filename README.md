@@ -6,7 +6,7 @@
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
 
-**开发工具 devkit-20261228.1** 提供 [组牌职阶复用](docs/dev/MOD-FACTION-REF.md)、[同地人数条件](docs/dev/MOD-PLAY-CRITERIA.md) 和 [费用替代](docs/dev/MOD-TREAT-COSTS-AS-PAID.md)。请从[作者指南](docs/dev/README.md)开始。[开发工具和 DLL 下载说明](devkit/README.md)包含从清单到核心登记的验证步骤。只安装玩家自制包时，使用游戏内的 ZIP 安装功能即可。
+**开发工具 devkit-20261228.2** 新增[支援共享使用标记与敌人弃置替代](docs/dev/MOD-PRINTED-ABILITY-USES.md)，补充[按密谋读取毁灭](docs/dev/MOD-AGENDA-TOTALS.md)和[支援动态计数](docs/dev/MOD-DISPLAY-COUNTER.md)的写法。继续支持 [组牌职阶复用](docs/dev/MOD-FACTION-REF.md)、[同地人数条件](docs/dev/MOD-PLAY-CRITERIA.md) 和 [费用替代](docs/dev/MOD-TREAT-COSTS-AS-PAID.md)。请从[作者指南](docs/dev/README.md)开始。[开发工具和 DLL 下载说明](devkit/README.md)包含从清单到核心登记的验证步骤。只安装玩家自制包时，使用游戏内的 ZIP 安装功能即可。
 
 | 游戏版本 | 新增能力 | 示例 |
 | --- | --- | --- |

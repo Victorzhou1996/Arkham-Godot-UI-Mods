@@ -217,7 +217,7 @@ internal static class ModRulesV1
         void Require(string feature, string path)
         {
             if (feature == Options) feature = "hooks-v6";
-            if (feature is not ("buildql-v1" or "hooks-v1" or "hooks-v2" or "hooks-v3" or "hooks-v4" or "hooks-v5" or "hooks-v6" or "hooks-v7" or "hooks-v8" or "hooks-v9" or "hooks-v10" or "hooks-v11" or "hooks-v12" or "hooks-v13" or "hooks-v14" or "hooks-v15" or "hooks-v16" or "hooks-v17" or "hooks-v18" or "hooks-v19" or "hooks-v20" or "hooks-v21" or "hooks-v22" or "hooks-v23" or "hooks-v24" or "hooks-v25" or "hooks-v26" or "hooks-v27" or "hooks-v28" or "hooks-v29" or "hooks-v30" or "hooks-v31" or "hooks-v32" or "hooks-v33" or "hooks-v34" or "hooks-v35" or "hooks-v36" or "hooks-v37" or "hooks-v38" or "hooks-v39" or "hooks-v40" or "hooks-v41" or "hooks-v42") || !features.Contains(feature))
+            if (feature is not ("buildql-v1" or "hooks-v1" or "hooks-v2" or "hooks-v3" or "hooks-v4" or "hooks-v5" or "hooks-v6" or "hooks-v7" or "hooks-v8" or "hooks-v9" or "hooks-v10" or "hooks-v11" or "hooks-v12" or "hooks-v13" or "hooks-v14" or "hooks-v15" or "hooks-v16" or "hooks-v17" or "hooks-v18" or "hooks-v19" or "hooks-v20" or "hooks-v21" or "hooks-v22" or "hooks-v23" or "hooks-v24" or "hooks-v25" or "hooks-v26" or "hooks-v27" or "hooks-v28" or "hooks-v29" or "hooks-v30" or "hooks-v31" or "hooks-v32" or "hooks-v33" or "hooks-v34" or "hooks-v35" or "hooks-v36" or "hooks-v37" or "hooks-v38" or "hooks-v39" or "hooks-v40" or "hooks-v41" or "hooks-v42" or "hooks-v43") || !features.Contains(feature))
                 throw new InvalidDataException($"{path} 需要 {feature}，请使用支持此功能的开发版客户端和规则核心");
             if (manifest["api"] is not JsonValue v || !v.TryGetValue<int>(out int api) || api != 2)
                 throw new InvalidDataException($"{path} 使用 {feature} 需要在 manifest.json 中设置 api=2");
@@ -366,6 +366,12 @@ internal static class ModRulesV1
             if (!Comparison(value))
                 throw new InvalidDataException($"{path}.contents[0] 需要 ValueMatcher，例如 GreaterThanOrEqualTo 配 Static 3");
         }
+        void Require43(string path)
+        {
+            Require("hooks-v43", path);
+            if (requirements is not JsonArray flags || !flags.Any(f => Text(f) == "hooks-v43"))
+                throw new InvalidDataException($"{path} 请在 requiresFeatures 中声明 hooks-v43");
+        }
         void CheckV8(JsonNode? node, string path)
         {
             if (node is JsonArray list)
@@ -389,6 +395,15 @@ internal static class ModRulesV1
                 for (int i = 0; i < list41.Count; i++)
                     if (list41[i] is not JsonObject cost || string.IsNullOrWhiteSpace(Text(cost["tag"])))
                         throw new InvalidDataException($"{at}[{i}] 需要含 tag 的 Cost 对象");
+            }
+            if (Text(fields["tag"]) == "ScenarioModifier" && Text(fields["contents"]) == "batchEnemyDiscard")
+                Require43(path);
+            if (Text(fields["tag"]) == "ScenarioModifierValue" && fields["contents"] is JsonArray { Count: > 0 } shared &&
+                Text(shared[0]) == "printedAbilityUses")
+            {
+                Require43(path);
+                if (shared.Count != 2 || !SharedUseType(Text(shared[1])))
+                    throw new InvalidDataException($"{path} printedAbilityUses 需要合法的使用标记类型");
             }
             if (Text(fields["tag"]) is "AsPaidCost" or "TreatCostsAllowance")
                 throw new InvalidDataException($"{path} {Text(fields["tag"])} 是核心内部状态，请使用 onTreatCostsAsPaid 或 grantTreatCostsAsPaid");
@@ -854,6 +869,12 @@ internal static class ModRulesV1
                         RequirePaidCosts(at);
                         if (Text(card["type"]) != "investigator")
                             throw new InvalidDataException($"{at} onTreatCostsAsPaid 只能写在调查员卡上");
+                    }
+                    if (entries[i] is JsonObject share && Text(share["hook"]) == "onSharePrintedUses")
+                    {
+                        Require43(at);
+                        if (Text(card["type"]) != "asset")
+                            throw new InvalidDataException($"{at} onSharePrintedUses 只能写在提供标记的支援卡上");
                     }
                     mods.Add(Hook(entries[i], at, Require));
                 }
@@ -1334,6 +1355,8 @@ internal static class ModRulesV1
         "Surge" or "Exceptional" or "Permanent" or "Veiled" or "Customizable" or
         "Advanced" or "Replacement" or "Partner" or "Starting" or "Predator";
 
+    static bool SharedUseType(string? type) => type is "Charge" or "Ammo" or "Secret" or "Supply" or "Evidence";
+
     static JsonObject Hook(JsonNode? node, string path, Action<string, string> require)
     {
         InvalidDataException Bad(string reason) => new($"{path} {reason}");
@@ -1440,6 +1463,13 @@ internal static class ModRulesV1
                     Text(self["tag"]) != "InvestigatorWithId" || Text(self["contents"]) != "$id")
                     throw Bad("onTreatCostsAsPaid 需要 kind=investigator，matcher 用 InvestigatorWithId 和 $id 指向自身");
                 Add("TreatCostsAsPaid");
+                break;
+            case "onSharePrintedUses":
+                if (kind != "asset") throw Bad("onSharePrintedUses 需要 kind=asset，matcher 选择发动能力的支援");
+                allowed.Add("useType");
+                if (!SharedUseType(Text(h["useType"])))
+                    throw Bad("useType 需要 Charge、Ammo、Secret、Supply 或 Evidence");
+                Add("ScenarioModifierValue", new JsonArray("printedAbilityUses", h["useType"]!.DeepClone()));
                 break;
             case "onWaiveCost":
                 require("hooks-v2", path);
