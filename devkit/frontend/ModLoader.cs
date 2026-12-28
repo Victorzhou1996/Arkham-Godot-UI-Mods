@@ -9,11 +9,13 @@ using Jint;
 namespace ArkhamUI;
 
 /// <summary>
+/// mod 卡（2026-12-10 起，docs/CARD-SCRIPT-HOOKS.md §9）：新卡像 mod 一样外挂在规则核心外面。
 /// 一个 mod 一个文件夹 <c>&lt;assets&gt;/mods/&lt;包名&gt;/</c>：manifest.json（卡面、组牌目录条目、前端卡表条目）+ 每张卡一个 js。
 /// 启动时（创建 PrototypeBackend 之前）读进来：卡面交给核心登记（ModCards.PackRequestJson），
 /// 前端卡表条目放在 <see cref="Fronts"/>（由 Services 并进 CoreCatalog）；核心问到 mod 卡号时调 <see cref="Run"/>，
 /// 用 Jint 跑那张卡的 run(event, facts)。不依赖 Godot，测试程序可以直接编进去用（worktrees/script-cards/harness）。
 ///
+/// 检修用：
 /// - 开关：&lt;data&gt;/mods.json 的 "disabled": ["包名"] 关掉某个包；
 /// - 跟踪日志：mods.json 的 "trace": true，每次核心问 mod 卡都在日志里记一行（MOD 卡号 事件 事实 → 指令 用时）；
 /// - 出错隔离：脚本报错 / 超出语句上限 / 返回值不对时，这一步不执行任何指令，日志记 MOD ERROR（卡号、事件、事实、行号）。
@@ -25,6 +27,8 @@ namespace ArkhamUI;
 public static class ModLoader
 {
     /// <summary>脚本 API 版本（游戏这边：前导常量 EV / FACT / OP / SLOT / SKILL 和公用函数库认得的）。
+    /// 和 rules-work/.../cbits/ext/ext_cards.h 的编号一致，只能追加。升版本的做法见 docs/CARD-SCRIPT-HOOKS.md §11.5。
+    /// 2 = 通用口子：包里带 .wasm（manifest 的 "wasm"），规则由核心里的 wasm 运行器 + 函数库 ahstd.wasm 执行。</summary>
     public const int ApiVersion = 2;
     /// <summary>这次能用的 mod 接口版本：游戏（<see cref="ApiVersion"/>）和规则核心（runtime/core.json 的 "modApi"，没写 = 1）里小的那个。
     /// 核心的新指令只随整包发，游戏代码和 mod 可以走热更新，所以要看核心认不认得。</summary>
@@ -50,6 +54,7 @@ public static class ModLoader
     static readonly Dictionary<string, ModCard> cards = new(StringComparer.Ordinal);
     static readonly Dictionary<string, int[]> cache = new(StringComparer.Ordinal);
     static Prepared<Acornima.Ast.Script>? prelude;
+    // 公用函数库：<mods>/_lib/card-lib.js。
     // manifest 写了 "lib": true 的包，每张卡的脚本前先跑它；它的内容算进这个包的哈希（mod 集合 id），没用它的包不受影响。
     const string LibFile = "_lib/card-lib.js";
     /// <summary>通用口子的函数库（api 2 的包都用它把指令翻成引擎的 JSON），只用游戏自带的。</summary>
@@ -79,8 +84,10 @@ public static class ModLoader
 
     /// <summary>mod 包里的剧本（manifest 的 "scenarios"）：交给核心登记，也列进选剧本的列表（Campaigns，「mod 剧本」）。
     /// Key = 剧本文字用的 locale 段（同名官方剧本的 key，混沌标记说明等照用）；Cover = art-cover 里的封面名。</summary>
-    public sealed record ModScenario(string Code, string Key, string NameZh, string NameEn, string Cover, string Pack);
+    public sealed record ModCampaign(string NameZh, string NameEn, string[] Chapters, Dictionary<string, string[]> Routes);
+    public sealed record ModScenario(string Code, string Key, string NameZh, string NameEn, string Cover, string Pack, ModCampaign? Campaign = null);
     public static readonly List<ModScenario> Scenarios = new();
+    /// <summary>mod 剧本自带的结局图（2026-12-16，睡谷「需要有专用的结局图」）：剧本里写
     /// "endings": {"resolution1": "art/ending-1.webp", ...}。键是结局文字的 locale 段（mod.&lt;包&gt;.scenario.resolutions.resolution1）
     /// 和「剧本卡号|resolution1」两种，值是包里的文件全路径。没写就照旧。</summary>
     public static readonly Dictionary<string, string> Endings = new(StringComparer.Ordinal);
@@ -97,7 +104,9 @@ public static class ModLoader
     };
 
     /// <summary>组牌数据的 metadata 补上 mod 卡用到、官方没有的系列（pack_code），归到「Mod」循环。
+    /// arkham.build 按 pack_code 找循环，找不到就抛错，整个牌组工坊都载不起来。</summary>
     /// <summary>卡面上的检定图标（front 的 skill_willpower … skill_wild），给没写顶层 "skills" 的 mod 卡用：幻梦之力 27 张只在 front 里写了，
+    /// 小卡、手牌上就没有检定符号。顺序同 *-costs.json。</summary>
     static string[] FrontSkills(JsonObject? front)
     {
         if (front is null) return Array.Empty<string>();
@@ -118,6 +127,7 @@ public static class ModLoader
             var card = System.Text.Json.Nodes.JsonNode.Parse(entry);
             string pack = (string?)card?["pack_code"] ?? "";
             if (pack.Length == 0 || !known.Add(pack)) continue;
+            // 筛选里显示 mod 的名字（manifest 的 name，如「幻梦之力」），不显示包名 pod
             string display = PackDisplayName(pack, (string?)card?["code"]);
             packs.Add(new JsonObject
             {
@@ -141,18 +151,23 @@ public static class ModLoader
     }
     /// <summary>mod 卡的费用和技能图标（同 data/*-costs.json），牌桌上的费用圆标用，按卡号。</summary>
     public static readonly Dictionary<string, (int? Cost, string[] Skills)> Costs = new(StringComparer.Ordinal);
+    /// <summary>mod 卡的 AI 提示，按卡号：字段同 AiKnow.CardFact
     /// （evidence/ai/model/card-facts.json 的格式）。类型、阵营、等级、费用、槽位、技能图标、生命、理智从卡面推出来，
     /// 包里 ai.json 的 "cards" 按卡号补上 AI 自己要的（category、wCombat / wDamage / wSkill、uses、fast、play），同名的以 ai.json 为准。
     /// ai.json 不算进 mod 集合 id（只影响 AI 怎么打，不影响规则），调 AI 不会让存档对不上。
     /// 能放进牌组的卡（带 catalog）和 ai.json 里写了的卡才有。Services 交给 AiKnow.AddModFact。</summary>
     public static readonly Dictionary<string, JsonObject> AiHints = new(StringComparer.Ordinal);
     /// <summary>mod 卡属于哪个包（包名、版本），按卡号：导出牌组时写进 meta 的 arkhamui_mods，导入缺 mod 时说清缺哪个
+    /// 。</summary>
     public static readonly Dictionary<string, (string Pack, string Version)> CardPacks = new(StringComparer.Ordinal);
     /// <summary>一个 mod 包这次启动的情况（设置里的 mod 页面列出来）。State：on 装上了、off 关掉了、dev 只在开发版装、incompatible 不兼容已停用、error 出错（Error 是原因）。
+    /// User：玩家自己装的（&lt;数据目录&gt;/mods，电脑版侧载，docs/MODDING-PLAN.md §8.5）；否则是游戏自带的。
     /// Sha：规则指纹（<see cref="RuleSha"/>）；Name：manifest 的 name（设置里显示，没写就显示包名）。</summary>
     public sealed record PackInfo(string Id, string Version, string Dir, bool User, int Cards, string About, string State, string? Error, string Sha = "", string Name = "", bool Dev = false);
     public static readonly List<PackInfo> Packs = new();
 
+    /// <summary>mod 卡的前端效果：什么时候播哪个**现成**效果、
+    /// 哪个音效。mod 不带前端代码，只能从下面几种里选。按卡号 → 时机。</summary>
     public sealed record ModFx(string Effect, string Color, string Text, string? Cue, string? SoundFile);
     public static readonly Dictionary<string, Dictionary<string, ModFx>> Fx = new(StringComparer.Ordinal);
     /// <summary>调查员头像里脸的中心（占图宽、图高的比例）：牌桌左下角的横条按它裁。作者写 portraitFocus: [x, y]，不写按竖版半身像的常见位置。</summary>
@@ -363,6 +378,33 @@ public static class ModLoader
     static string? CheckBridge(JsonObject card, JsonObject manifest, string code, string kind)
     {
         string Fail(string path, string why) => Lang.T("卡牌“{0}”的 {1} 有误（{2}）", code, path, why);
+        // Explicit numbers without steps can name a native action such as Resign (99).
+        // Only a scripted, non-positional ability needs the new dispatch semantics.
+        if (kind == "json" && card["meta"] is JsonObject abilityMeta && abilityMeta["_abilities"] is JsonArray declaredAbilities)
+        {
+            var used = new HashSet<int>();
+            for (int i = 0; i < declaredAbilities.Count; i++)
+            {
+                string field = $"meta._abilities[{i}].index";
+                if (declaredAbilities[i] is not JsonObject spec)
+                    return Fail($"meta._abilities[{i}]", "需要能力对象");
+                int index = i + 1;
+                if (spec.TryGetPropertyValue("index", out var value) &&
+                    (value is not JsonValue number || !number.TryGetValue<int>(out index) || index < 1))
+                    return Fail(field, "需要 1 到 2147483647 之间的整数");
+                if (!used.Add(index))
+                    return Fail(field, $"能力编号 {index} 重复，未填写的编号按数组位置从 1 开始");
+                if ((spec["steps"] ?? spec["effect"]) is not JsonArray { Count: > 0 }) continue;
+                if (index is 99 or 100 or 101 or 102 or 103 or 104 or 199 or 200 or 999 or 1000 or 1001 or 2000 or 2001)
+                    return Fail(field, $"编号 {index} 由核心保留，不能绑定自定义步骤");
+                if (index == i + 1) continue;
+                if ((int?)manifest["api"] != 2 || !CoreFeatures.Contains("hooks-v12"))
+                    return Fail(field, "自定义编号需要 api=2 和 hooks-v12");
+                if (manifest["requiresFeatures"] is not JsonArray required ||
+                    !required.Any(f => f is JsonValue v && v.TryGetValue<string>(out var feature) && feature == "hooks-v12"))
+                    return Fail(field, "请在 requiresFeatures 中声明 hooks-v12");
+            }
+        }
         static bool Recursive(JsonNode? data) => data switch
         {
             JsonArray a => a.Any(Recursive),
@@ -381,6 +423,63 @@ public static class ModLoader
             }
             else if (node is JsonObject obj)
             {
+                if (kind == "json")
+                {
+                    // AbilitySpec is a record. Typos used to leave a clickable ability with no effect.
+                    bool ability = path.StartsWith("meta._abilities[", StringComparison.Ordinal)
+                        && path.IndexOf(']') == path.Length - 1;
+                    bool strict = manifest["requiresFeatures"] is JsonArray required
+                        && required.Any(x => x is JsonValue value && value.TryGetValue<string>(out var f) && f == "hooks-v6");
+                    string? NeedV6(string field) =>
+                        (int?)manifest["api"] == 2 && CoreFeatures.Contains("hooks-v6")
+                            ? null : Fail(field, "需要 api=2 和 hooks-v6");
+                    if (ability)
+                    {
+                        foreach (var (key, field) in obj)
+                        {
+                            if (key is "fightCriteriaOverride" or "evadeCriteriaOverride")
+                            {
+                                if (NeedV6(path + "." + key) is { } missing) return missing;
+                                if (field is not JsonObject criterion || criterion["tag"] is not JsonValue tag ||
+                                    !tag.TryGetValue<string>(out var name) || string.IsNullOrWhiteSpace(name))
+                                    return Fail(path + "." + key, "需要含 tag 的 Criterion 对象");
+                            }
+                            else if (key is not ("type" or "criteria" or "limit" or "tooltip" or "zone" or "proxy"
+                                or "vehicleAccess" or "vehicleMove" or "servitorAction"
+                                or "additionalCosts" or "noAttacksOfOpportunity" or "index" or "triggersSkillTest" or "steps" or "effect"))
+                            {
+                                string problem = Fail(path + "." + key, "未知的能力字段");
+                                if (strict) return problem;
+                                log("MOD warning " + problem);
+                            }
+                        }
+                    }
+                    if (path == "meta")
+                    {
+                        foreach (string key in new[] { "placeAllCluesFromAsset", "clueSource" })
+                        {
+                            if (!obj.TryGetPropertyValue(key, out var placement)) continue;
+                            if (NeedV6(path + "." + key) is { } missing) return missing;
+                            if (placement is not JsonObject sm || sm["tag"] is not JsonValue st ||
+                                !st.TryGetValue<string>(out var kind) || string.IsNullOrWhiteSpace(kind))
+                                return Fail(path + "." + key, "需要 SourceMatcher 对象");
+                        }
+                    }
+                    if (obj.TryGetPropertyValue("attackDamage", out var damage))
+                    {
+                        if (NeedV6(path + ".attackDamage") is { } missing) return missing;
+                        if (damage is not JsonObject expr || expr.Any(x => x.Key is not ("base" or "of")))
+                            return Fail(path + ".attackDamage", "只接受 base 和 of");
+                    }
+                    if (obj.TryGetPropertyValue("distributeEnemies", out var dist))
+                    {
+                        if (NeedV6(path + ".distributeEnemies") is { } missing) return missing;
+                        if (dist is not JsonObject spec || spec["total"] is null || spec["among"] is not JsonObject query ||
+                            query["kind"] is not JsonValue k || !k.TryGetValue<string>(out var target) || target != "enemy" ||
+                            query["matcher"] is not JsonObject || spec.Any(x => x.Key is not ("total" or "among" or "label")))
+                            return Fail(path + ".distributeEnemies", "需要 total 和 among.kind=enemy 及 matcher");
+                    }
+                }
                 if (obj.TryGetPropertyValue("wasmCall", out var raw))
                 {
                     string at = path + ".wasmCall";
@@ -539,9 +638,19 @@ public static class ModLoader
             if ((string?)card["kind"] == "json" && card["meta"] is JsonObject ruleMeta)
                 rules.Expand(ruleMeta, (string?)card["type"]);
             ExpandModRules(card);
-            if (card["front"] is { } front) fronts.Add(front);
+            if (card["front"] is { } front)
+            {
+                // 自制剧本包里玩家用的牌（奖励、剧情支援；没写 catalog，所以不在普通卡池里）：工坊的「战役卡」列出来，标「自制」
+                if (manifest["scenarios"] is JsonArray { Count: > 0 } && card["catalog"] is null && front is JsonObject reward
+                    && ((string?)card["type"])?.ToLowerInvariant() is "asset" or "event" or "skill")
+                {
+                    front = reward.DeepClone();
+                    front["homemade_reward"] = true;
+                }
+                fronts.Add(front);
+            }
             if (card["front"] is JsonObject frontEntry && card["catalog"] is JsonObject) builds.Add(BuildEntry(code, frontEntry, card));
-            costs.Add((code, (int?)card["cost"] ?? (int?)(card["front"]?["cost"] as JsonValue), card["skills"]?.AsArray().Select(s => (string?)s ?? "").ToArray() ?? FrontSkills(card["front"] as JsonObject)));
+            costs.Add((code, (int?)card["cost"] ?? (int?)(card["front"]?["cost"] as JsonValue) ?? (card["def"]?["cost"] is JsonObject printed && (string?)printed["tag"] == "StaticCost" ? (int?)printed["contents"] : null), card["skills"]?.AsArray().Select(s => (string?)s ?? "").ToArray() ?? FrontSkills(card["front"] as JsonObject)));
             var ai = aiCards?[code] as JsonObject;
             if (card["catalog"] is JsonObject || ai is not null) hints.Add((code, AiHint(card, ai)));
             if ((string?)card["art"] is { } art) arts.Add((code, Path.GetFullPath(Path.Combine(dir, art))));
@@ -560,6 +669,7 @@ public static class ModLoader
             if (card["fx"] is JsonObject fxNode) { fxs.Add((code, ParseFx(fxNode, dir, code))); forCore.Remove("fx"); }   // 只给前端，不交核心
             coreCards.Add(forCore);
         }
+        // 包的指纹（存档、联机比对用；2026-12-17 1.0.0 起只算规则内容，见 RuleSha），这一段最后算
         var packJson = new JsonObject { ["id"] = id, ["version"] = version, ["sha256"] = "", ["cards"] = coreCards };
         // 剧本（开局、地图、混沌袋、结局）原样交给核心；前端只取列表要的几项
         var scenarios = new List<ModScenario>();
@@ -574,9 +684,22 @@ public static class ModLoader
                 string scode = (string?)s["code"] ?? "";
                 if (scode.Length == 0) continue;
                 string en = Text(s["name"]);
-                scenarios.Add(new ModScenario(scode, (string?)s["key"] ?? "", s["nameZh"] is { } zh ? Text(zh) : en, en, (string?)s["cover"] ?? "", id));
+                ModCampaign? campaign = null;
+                if (s["campaign"] is JsonObject c)
+                {
+                    static string[] Codes(JsonObject node) => node["chapters"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray();
+                    var routes = (c["routes"] as JsonArray ?? new JsonArray()).OfType<JsonObject>()
+                        .ToDictionary(r => r["recorded"]!.GetValue<string>(), Codes, StringComparer.Ordinal);
+                    if (c["branches"] is JsonArray branches)
+                        for (int i = 0; i < branches.Count; i++)
+                            routes.Add("#branch:" + i.ToString(System.Globalization.CultureInfo.InvariantCulture), Codes(branches[i]!.AsObject()));
+                    string title = c["name"]!.GetValue<string>();
+                    campaign = new ModCampaign((string?)c["nameZh"] ?? title, title, Codes(c), routes);
+                }
+                scenarios.Add(new ModScenario(scode, (string?)s["key"] ?? "", s["nameZh"] is { } zh ? Text(zh) : en, en, (string?)s["cover"] ?? "", id, campaign));
                 // 冒险参考卡（各难度混沌标记效果；牌桌左上角剧本名悬停看、点开看原卡，ChaosBagRules 检定时也读它的标记效果行）：
                 // 剧本的 "reference": {"front": 卡面（同卡牌的 front，type_code "scenario"）, "art", "artBack"}，卡号就是剧本编号。
+                // 12-18 睡谷 mod 0.4.2 起有（主工程：mod 版名字悬停、点开都没有卡，自带的睡谷有）
                 if (s["reference"] is JsonObject reference && reference["front"] is JsonObject refFront)
                 {
                     if (Fronts.ContainsKey(scode) || knownCard(scode) || coreCards.Any(c => (string?)c?["code"] == scode)) Error(id + ": reference card " + scode + " is already a card");
@@ -600,6 +723,7 @@ public static class ModLoader
                     }
             }
         }
+        // api 2：规则在包里的 .wasm，原样交给核心
         // 纯 JSON 的包（slh：卡和剧本都用核心的 JSON 自定义卡语言写）没有 .wasm，接口版本 2 也照样装
         if (api >= 2 && manifest["wasm"] is not null)
         {
@@ -651,6 +775,7 @@ public static class ModLoader
         Packs.Add(new PackInfo(id, version, dir, user, cardCount, about, "on", null, sha, name, (bool?)manifest["dev"] == true));
     }
 
+    // ── 开发版热重载──
     // 改了 mod 卡的 js、保存，0.3 秒内换上新脚本，清掉结果缓存，核心下一次问这张卡就按新脚本算，不用重启游戏、不用编核心。
     // - 新脚本有语法错：继续用旧脚本，提示错在哪一行；
     // - 改了 manifest.json（卡面、组牌目录）：核心只在启动时登记卡面，只提示“要重启游戏才生效”；
@@ -745,6 +870,7 @@ public static class ModLoader
         return reloaded;
     }
 
+    // ── 脚本单测──
     // 每个 mod 包可以带 tests/unit.json：给一张卡一个事件和几个事实，写明应该返回哪些指令。不进核心、不开游戏，一条不到几毫秒。
     // 命令行 tools/modtest 跑它；开发版启动时、热重载之后也自动跑。名字按前导脚本的常量（EV / FACT / OP / SLOT / SKILL）解析：
     //   {"cases": [{"name": "两个法术槽被占用", "card": ":pride:901", "event": "MODIFIERS", "facts": {"ABILITY": 1, "ARCANE_FILLED": 2},
@@ -894,6 +1020,7 @@ public static class ModLoader
 
     static string Sha256Hex(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 
+    /// <summary>包的规则指纹：只算影响规则的东西——
     /// 交给核心的卡表（去掉卡图路径）、剧本数据（去掉封面、结局图）、脚本、.wasm、公用函数库；包名、简介、版本号、作者、卡图、音效、
     /// 界面文字（text.json）、前端卡面（front）、AI 提示都不算。改这些不会让用过这个包的存档提示缺 mod、联机也不会对不上。
     /// JSON 按键排序、紧凑写出再算，各平台结果一样。</summary>

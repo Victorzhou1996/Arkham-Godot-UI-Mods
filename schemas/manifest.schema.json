@@ -29,9 +29,10 @@
       "default": 1
     },
     "requiresFeatures": {
-      "description": "Game 1.0.3+ (v4/v5 need 1.0.4). Select the features required by this api 2 pack.",
+      "description": "Use api 2. Features beyond hooks-v5 require a matching newer client and core.json.",
       "type": "array",
-      "items": { "enum": ["buildql-v1", "hooks-v1", "hooks-v2", "hooks-v3", "hooks-v4", "hooks-v5"] }
+      "items": { "enum": ["buildql-v1", "hooks-v1", "hooks-v2", "hooks-v3", "hooks-v4", "hooks-v5",
+        "hooks-v6", "hooks-v7", "hooks-v8", "hooks-v9", "hooks-v10", "hooks-v11", "hooks-v12", "hooks-v13", "hooks-v14", "hooks-v15", "hooks-v16", "hooks-v17", "hooks-v18", "hooks-v19", "hooks-v20", "hooks-v21", "hooks-v22", "hooks-v23", "hooks-v24", "hooks-v25", "hooks-v26", "hooks-v27", "hooks-v28", "hooks-v29", "hooks-v30", "hooks-v31", "hooks-v32", "hooks-v33", "hooks-v34", "hooks-v35", "hooks-v36", "hooks-v37", "hooks-v38", "hooks-v39", "hooks-v40", "hooks-v41", "hooks-v42"] }
     },
     "name": {
       "description": "Display name of the pack (Mod page, card filter).",
@@ -108,7 +109,7 @@
       "type": "object",
       "required": ["hook", "kind", "matcher"],
       "properties": {
-        "hook": { "enum": ["onAssignDamage", "onCalculateCost", "onCheckSlot", "onResolveTraits", "onResolveKeywords", "onWaiveCost", "onResolvePlayerCard", "onFightTreachery", "onEncounterTest"] },
+        "hook": { "enum": ["onAssignDamage", "onCalculateCost", "onCheckSlot", "onResolveTraits", "onResolveKeywords", "onWaiveCost", "onResolvePlayerCard", "onFightTreachery", "onEncounterTest", "onTreatCostsAsPaid"] },
         "kind": { "type": "string" },
         "matcher": { "type": "object", "required": ["tag"], "properties": { "tag": { "type": "string", "minLength": 1 } } },
         "alone": { "type": "boolean" },
@@ -117,6 +118,10 @@
         "wasmCall": { "$ref": "#/definitions/wasmCall" }
       },
       "allOf": [
+        {
+          "if": { "properties": { "hook": { "const": "onTreatCostsAsPaid" } } },
+          "then": { "properties": { "kind": { "const": "investigator" }, "matcher": { "const": { "tag": "InvestigatorWithId", "contents": "$id" } } } }
+        },
         {
           "if": { "properties": { "hook": { "const": "onFightTreachery" } } },
           "then": { "properties": { "kind": { "const": "treachery" } }, "anyOf": [{ "required": ["difficulty"] }, { "required": ["wasmCall"] }] }

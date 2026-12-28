@@ -98,6 +98,37 @@ def check(path, pack, features, schema):
                 visit(child, f"{at}[{i}]", card)
         if not isinstance(value, dict):
             return
+        tag = value.get("tag")
+        def need(feature):
+            required.add(feature)
+            if feature not in pack.get("requiresFeatures", []):
+                errors.append(at + " must declare " + feature + " in requiresFeatures")
+
+        if tag in ("AtLeastInvestigatorsHere", "InvestigatorCount"):
+            need("hooks-v41")
+            n = value.get("contents")
+            if tag == "AtLeastInvestigatorsHere" and (type(n) is not int or not 1 <= n <= 2147483647):
+                errors.append(at + ".contents expected a positive integer")
+            if tag == "InvestigatorCount" and not (
+                    isinstance(n, list) and len(n) == 2 and all(isinstance(x, dict) and x.get("tag") for x in n)):
+                errors.append(at + ".contents expected [ValueMatcher, InvestigatorMatcher]")
+        if "additionalCosts" in value and at.rsplit("[", 1)[0].endswith("._abilities"):
+            need("hooks-v41")
+            costs = value["additionalCosts"]
+            if not isinstance(costs, list) or any(not isinstance(x, dict) or not x.get("tag") for x in costs):
+                errors.append(at + ".additionalCosts expected a list of costs")
+        if value.get("hook") == "onTreatCostsAsPaid":
+            need("hooks-v40")
+            if card.get("type") != "investigator":
+                errors.append(at + " needs an investigator card")
+        if tag == "TreatCostsAsPaid" or "grantTreatCostsAsPaid" in value:
+            need("hooks-v40")
+            if "grantTreatCostsAsPaid" in value:
+                bonus = value["grantTreatCostsAsPaid"]
+                if len(value) != 1 or type(bonus) is not int or not 1 <= bonus <= 100:
+                    errors.append(at + ".grantTreatCostsAsPaid expected a standalone integer 1..100")
+        if tag in ("AsPaidCost", "TreatCostsAllowance"):
+            errors.append(at + " is an internal cost marker")
         for name, child in value.items():
             where = f"{at}.{name}"
             if name == "wasmCall":
@@ -137,6 +168,20 @@ def check(path, pack, features, schema):
             rows = face.get("deck_options")
             if isinstance(rows, list):
                 for j, row in enumerate(rows):
+                    if isinstance(row, dict) and "faction_ref" in row:
+                        key = f"{at}.{side}.deck_options[{j}].faction_ref"
+                        required.add("hooks-v42")
+                        if "hooks-v42" not in pack.get("requiresFeatures", []):
+                            errors.append(key + " must declare hooks-v42")
+                        ref = row["faction_ref"]
+                        sources = [x for x in rows if isinstance(x, dict) and "faction_select" in x
+                                   and x.get("id", "faction_selected") == ref]
+                        if (side == "build" or card.get("type") != "investigator" or card.get("kind") != "json"
+                                or not isinstance(ref, str) or not ref.strip() or ref != ref.strip() or len(sources) != 1
+                                or {"id", "faction", "faction_select", "option_select", "deck_size_select"}.intersection(row)):
+                            errors.append(key + " needs one matching faction_select on this investigator")
+                        if (card.get("catalog") or {}).get("deck_options") != (card.get("front") or {}).get("deck_options"):
+                            errors.append(key + " front and catalog must have the same deck_options")
                     if isinstance(row, dict) and "levelPerXp" in row:
                         required.add("hooks-v4")
                         key = f"{at}.{side}.deck_options[{j}].levelPerXp"

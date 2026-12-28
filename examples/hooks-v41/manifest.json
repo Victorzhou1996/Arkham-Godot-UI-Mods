@@ -1,0 +1,95 @@
+{
+  "id": "demohere",
+  "version": "1",
+  "api": 2,
+  "requiresFeatures": [
+    "hooks-v41"
+  ],
+  "name": {
+    "zh": "同地人数示例（自制）",
+    "en": "Group Play Test"
+  },
+  "about": {
+    "zh": "同地人数打出条件的独立测试事件。",
+    "en": "Test event for a location-based play condition."
+  },
+  "cards": [
+    {
+      "code": ":demohere:001",
+      "name": "Group Play Test",
+      "kind": "json",
+      "type": "event",
+      "def": {
+        "classSymbols": [
+          "Neutral"
+        ],
+        "cardTraits": [],
+        "level": 0,
+        "cost": {
+          "tag": "StaticCost",
+          "contents": 1
+        },
+        "criteria": {
+          "tag": "AtLeastInvestigatorsHere",
+          "contents": 3
+        }
+      },
+      "meta": {
+        "_onPlay": [
+          {
+            "push": {
+              "tag": "TakeResources",
+              "contents": [
+                "$iid",
+                3,
+                "$source",
+                false
+              ]
+            }
+          }
+        ]
+      },
+      "front": {
+        "code": ":demohere:001",
+        "type_code": "event",
+        "faction_code": "neutral",
+        "pack_code": "demohere",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "同地人数测试",
+        "real_name": "Group Play Test",
+        "type_name": "事件",
+        "faction_name": "中立",
+        "pack_name": "同地人数示例（自制）",
+        "traits": "",
+        "real_traits": "",
+        "text": "只有当你所在地点有至少3名调查员时，才能打出。获得3资源。",
+        "real_text": "Play only if there are at least 3 investigators at your location. Gain 3 resources.",
+        "aliases": [
+          "c:demohere:001"
+        ]
+      },
+      "catalog": {
+        "code": ":demohere:001",
+        "type_code": "event",
+        "faction_code": "neutral",
+        "pack_code": "demohere",
+        "cost": 1,
+        "xp": 0,
+        "deck_limit": 2,
+        "quantity": 2,
+        "is_unique": false,
+        "name": "Group Play Test",
+        "real_name": "Group Play Test",
+        "traits": "",
+        "text": "Play only if there are at least 3 investigators at your location. Gain 3 resources.",
+        "official": false,
+        "encounter_code": null
+      }
+    }
+  ],
+  "dev": true
+}

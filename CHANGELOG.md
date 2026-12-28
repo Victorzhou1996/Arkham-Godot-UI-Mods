@@ -2,6 +2,20 @@
 
 按游戏版本记 mod 能做什么、写法有什么变化。
 
+## devkit-20261228.1 · 独立开发核心与作者工具
+
+[Windows x64 核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-20261228.1/arkham_core.dll) · [同版源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-20261228.1) · [验证方法](devkit/README.md)
+
+新版本继续使用 `api: 2`，功能清单包含 BuildQL v1 和 hooks-v1 至 hooks-v42。使用随附的加载器和 core.json。这个版本供 Mod 开发和测试，请勿替换正式游戏中的核心。
+
+- **组牌职阶复用**。使用 `faction_ref` 让两条规则共用一次选择，例如所选职阶 0–2 级、同职阶 3–5 级最多 5 张。可与文字条件及中立牌并用。[完整卡背写法](docs/dev/MOD-FACTION-REF.md)
+- **卡牌打出条件**。支持在事件或支援的 `def.criteria` 中写同地人数，能与已有条件组合。[示例事件](examples/hooks-v41/)消耗 1 资源，只有打出者所在地点至少有 3 名调查员时才能打出。[简写、通用人数条件及兼容写法](docs/dev/MOD-PLAY-CRITERIA.md)
+- **费用替代**。调查员可在发动能力或打出卡牌时，按每轮次数选择视为已支付。行动、资源、线索与移出游戏费用照付。支持在场支援、地点、密谋、场景、诡计、敌人的能力。额外费用可以写在对应能力的 `additionalCosts` 中。[支付记录与旧印追加次数](docs/dev/MOD-TREAT-COSTS-AS-PAID.md)
+- **兼容性**。修复以横置支援为附加费用打出卡牌时，费用已经支付却无法入场的问题。同步开发版加载器、同地人数和费用校验，保留多包重号检查。中间版本还包括按密谋读取有效毁灭（hooks-v28）与按玩家顺序查询调查员（hooks-v39）等能力。完整可声明功能名见[清单](devkit/runtime/core.json)。
+- **使用方法**。下载核心到同版仓库的 `devkit/runtime/arkham_core.dll` 后在根目录运行 `python -B devkit/verify.py examples`。旧版客户端不能通过单换核心获得全部新写法。
+
+核心标识为 `880ccf8a`。附件大小为 487,276,032 字节，SHA-256 为 `f8ed57b3398b827a35eb30c34edaf5e36ae99869bae2b395dde9161ffe91b8e6`。
+
 ## 1.0.4 · Mod 开发工具（2026-12-24）
 
 [下载 Windows x64 规则核心](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/releases/download/devkit-1.0.4/arkham_core.dll) · [获取同版工具源码](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4) · [作者指南](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/blob/devkit-1.0.4/docs/dev/README.md)

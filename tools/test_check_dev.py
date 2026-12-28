@@ -85,7 +85,38 @@ class ManifestChecks(unittest.TestCase):
             card = dict(kind="json", type="asset", meta=meta)
             self.assertIn(version, str(self.checked(card, old)))
             self.assertFalse(self.checked(card, old | {version}, requiresFeatures=[version]))
-        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v6"]))
+        self.assertTrue(self.checked({}, requiresFeatures=["hooks-v43"]))
+
+    def test_faction_reference(self):
+        rows = [dict(faction_ref="faction_selected", level=dict(min=3, max=5), limit=5),
+                dict(faction_select=["seeker", "guardian"], level=dict(min=0, max=2))]
+        face = dict(code=":sample:001", name="Test", real_name="Test", type_code="investigator", deck_options=rows)
+        card = dict(kind="json", type="investigator", front=face, catalog=dict(face, encounter_code=None))
+        self.assertIn("hooks-v42", str(self.checked(card)))
+        self.assertFalse(self.checked(card, requiresFeatures=["hooks-v42"]))
+        rows[0]["faction_ref"] = "missing"
+        self.assertIn("faction_ref", str(self.checked(card, requiresFeatures=["hooks-v42"])))
+
+    def test_play_criteria_and_costs(self):
+        flags = ["hooks-v41"]
+        card = {"kind": "json", "type": "event", "def": {"criteria": {"tag": "AtLeastInvestigatorsHere", "contents": 3}}}
+        self.assertIn("hooks-v41", str(self.checked(card)))
+        self.assertTrue(self.checked(card, {"hooks-v40"}, requiresFeatures=flags))
+        self.assertFalse(self.checked(card, set(flags), requiresFeatures=flags))
+        for bad in (False, -1, "3", 0, 2.5):
+            card["def"]["criteria"]["contents"] = bad
+            self.assertTrue(self.checked(card, requiresFeatures=flags))
+        for bad in (None, 1, [{}], ["Free"]):
+            self.assertTrue(self.checked(dict(kind="json", type="asset",
+                meta={"_abilities": [{"additionalCosts": bad}]}), requiresFeatures=flags))
+        hook = dict(hook="onTreatCostsAsPaid", kind="investigator",
+                    matcher=dict(tag="InvestigatorWithId", contents="$id"))
+        inv = dict(kind="json", type="investigator",
+                   meta={"_hooks": [hook], "_elderSignSteps": [{"grantTreatCostsAsPaid": 1}]})
+        self.assertIn("hooks-v40", str(self.checked(inv)))
+        self.assertFalse(self.checked(inv, requiresFeatures=["hooks-v40"]))
+        inv["meta"]["_elderSignSteps"][0]["grantTreatCostsAsPaid"] = 101
+        self.assertTrue(self.checked(inv, requiresFeatures=["hooks-v40"]))
 
     def test_invalid_rules(self):
         for tests in ([], ["health", "health"], ["invalid"]):

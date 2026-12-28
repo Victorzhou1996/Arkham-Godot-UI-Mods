@@ -6,13 +6,15 @@
 > English: this repository documents how to write mods (cards and scenarios) for 诡镇奇谈, an unofficial Arkham Horror LCG client.
 > The docs are in Chinese; the schemas, code and examples are language-neutral.
 
-**面向游戏 1.0.4 的作者**，请从[作者指南](docs/dev/README.md)开始。[开发工具和 DLL 下载说明](devkit/README.md)包含从清单到核心登记的验证步骤。只安装玩家自制包时，使用游戏内的 ZIP 安装功能即可。
+**开发工具 devkit-20261228.1** 提供 [组牌职阶复用](docs/dev/MOD-FACTION-REF.md)、[同地人数条件](docs/dev/MOD-PLAY-CRITERIA.md) 和 [费用替代](docs/dev/MOD-TREAT-COSTS-AS-PAID.md)。请从[作者指南](docs/dev/README.md)开始。[开发工具和 DLL 下载说明](devkit/README.md)包含从清单到核心登记的验证步骤。只安装玩家自制包时，使用游戏内的 ZIP 安装功能即可。
 
 | 游戏版本 | 新增能力 | 示例 |
 | --- | --- | --- |
 | 1.0.3 | [同卡 JSON + Wasm](docs/dev/MOD-JSON-WASM.md)、BuildQL、hooks-v1 至 v3 | [额外牌库调查员](examples/hooks-v3/) |
 | 1.0.4 | [hooks-v4](docs/dev/MOD-RULES-V4.md) 的优势、专注和动态组牌等级 | [校准透镜](examples/hooks-v4/) |
 | 1.0.4 | [hooks-v5](docs/dev/MOD-RULES-V5.md) 的免于击败、幕间、独立牌组和跨局记录 | [断裂护符](examples/hooks-v5/) |
+
+使用游戏 1.0.4 的作者可取回[对应版本的工具和说明](https://github.com/Victorzhou1996/Arkham-Godot-UI-Mods/tree/devkit-1.0.4)。本次开发工具独立编号，旧客户端可能无法识别新包。
 
 新写法继续使用 `api: 2`。按包实际需要声明功能，详见[版本记录](CHANGELOG.md)。
 
